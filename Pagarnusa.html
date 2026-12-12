@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pagar Nusa Digital & AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+          colors: {
+            pnDark: '#062617',
+            pnMid: '#1B5E20',
+            pnLight: '#4CAF50',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* HILANGKAN EFEK SOROTAN BIRU BAWAAN HP */
+    * {
+      -webkit-tap-highlight-color: transparent !important;
+      -webkit-touch-callout: none;
+    }
+    button, a, select, input, textarea {
+      outline: none !important;
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
+    }
+    button:focus, button:active {
+      outline: none !important;
+      box-shadow: none;
+    }
+
+    /* Efek Glassmorphism & Gradasi Hijau */
+    .glass-panel {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .green-gradient {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 50%, #4ade80 100%);
+    }
+    .green-gradient-btn {
+      background: linear-gradient(135deg, #166534 0%, #22c55e 100%);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    .green-gradient-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -4px rgba(34, 197, 94, 0.45);
+    }
+    .green-gradient-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* TEKSTUR GLASS & GRADASI HIJAU SERAGAM UNTUK SEMUA IKON MENU */
+    .glass-icon-green {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(20, 83, 45, 0.92) 0%, rgba(22, 163, 74, 0.85) 55%, rgba(74, 222, 128, 0.80) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 4px 12px -2px rgba(21, 128, 61, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    }
+    .glass-icon-green::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 48%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    /* ANIMASI PER PANEL MUNCUL DARI BAWAH KE ATAS TERPISAH & TERATUR */
+    @keyframes panelRiseUp {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.975);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .stagger-panel {
+      opacity: 0;
+      animation: panelRiseUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    .menu-btn {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+      user-select: none;
+    }
+    .menu-btn:active {
+      transform: scale(0.95);
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(34, 197, 94, 0.4); border-radius: 99px; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-emerald-100 via-green-50 to-lime-100 dark:from-[#041a10] dark:via-[#082c1c] dark:to-[#0d3b26] text-slate-800 dark:text-emerald-50 transition-colors duration-300 overflow-x-hidden">
+
+  <!-- ==================== 1. HALAMAN LOGIN ==================== -->
+  <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-green-950 via-emerald-900 to-green-700">
+    <div class="absolute w-72 h-72 bg-emerald-400/30 rounded-full blur-3xl top-10 left-10 pointer-events-none"></div>
+    <div class="absolute w-80 h-80 bg-lime-400/20 rounded-full blur-3xl bottom-10 right-10 pointer-events-none"></div>
+    <div id="login-card-container" class="relative w-full max-w-md p-8 rounded-3xl glass-panel bg-emerald-900/45 border border-emerald-300/30 shadow-2xl text-white stagger-panel"></div>
+  </div>
+
+  <!-- ==================== 2. MODAL PANDUAN / TANYA CARA KERJA ==================== -->
+  <div id="panduan-modal" onclick="tutupPanduan()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div onclick="event.stopPropagation()" class="w-full max-w-lg p-6 rounded-3xl glass-panel bg-white/95 dark:bg-[#062617]/95 border border-emerald-500/30 shadow-2xl stagger-panel">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-emerald-500/20">
+        <h3 id="panduan-judul" class="font-extrabold text-base sm:text-lg text-emerald-900 dark:text-emerald-300">❓ Panduan Cara Kerja Modul</h3>
+        <button onclick="tutupPanduan()" class="p-1.5 rounded-lg bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 font-bold text-xs cursor-pointer">✕</button>
+      </div>
+      <div id="panduan-isi" class="py-4 text-xs sm:text-sm text-slate-700 dark:text-emerald-100/90 space-y-2.5 leading-relaxed"></div>
+      <div class="pt-3 border-t border-emerald-500/20">
+        <label class="block text-[11px] font-bold text-emerald-800 dark:text-emerald-300 mb-1">Tanya AI Asisten tentang modul ini:</label>
+        <div class="flex gap-2">
+          <input type="text" id="input-tanya-modul" placeholder="Ketik pertanyaan Anda..." class="flex-1 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs" />
+          <button onclick="kirimPertanyaanModul()" class="px-4 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">Tanya AI</button>
+        </div>
+        <p id="jawaban-tanya-modul" class="mt-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300 hidden"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. PANEL ASISTEN KECERDASAN BUATAN (AI) ==================== -->
+  <div id="ai-drawer" onclick="toggleAiPanel(false)" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs justify-end">
+    <div onclick="event.stopPropagation()" class="w-full max-w-md h-full glass-panel bg-white/95 dark:bg-[#052214]/95 border-l border-emerald-500/30 shadow-2xl flex flex-col">
+      <div class="p-4 green-gradient text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-lg font-bold border border-white/40">🤖</div>
+          <div>
+            <h3 class="font-extrabold text-sm">Asisten AI Pagar Nusa</h3>
+            <p class="text-[10px] text-emerald-100">Penanganan Data, Pelatih, Kas, UKT & Materi</p>
+          </div>
+        </div>
+        <button onclick="toggleAiPanel(false)" class="p-1.5 rounded-lg bg-white/20 text-white text-xs font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- Tombol Perintah Cepat AI -->
+      <div class="p-2.5 border-b border-emerald-500/20 bg-emerald-500/10 flex gap-1.5 overflow-x-auto text-[11px]">
+        <button onclick="perintahCepatAi('Cek penempatan pelatih & asisten')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-emerald-900 font-bold text-emerald-800 dark:text-emerald-200 whitespace-nowrap cursor-pointer">🥋 Cek Pelatih</button>
+        <button onclick="perintahCepatAi('Analisis kehadiran & anggota')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-emerald-900 font-bold text-emerald-800 dark:text-emerald-200 whitespace-nowrap cursor-pointer">📊 Kehadiran</button>
+        <button onclick="perintahCepatAi('Ringkasan saldo kas & UKT')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-emerald-900 font-bold text-emerald-800 dark:text-emerald-200 whitespace-nowrap cursor-pointer">💰 Kas & UKT</button>
+        <button onclick="perintahCepatAi('Buatkan draf pengumuman latihan')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-emerald-900 font-bold text-emerald-800 dark:text-emerald-200 whitespace-nowrap cursor-pointer">✍️ Pengumuman</button>
+      </div>
+
+      <!-- Riwayat Chat AI -->
+      <div id="ai-chat-history" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs">
+        <div class="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-950 dark:text-emerald-100 leading-relaxed">
+          Assalamualaikum! Saya <strong>Asisten AI Pagar Nusa</strong>. Saya siap membantu mengecek distribusi penempatan pelatih & asisten pelatih di setiap tempat latihan, analisis kehadiran, kas, UKT, dan pembuatan pengumuman otomatis.
+        </div>
+      </div>
+
+      <form onsubmit="kirimPesanKeAi(event)" class="p-3 border-t border-emerald-500/20 flex gap-2">
+        <input type="text" id="ai-user-input" autocomplete="off" placeholder="Perintahkan AI (misal: cek penugasan pelatih)..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">Kirim</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 4. APLIKASI UTAMA ==================== -->
+  <div id="app-screen" class="hidden min-h-screen flex">
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-30 hidden lg:hidden transition-opacity"></div>
+
+    <!-- SIDEBAR RESPONSIF -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 glass-panel bg-white/80 dark:bg-[#062416]/90 border-r border-emerald-500/20 flex flex-col transition-transform duration-300 ease-out -translate-x-full lg:translate-x-0 shadow-2xl lg:shadow-none">
+      <div class="p-5 flex items-center justify-between border-b border-emerald-500/15">
+        <div>
+          <h2 class="font-extrabold text-base text-emerald-900 dark:text-emerald-300 leading-tight">PAGAR NUSA</h2>
+          <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Digital & AI System v4.1</span>
+        </div>
+        <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 active:scale-90 transition">✕</button>
+      </div>
+
+      <!-- Daftar 20 Menu (Termasuk Penugasan Pelatih & Asisten Pelatih) -->
+      <nav id="menu-container" class="flex-1 overflow-y-auto p-3 space-y-1.5 text-sm font-medium"></nav>
+
+      <div class="p-3 border-t border-emerald-500/15">
+        <button onclick="handleLogout()" class="w-full py-2.5 px-4 rounded-xl bg-red-500/15 hover:bg-red-500 text-red-600 dark:text-red-300 hover:text-white font-bold text-xs transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
+          🚪 Keluar / Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 glass-panel bg-white/70 dark:bg-[#062416]/80 border-b border-emerald-500/15 px-3 lg:px-8 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl green-gradient-btn text-white shadow shrink-0">☰</button>
+          <div class="min-w-0">
+            <h1 id="page-title" class="font-bold text-sm sm:text-base lg:text-lg text-emerald-950 dark:text-white truncate">🏠 Dashboard</h1>
+            <p class="text-[10px] sm:text-[11px] text-slate-500 dark:text-emerald-300/70 truncate">Aktif: <span id="user-badge" class="font-bold text-emerald-700 dark:text-emerald-300">Admin</span></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="toggleAiPanel(true)" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl green-gradient-btn text-white text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer">
+            <span>🤖</span>
+            <span>Asisten AI</span>
+          </button>
+
+          <button onclick="toggleDarkMode()" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl glass-panel bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition cursor-pointer">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-text" class="hidden sm:inline">Mode Gelap</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="flex-1 p-3 sm:p-4 lg:p-8 max-w-7xl w-full mx-auto"></main>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT LOGIKA LENGKAP ==================== -->
+  <script>
+    // 1. Daftar 20 Menu (Termasuk Penempatan & Penugasan Pelatih / Asisten Pelatih)
+    const menus = [
+      { id: 'dashboard', icon: '🏠', label: 'Dashboard', aktif: true },
+      { id: 'presensi', icon: '📋', label: 'Presensi ✨', aktif: true },
+      { id: 'anggota', icon: '👥', label: 'Data Anggota', aktif: true },
+      { id: 'penugasan_pelatih', icon: '🥋', label: 'Penugasan Pelatih', aktif: true },
+      { id: 'mandat', icon: '📜', label: 'Pengangkatan Mandat', aktif: true },
+      { id: 'kegiatan', icon: '📅', label: 'Kegiatan', aktif: true },
+      { id: 'materi', icon: '📖', label: 'Materi Silat', aktif: true },
+      { id: 'bank_materi', icon: '📂', label: 'Bank Materi', aktif: true },
+      { id: 'kas', icon: '💰', label: 'Kas & Iuran', aktif: true },
+      { id: 'pengumuman', icon: '📢', label: 'Pengumuman Resmi', aktif: true },
+      { id: 'chat', icon: '💬', label: 'Grup Chat', aktif: true },
+      { id: 'arsip', icon: '🗂️', label: 'Arsip Dokumen', aktif: true },
+      { id: 'pelatihan', icon: '🎓', label: 'Pelatihan & Pengkaderan', aktif: true },
+      { id: 'ukt', icon: '📝', label: 'Ujian Kenaikan Tingkat', aktif: true },
+      { id: 'prestasi', icon: '🏆', label: 'Prestasi & Perlombaan', aktif: true },
+      { id: 'kesehatan', icon: '🩹', label: 'Pertolongan Pertama', aktif: true },
+      { id: 'laporan', icon: '📊', label: 'Laporan', aktif: true },
+      { id: 'mitra', icon: '🤝', label: 'Kerjasama & Mitra', aktif: true },
+      { id: 'peta', icon: '📍', label: 'Peta Ranting', aktif: true },
+      { id: 'pengaturan', icon: '⚙️', label: 'Pengaturan', aktif: true },
+    ];
+
+    const panduanModul = {
+      dashboard: { judul: 'Cara Kerja Dashboard', langkah: ['1. Pantau statistik real-time dan gunakan pencarian cepat untuk mencari anggota.', '2. Gunakan tombol "Asisten AI" di pojok kanan atas untuk analisis otomatis.'] },
+      presensi: { judul: 'Cara Kerja Presensi', langkah: ['1. Ubah status kehadiran langsung pada tabel 7 kolom.', '2. Admin dapat menambah baris kehadiran baru kapan saja.'] },
+      anggota: { judul: 'Cara Kerja Data Anggota', langkah: ['1. Admin dapat mendaftarkan anggota baru, mengubah sabuk, dan mengatur status aktif/nonaktif.'] },
+      penugasan_pelatih: {
+        judul: 'Cara Kerja Penempatan & Penugasan Pelatih / Asisten',
+        langkah: [
+          '1. Klik "+ Tambah Penugasan" untuk menempatkan Pelatih Utama dan Asisten Pelatih di setiap tempat latihan apa pun (Ranting, Sekolah, Pondok Pesantren, Madrasah, atau Padepokan).',
+          '2. Isi Nama Tempat Latihan, Jenis Tempat, Nama Pelatih Utama, Nama Asisten Pelatih, serta Hari & Jam Latihan.',
+          '3. Klik "✏️ Edit Tugas" pada kartu mana pun untuk merotasi atau mengganti pelatih & asisten pelatih sewaktu-waktu.'
+        ]
+      },
+      mandat: { judul: 'Cara Kerja Pengangkatan Mandat', langkah: ['1. Admin menerbitkan SK Mandat baru yang otomatis mendapatkan nomor registrasi resmi.'] },
+      kegiatan: { judul: 'Cara Kerja Kegiatan', langkah: ['1. Admin menambahkan agenda latihan, bakti sosial, dan kejuaraan beserta tanggal & lokasi.'] },
+      materi: { judul: 'Cara Kerja Materi Silat', langkah: ['1. Admin dapat menambahkan materi teknik baru pada setiap tingkatan sabuk.'] },
+      bank_materi: { judul: 'Cara Kerja Bank Materi (PDF)', langkah: ['1. Admin dapat menambah Bab PDF baru atau mengedit isi dokumen PDF jurus secara langsung.'] },
+      kas: { judul: 'Cara Kerja Kas & Iuran', langkah: ['1. Admin/Bendahara mencatat pemasukan dan pengeluaran; saldo kas dihitung otomatis.'] },
+      pengumuman: { judul: 'Cara Kerja Pengumuman Resmi', langkah: ['1. Admin mempublikasikan pengumuman baru dan dapat menyematkannya di urutan paling atas.'] },
+      chat: { judul: 'Cara Kerja Grup Chat', langkah: ['1. Pilih saluran diskusi (Umum, Pelatih, Pengurus) lalu kirim pesan real-time.'] },
+      arsip: { judul: 'Cara Kerja Arsip Dokumen', langkah: ['1. Admin menambahkan arsip dokumen AD/ART, proposal, dan surat penting.'] },
+      pelatihan: { judul: 'Cara Kerja Pelatihan & Pengkaderan', langkah: ['1. Admin menambahkan jadwal Diklat Pelatih dan Penataran Wasit Juri.'] },
+      ukt: { judul: 'Cara Kerja UKT', langkah: ['1. Admin menambah peserta UKT, mencatat cicilan pembayaran, dan mengatur materi ujian tiap sabuk.'] },
+      prestasi: { judul: 'Cara Kerja Prestasi & Perlombaan', langkah: ['1. Admin mencatat perolehan medali kejuaraan atlet Pagar Nusa.'] },
+      kesehatan: { judul: 'Cara Kerja Pertolongan Pertama', langkah: ['1. Admin dapat menambahkan SOP penanganan cedera P3K baru untuk panduan di lapangan.'] },
+      laporan: { judul: 'Cara Kerja Laporan', langkah: ['1. Admin dapat menambahkan catatan evaluasi laporan bulanan dan mencetak laporan terpadu.'] },
+      mitra: { judul: 'Cara Kerja Kerjasama & Mitra', langkah: ['1. Admin menambahkan instansi mitra baru beserta status MoU dan kontak.'] },
+      peta: { judul: 'Cara Kerja Peta Ranting', langkah: ['1. Admin menambahkan lokasi ranting baru lengkap dengan alamat, jadwal latihan, dan link Google Maps.'] },
+      pengaturan: { judul: 'Cara Kerja Pengaturan', langkah: ['1. Mengatur aktif/nonaktif seluruh menu modul serta menambah/mengedit Tingkatan Sabuk.'] }
+    };
+
+    // Data Dinamis Tersimpan di LocalStorage
+    let tingkatanSabuk = JSON.parse(localStorage.getItem('pn_sabuk')) || [
+      { id: 1, nama: 'Polos (Tanpa Sabuk)', biaya: 50000, materi: ['Kuda-kuda Dasar', 'Sikap Pasang 1-4', 'Salam Pagar Nusa'] },
+      { id: 2, nama: 'Hijau, Badge (-)', biaya: 75000, materi: ['Jurus Paket A', 'Pukulan & Tangkisan Dasar'] },
+      { id: 3, nama: 'Hijau, Badge Putih', biaya: 100000, materi: ['Jurus Paket B', 'Tendangan Sabit & T', 'Ke-NU-an Dasar'] },
+      { id: 4, nama: 'Hijau, Badge Kuning', biaya: 125000, materi: ['Jurus Paket C', 'Bantingan & Kuncian'] },
+      { id: 5, nama: 'Hijau, Badge Merah', biaya: 150000, materi: ['Jurus Kombinasi', 'Pernapasan Dasar', 'Sparring'] },
+      { id: 6, nama: 'Hijau, Badge Biru', biaya: 175000, materi: ['Jurus Senjata (Toya)', 'Pernapasan Lanjut'] },
+      { id: 7, nama: 'Hijau, Badge Coklat', biaya: 200000, materi: ['Jurus Baku IPSI', 'Kepelatihan Dasar'] },
+      { id: 8, nama: 'Selendang Hijau (Pelatih)', biaya: 250000, materi: ['Metodologi Melatih', 'Manajemen Ranting', 'Ujian Akhir'] },
+    ];
+
+    let dataPresensi = JSON.parse(localStorage.getItem('pn_presensi')) || [
+      { no: 1, nia: 'PN-2026-001', nama: 'Muhammad Abdul Rahman Al-Faruq', ranting: 'Sukatani Pusat', sabuk: 'Hijau, Badge Merah', tanggal: '2026-12-12', status: 'Hadir', catatan: 'Latihan fisik lengkap', pelatih: 'Kang Ahmad Fauzi', statusUkt: 'Lunas', aktif: true },
+      { no: 2, nia: 'PN-2026-002', nama: 'Siti Nurhaliza Putri Kusumawardhani', ranting: 'Karawang Timur', sabuk: 'Hijau, Badge Kuning', tanggal: '2026-12-12', status: 'Izin', catatan: 'Acara keluarga', pelatih: 'Kang Ahmad Fauzi', statusUkt: 'Cicilan', aktif: true },
+      { no: 3, nia: 'PN-2026-003', nama: 'Raden Mas Bagus Panji Prakoso', ranting: 'Sukatani Pusat', sabuk: 'Hijau, Badge Biru', tanggal: '2026-12-12', status: 'Hadir', catatan: 'Persiapan UKT', pelatih: 'Kang Ahmad Fauzi', statusUkt: 'Lunas', aktif: true },
+      { no: 4, nia: 'PN-2026-004', nama: 'Ahmad Zulfikar Hidayatullah', ranting: 'Cikampek', sabuk: 'Hijau, Badge Putih', tanggal: '2026-12-12', status: 'Sakit', catatan: 'Demam ringan', pelatih: 'Kang Ahmad Fauzi', statusUkt: 'Belum Bayar', aktif: true },
+      { no: 5, nia: 'PN-2026-005', nama: 'Dewi Ratna Sari Ningsih', ranting: 'Sukatani Pusat', sabuk: 'Polos (Tanpa Sabuk)', tanggal: '2026-12-12', status: 'Hadir', catatan: 'Anggota baru', pelatih: 'Kang Ahmad Fauzi', statusUkt: 'Lunas', aktif: true },
+    ];
+
+    // DATA PENEMPATAN & PENUGASAN PELATIH / ASISTEN PELATIH
+    let dataPenugasanPelatih = JSON.parse(localStorage.getItem('pn_penugasan_pelatih')) || [
+      {
+        id: 1,
+        tempat: 'Ranting Sukatani Pusat',
+        kategoriTempat: 'Ranting Cabang',
+        alamat: 'Jl. Raya Sukatani No. 45, Karawang',
+        pelatihUtama: 'Kang Ahmad Fauzi (Selendang Hijau)',
+        asistenPelatih: 'Kang Muhammad Abdul Rahman, Kang Dimas Pratama',
+        jadwal: 'Rabu & Sabtu • 16.00 - 18.00 WIB',
+        status: 'Aktif Bertugas'
+      },
+      {
+        id: 2,
+        tempat: 'MA Al-Hikmah Sukatani',
+        kategoriTempat: 'Ekstrakurikuler Sekolah / Madrasah',
+        alamat: 'Komplek Pendidikan Al-Hikmah, Sukatani',
+        pelatihUtama: 'Kang Raden Mas Bagus Panji',
+        asistenPelatih: 'Teh Siti Nurhaliza Putri',
+        jadwal: 'Jumat • 14.00 - 16.30 WIB',
+        status: 'Aktif Bertugas'
+      },
+      {
+        id: 3,
+        tempat: 'Pondok Pesantren Al-Ikhlas',
+        kategoriTempat: 'Pondok Pesantren',
+        alamat: 'Karawang Timur',
+        pelatihUtama: 'Kang Ahmad Zulfikar Hidayatullah',
+        asistenPelatih: 'Kang Hendra Wijaya, Kang Faisal',
+        jadwal: 'Selasa & Minggu • 07.30 - 10.00 WIB',
+        status: 'Aktif Bertugas'
+      },
+      {
+        id: 4,
+        tempat: 'Lapangan Desa Cikampek Barat',
+        kategoriTempat: 'Tempat Latihan Umum / Lapangan',
+        alamat: 'Cikampek, Karawang',
+        pelatihUtama: 'Kang Ahmad Fauzi',
+        asistenPelatih: 'Belum Ditugaskan (Butuh Asisten)',
+        jadwal: 'Kamis Malam • 19.30 - 21.30 WIB',
+        status: 'Butuh Asisten'
+      }
+    ];
+
+    let dataMandat = JSON.parse(localStorage.getItem('pn_mandat')) || [
+      { noSk: '001/SK-PN/XII/2026', nama: 'Kang Ahmad Fauzi', jabatan: 'Ketua & Pelatih Kepala Ranting', ranting: 'Sukatani Pusat', periode: '2026 - 2029' }
+    ];
+
+    let dataKegiatan = JSON.parse(localStorage.getItem('pn_kegiatan')) || [
+      { judul: 'Latihan Gabungan Akhir Tahun', tanggal: '15 Des 2026', lokasi: 'GOR Sukatani', status: 'Terjadwal' },
+      { judul: 'Ujian Kenaikan Tingkat (UKT)', tanggal: '20 Des 2026', lokasi: 'Lapangan Utama Sukatani', status: 'Terjadwal' }
+    ];
+
+    let dataBankMateri = JSON.parse(localStorage.getItem('pn_bank_materi')) || [
+      { bab: 'Bab 1: Dasar & Sikap Pasang', judul: 'Panduan Kuda-Kuda & Langkah Pagar Nusa.pdf', isiPdf: 'Dokumen PDF Bab 1: Menguraikan 6 kuda-kuda dasar beserta filosofi salam Pagar Nusa.' },
+      { bab: 'Bab 2: Jurus Baku Paket A & B', judul: 'Rangkaian Jurus Tangan Kosong Paket A-B.pdf', isiPdf: 'Dokumen PDF Bab 2: Urutan 12 gerakan jurus paket A dan 15 gerakan jurus paket B.' }
+    ];
+
+    let dataKas = JSON.parse(localStorage.getItem('pn_kas')) || [
+      { tanggal: '12 Des 2026', keterangan: 'Iuran Wajib Anggota Ranting Sukatani', jenis: 'Masuk', nominal: 750000 },
+      { tanggal: '08 Des 2026', keterangan: 'Pembelian Samsak & Body Protector', jenis: 'Keluar', nominal: 450000 }
+    ];
+
+    let daftarPengumuman = JSON.parse(localStorage.getItem('pn_pengumuman')) || [
+      { id: 1, judul: 'Jadwal Ujian Kenaikan Tingkat (UKT) Akhir Tahun 2026', kategori: 'UKT', isi: 'Pelaksanaan UKT dilaksanakan Minggu, 20 Desember 2026 pukul 07.30 WIB di Lapangan Utama Sukatani.', penulis: 'Admin Pusat', tanggal: '12 Des 2026', pinned: true }
+    ];
+
+    let activeChatRoom = 'umum';
+    let dataChat = JSON.parse(localStorage.getItem('pn_chats')) || {
+      umum: [{ id: 101, pengirim: 'Kang Ahmad Fauzi', role: 'Pelatih', teks: 'Assalamualaikum, latihan sore ini pukul 16.00 WIB tepat.', waktu: '09:15' }],
+      pelatih: [{ id: 201, pengirim: 'Kang Ahmad Fauzi', role: 'Pelatih', teks: 'Rekap nilai pra-UKT disetor malam ini.', waktu: '10:05' }],
+      pengurus: [{ id: 301, pengirim: 'admin_pn', role: 'Admin', teks: 'Seluruh data kas dan UKT sudah sinkron.', waktu: '10:45' }]
+    };
+
+    let dataArsip = JSON.parse(localStorage.getItem('pn_arsip')) || [
+      { kode: 'ARS-01', nama: 'AD/ART Pagar Nusa Terbaru', kategori: 'Peraturan Organisasi', tahun: '2026' }
+    ];
+
+    let dataPelatihan = JSON.parse(localStorage.getItem('pn_pelatihan')) || [
+      { nama: 'Diklat Pelatih & Asisten Pelatih Angkatan IV', tanggal: '28 Des 2026', peserta: '32 Kader', status: 'Pendaftaran Dibuka' }
+    ];
+
+    let dataPendaftaranUkt = JSON.parse(localStorage.getItem('pn_ukt')) || [
+      { nama: 'Muhammad Abdul Rahman Al-Faruq', targetSabuk: 'Hijau, Badge Biru', nik: '3215012345670001', telp: '081234567890', wali: 'Bpk. H. Sulaiman', tagihan: 175000, terbayar: 175000 },
+      { nama: 'Siti Nurhaliza Putri Kusumawardhani', targetSabuk: 'Hijau, Badge Merah', nik: '3215012345670002', telp: '085712345678', wali: 'Ibu Hj. Fatimah', tagihan: 150000, terbayar: 75000 }
+    ];
+
+    let dataPrestasi = JSON.parse(localStorage.getItem('pn_prestasi')) || [
+      { atlet: 'Muhammad Abdul Rahman Al-Faruq', kejuaraan: 'Kejuaraan Pencak Silat Piala Bupati 2026', kategori: 'Tanding Kelas C Putra', medali: '🥇 Emas' }
+    ];
+
+    let dataKesehatan = JSON.parse(localStorage.getItem('pn_kesehatan')) || [
+      { jenis: 'Keseleo / Terkilir (Sprain)', penanganan: 'Metode RICE: Rest (Istirahatkan), Ice (Kompres es 15 menit), Compression (Balut elastis), Elevation (Tinggikan posisi kaki).' },
+      { jenis: 'Kram Otot Saat Latihan', penanganan: 'Hentikan gerakan, lakukan peregangan perlahan berlawanan arah kontraksi otot, dan berikan air minum elektrolit.' }
+    ];
+
+    let dataLaporanCatatan = JSON.parse(localStorage.getItem('pn_laporan')) || [
+      { periode: 'Desember 2026', judul: 'Evaluasi Latihan & Kesiapan UKT Akhir Tahun', ringkasan: 'Tingkat kehadiran mencapai 85% dan seluruh administrasi peserta UKT telah terverifikasi.' }
+    ];
+
+    let dataMitra = JSON.parse(localStorage.getItem('pn_mitra')) || [
+      { nama: 'MA Al-Hikmah Sukatani', jenis: 'Ekstrakurikuler Sekolah', status: 'MoU Aktif', kontak: 'Ust. Ridwan (0812-9988-7766)' }
+    ];
+
+    let dataRanting = JSON.parse(localStorage.getItem('pn_ranting')) || [
+      { nama: 'Ranting Sukatani Pusat', alamat: 'Jl. Raya Sukatani No. 45, Karawang', jadwal: 'Rabu & Sabtu (16.00 WIB)', pelatih: 'Kang Ahmad Fauzi' },
+      { nama: 'Ranting Karawang Timur', alamat: 'Lapangan Pondok Pesantren Al-Ikhlas', jadwal: 'Selasa & Jumat (16.00 WIB)', pelatih: 'Kang Bagus Panji' }
+    ];
+
+    let activeMenu = 'dashboard';
+    let kataKunciPencarian = '';
+    let filterTempatPelatih = '';
+    let currentUser = { username: 'admin_pn', role: 'Admin' };
+
+    function simpanSemuaData() {
+      localStorage.setItem('pn_sabuk', JSON.stringify(tingkatanSabuk));
+      localStorage.setItem('pn_presensi', JSON.stringify(dataPresensi));
+      localStorage.setItem('pn_penugasan_pelatih', JSON.stringify(dataPenugasanPelatih));
+      localStorage.setItem('pn_mandat', JSON.stringify(dataMandat));
+      localStorage.setItem('pn_kegiatan', JSON.stringify(dataKegiatan));
+      localStorage.setItem('pn_bank_materi', JSON.stringify(dataBankMateri));
+      localStorage.setItem('pn_kas', JSON.stringify(dataKas));
+      localStorage.setItem('pn_pengumuman', JSON.stringify(daftarPengumuman));
+      localStorage.setItem('pn_chats', JSON.stringify(dataChat));
+      localStorage.setItem('pn_arsip', JSON.stringify(dataArsip));
+      localStorage.setItem('pn_pelatihan', JSON.stringify(dataPelatihan));
+      localStorage.setItem('pn_ukt', JSON.stringify(dataPendaftaranUkt));
+      localStorage.setItem('pn_prestasi', JSON.stringify(dataPrestasi));
+      localStorage.setItem('pn_kesehatan', JSON.stringify(dataKesehatan));
+      localStorage.setItem('pn_laporan', JSON.stringify(dataLaporanCatatan));
+      localStorage.setItem('pn_mitra', JSON.stringify(dataMitra));
+      localStorage.setItem('pn_ranting', JSON.stringify(dataRanting));
+    }
+
+    window.onload = () => {
+      const savedUser = localStorage.getItem('pn_user');
+      const adminLocked = localStorage.getItem('pn_admin_active_lock');
+      if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        showApp(currentUser.username, currentUser.role);
+      } else {
+        renderLoginScreen(adminLocked === 'true');
+      }
+      renderSidebar();
+      renderPage(activeMenu);
+    };
+
+    // ==================== KECERDASAN BUATAN (AI ASSISTANT) ====================
+    function toggleAiPanel(open) {
+      const drawer = document.getElementById('ai-drawer');
+      if (open) {
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+      } else {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+      }
+    }
+
+    function prosesOtakAi(pertanyaan) {
+      const q = pertanyaan.toLowerCase();
+      const totalAnggota = dataPresensi.length;
+      const hadir = dataPresensi.filter(d => d.status === 'Hadir').length;
+      const totalMasuk = dataKas.filter(k => k.jenis === 'Masuk').reduce((a, b) => a + b.nominal, 0);
+      const totalKeluar = dataKas.filter(k => k.jenis === 'Keluar').reduce((a, b) => a + b.nominal, 0);
+      const saldo = totalMasuk - totalKeluar;
+      const butuhAsisten = dataPenugasanPelatih.filter(p => p.status === 'Butuh Asisten' || p.asistenPelatih.toLowerCase().includes('belum'));
+
+      if (q.includes('pelatih') || q.includes('asisten') || q.includes('tempat latihan') || q.includes('penugasan')) {
+        return `🥋 <strong>Analisis AI Penempatan Pelatih & Asisten:</strong><br>• Total Titik Tempat Latihan Terdaftar: <strong>${dataPenugasanPelatih.length} lokasi</strong> (Ranting, Sekolah, Pesantren & Lapangan).<br>• Tempat yang Membutuhkan Asisten Pelatih: <strong>${butuhAsisten.length} lokasi</strong> (${butuhAsisten.map(b => b.tempat).join(', ') || 'Semua tempat sudah lengkap'}).<br>• Rekomendasi AI: Buka menu <strong>"Penugasan Pelatih"</strong> untuk menugaskan asisten pelatih tambahan atau merotasi jadwal pelatih.`;
+      }
+      if (q.includes('hadir') || q.includes('presensi') || q.includes('anggota')) {
+        return `📊 <strong>Analisis AI Kehadiran & Anggota:</strong><br>• Total Anggota Terdaftar: <strong>${totalAnggota} orang</strong>.<br>• Hadir Latihan Terakhir: <strong>${hadir} orang (${Math.round((hadir/totalAnggota)*100)}%)</strong>.`;
+      }
+      if (q.includes('kas') || q.includes('uang') || q.includes('ukt') || q.includes('saldo')) {
+        return `💰 <strong>Analisis AI Keuangan & UKT:</strong><br>• Saldo Kas Bersih Saat Ini: <strong>Rp ${saldo.toLocaleString('id-ID')}</strong>.`;
+      }
+      if (q.includes('pengumuman') || q.includes('draf') || q.includes('buat')) {
+        const draf = `Diberitahukan kepada seluruh Pelatih, Asisten Pelatih, dan Anggota Pagar Nusa agar melaksanakan latihan rutin sesuai jadwal penugasan masing-masing tempat latihan.`;
+        return `✍️ <strong>Draf Pengumuman Siap Pakai dari AI:</strong><br><em>"${draf}"</em><br><button onclick="terapkanDrafAi('${draf}')" class="mt-2 px-3 py-1 rounded-lg green-gradient-btn text-white text-[11px] font-bold cursor-pointer">⚡ Posting Otomatis ke Pengumuman</button>`;
+      }
+      return `🤖 <strong>Asisten AI Pagar Nusa:</strong><br>Saat ini tercatat <strong>${dataPenugasanPelatih.length} tempat latihan</strong> dengan penugasan pelatih & asisten pelatih aktif, <strong>${totalAnggota} anggota</strong>, dan saldo kas <strong>Rp ${saldo.toLocaleString('id-ID')}</strong>.`;
+    }
+
+    function terapkanDrafAi(teks) {
+      daftarPengumuman.unshift({
+        id: Date.now(),
+        judul: 'Instruksi Jadwal Penugasan Pelatih & Latihan (Auto-AI)',
+        kategori: 'Latihan',
+        isi: teks,
+        penulis: `${currentUser.username} (via AI)`,
+        tanggal: '12 Des 2026 • Baru saja',
+        pinned: true
+      });
+      simpanSemuaData();
+      toggleAiPanel(false);
+      selectMenu('pengumuman');
+    }
+
+    function perintahCepatAi(teks) {
+      document.getElementById('ai-user-input').value = teks;
+      kirimPesanKeAi(new Event('submit'));
+    }
+
+    function kirimPesanKeAi(e) {
+      e.preventDefault();
+      const input = document.getElementById('ai-user-input');
+      const teks = input.value.trim();
+      if (!teks) return;
+      const box = document.getElementById('ai-chat-history');
+      box.innerHTML += `<div class="flex justify-end"><div class="max-w-[80%] p-3 rounded-2xl green-gradient text-white font-medium">${teks}</div></div>`;
+      const balasan = prosesOtakAi(teks);
+      box.innerHTML += `<div class="flex justify-start"><div class="max-w-[85%] p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-950 dark:text-emerald-100 leading-relaxed">${balasan}</div></div>`;
+      input.value = '';
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // ==================== ANIMASI PER PANEL BERTAHAP ====================
+    function jalankanAnimasiPanel(containerElement) {
+      if (!containerElement) return;
+      const panels = containerElement.querySelectorAll('.stagger-panel');
+      panels.forEach((panel, index) => {
+        panel.style.animation = 'none';
+        panel.style.opacity = '0';
+        void panel.offsetWidth;
+        panel.style.animation = '';
+        panel.style.animationDelay = `${index * 60}ms`;
+      });
+    }
+
+    // ==================== PANDUAN & TANYA CARA KERJA ====================
+    function bukaPanduan(modulId) {
+      const info = panduanModul[modulId] || { judul: 'Cara Kerja Modul', langkah: ['Modul ini siap digunakan.'] };
+      document.getElementById('panduan-judul').innerText = `❓ ${info.judul}`;
+      document.getElementById('panduan-isi').innerHTML = info.langkah.map(l => `<p class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 stagger-panel">${l}</p>`).join('');
+      document.getElementById('jawaban-tanya-modul').classList.add('hidden');
+      document.getElementById('input-tanya-modul').value = '';
+      const modal = document.getElementById('panduan-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      jalankanAnimasiPanel(modal);
+    }
+
+    function tutupPanduan() {
+      const modal = document.getElementById('panduan-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function kirimPertanyaanModul() {
+      const q = document.getElementById('input-tanya-modul').value.trim();
+      if (!q) return;
+      const ans = document.getElementById('jawaban-tanya-modul');
+      ans.innerHTML = prosesOtakAi(q);
+      ans.classList.remove('hidden');
+    }
+
+    function renderBannerCaraKerja(modulId, ringkasanSingkat) {
+      return `
+        <div class="stagger-panel mb-4 p-3 sm:p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-xs text-emerald-950 dark:text-emerald-100">
+            <span class="text-base">💡</span>
+            <span><strong>Cara Kerja:</strong> ${ringkasanSingkat}</span>
+          </div>
+          <button onclick="bukaPanduan('${modulId}')" class="px-3 py-1.5 rounded-xl green-gradient-btn text-white text-[11px] font-bold shadow cursor-pointer shrink-0">
+            ❓ Tanya Cara Kerja
+          </button>
+        </div>
+      `;
+    }
+
+    // ==================== LOGIN & SESSION ====================
+    function renderLoginScreen(isAdminLocked) {
+      const container = document.getElementById('login-card-container');
+      if (isAdminLocked) {
+        container.innerHTML = `
+          <div class="text-center py-4">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-amber-500/20 border border-amber-300/40 flex items-center justify-center text-3xl shadow-lg">🔒</div>
+            <h2 class="text-xl font-extrabold tracking-wide text-white">AKSES LOGIN TERKUNCI</h2>
+            <p class="text-xs text-emerald-100/90 mt-2 leading-relaxed">
+              Sesi <strong>Admin Utama</strong> sedang aktif. Template login dinonaktifkan sementara untuk mencegah akses ganda.
+            </p>
+            <button onclick="bukaKunciAdmin()" class="mt-6 w-full py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-bold text-white transition active:scale-95 cursor-pointer">
+              🔑 Verifikasi Sandi Admin untuk Membuka
+            </button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="text-center mb-7">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl green-gradient flex items-center justify-center text-3xl shadow-lg border border-white/30">🥋</div>
+            <h1 class="text-2xl font-extrabold tracking-wide">PAGAR NUSA DIGITAL</h1>
+            <p class="text-xs text-emerald-200 mt-1">Sistem Manajemen Perguruan & Kecerdasan Buatan</p>
+          </div>
+          <form onsubmit="handleLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-200 mb-1.5">Username / NIA</label>
+              <input type="text" id="login-user" value="admin_pn" required class="w-full px-4 py-3 rounded-xl bg-white text-slate-900 font-medium shadow-inner" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-200 mb-1.5">Kata Sandi</label>
+              <input type="password" id="login-pass" value="123456" required class="w-full px-4 py-3 rounded-xl bg-white text-slate-900 font-medium shadow-inner" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-200 mb-1.5">Masuk Sebagai</label>
+              <select id="login-role" class="w-full px-4 py-3 rounded-xl bg-white text-slate-900 font-semibold">
+                <option value="Admin">Admin (Akses Penuh & Kunci Login)</option>
+                <option value="Pelatih">Pelatih</option>
+                <option value="Bendahara">Bendahara</option>
+                <option value="Anggota">Anggota Biasa</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full py-3.5 mt-2 rounded-xl green-gradient-btn text-white font-bold tracking-wide shadow-lg cursor-pointer">MASUK KE APLIKASI</button>
+          </form>
+        `;
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('login-user').value;
+      const role = document.getElementById('login-role').value;
+      currentUser = { username, role };
+      localStorage.setItem('pn_user', JSON.stringify(currentUser));
+      if (role === 'Admin') localStorage.setItem('pn_admin_active_lock', 'true');
+      showApp(username, role);
+      renderPage(activeMenu);
+    }
+
+    function bukaKunciAdmin() {
+      const sandi = prompt('Masukkan Sandi Otorisasi Admin (default: 123456):');
+      if (sandi === '123456') {
+        localStorage.removeItem('pn_admin_active_lock');
+        renderLoginScreen(false);
+      } else if (sandi !== null) {
+        alert('Sandi Admin salah!');
+      }
+    }
+
+    function showApp(username, role) {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
+      document.getElementById('user-badge').innerText = `${username} (${role})`;
+    }
+
+    function handleLogout() {
+      const savedUser = JSON.parse(localStorage.getItem('pn_user') || '{}');
+      if (savedUser.role === 'Admin') localStorage.removeItem('pn_admin_active_lock');
+      localStorage.removeItem('pn_user');
+      location.reload();
+    }
+
+    function toggleDarkMode() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+      document.getElementById('theme-icon').innerText = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-text').innerText = isDark ? 'Mode Terang' : 'Mode Gelap';
+    }
+
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    let touchStartX = 0;
+    document.addEventListener('touchstart', e => touchStartX = e.changedTouches[0].screenX);
+    document.addEventListener('touchend', e => {
+      const touchEndX = e.changedTouches[0].screenX;
+      if (touchStartX < 35 && touchEndX - touchStartX > 70) toggleSidebar(true);
+      if (touchStartX - touchEndX > 70) toggleSidebar(false);
+    });
+
+    function renderSidebar() {
+      const container = document.getElementById('menu-container');
+      container.innerHTML = menus.filter(m => m.aktif).map(m => {
+        const isActive = m.id === activeMenu;
+        return `
+          <button onclick="selectMenu('${m.id}')"
+            class="menu-btn w-full flex items-center gap-3 px-3 py-2 rounded-2xl text-left cursor-pointer ${
+              isActive
+                ? 'green-gradient text-white font-bold shadow-md scale-[1.02]'
+                : 'hover:bg-emerald-500/15 text-slate-700 dark:text-emerald-100/85'
+            }">
+            <span class="glass-icon-green w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0 transition-transform duration-300 ${isActive ? 'scale-110 ring-2 ring-white/80' : ''}">
+              <span class="relative z-10 drop-shadow-xs">${m.icon}</span>
+            </span>
+            <span class="truncate">${m.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectMenu(id) {
+      activeMenu = id;
+      const menuObj = menus.find(m => m.id === id);
+      document.getElementById('page-title').innerText = `${menuObj.icon} ${menuObj.label}`;
+      renderSidebar();
+      renderPage(id);
+      if (window.innerWidth < 1024) toggleSidebar(false);
+    }
+
+    // ==================== PENCARIAN DASHBOARD ====================
+    function cariNamaDashboard(keyword) {
+      kataKunciPencarian = keyword;
+      renderHasilPencarianDashboard();
+    }
+
+    function renderHasilPencarianDashboard() {
+      const container = document.getElementById('hasil-pencarian-dashboard');
+      if (!container) return;
+      const q = kataKunciPencarian.trim().toLowerCase();
+      const hasil = dataPresensi.filter(a =>
+        a.nama.toLowerCase().includes(q) ||
+        a.nia.toLowerCase().includes(q) ||
+        a.ranting.toLowerCase().includes(q) ||
+        a.sabuk.toLowerCase().includes(q)
+      );
+      document.getElementById('jumlah-hasil-cari').innerText = `${hasil.length} Anggota`;
+      if (hasil.length === 0) {
+        container.innerHTML = `<div class="stagger-panel p-6 text-center rounded-2xl bg-white/40 dark:bg-emerald-900/20 border border-dashed border-emerald-500/30"><p class="text-sm font-bold">Nama "${kataKunciPencarian}" tidak ditemukan</p></div>`;
+        jalankanAnimasiPanel(container);
+        return;
+      }
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${hasil.map(item => `
+            <div class="stagger-panel p-4 rounded-2xl bg-white/80 dark:bg-emerald-900/35 border border-emerald-500/25 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">${item.nia}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-500/20 text-green-700 dark:text-green-300">${item.status}</span>
+              </div>
+              <h4 class="font-extrabold text-sm text-emerald-950 dark:text-white leading-snug">${item.nama}</h4>
+              <p class="text-xs text-slate-500 dark:text-emerald-200/70 mt-0.5">📍 ${item.ranting}</p>
+              <span class="inline-block mt-2 text-[10px] font-semibold px-2.5 py-1 rounded-lg green-gradient text-white">🥋 ${item.sabuk}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      jalankanAnimasiPanel(container);
+    }
+
+    // ==================== FILTER PENUGASAN PELATIH ====================
+    function filterDaftarPenugasan(keyword) {
+      filterTempatPelatih = keyword;
+      renderDaftarKartuPenugasan();
+    }
+
+    function renderDaftarKartuPenugasan() {
+      const container = document.getElementById('list-kartu-penugasan');
+      if (!container) return;
+      const q = filterTempatPelatih.trim().toLowerCase();
+      const hasil = dataPenugasanPelatih.filter(p =>
+        p.tempat.toLowerCase().includes(q) ||
+        p.kategoriTempat.toLowerCase().includes(q) ||
+        p.pelatihUtama.toLowerCase().includes(q) ||
+        p.asistenPelatih.toLowerCase().includes(q) ||
+        p.alamat.toLowerCase().includes(q)
+      );
+
+      if (hasil.length === 0) {
+        container.innerHTML = `<div class="stagger-panel p-6 text-center rounded-2xl bg-white/40 dark:bg-emerald-900/20 border border-dashed border-emerald-500/30 text-xs font-bold">Data penugasan "${filterTempatPelatih}" tidak ditemukan.</div>`;
+        jalankanAnimasiPanel(container);
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          ${hasil.map((item) => {
+            const asliIdx = dataPenugasanPelatih.findIndex(x => x.id === item.id);
+            const isButuhAsisten = item.status === 'Butuh Asisten';
+            return `
+              <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex flex-col justify-between gap-3 shadow-sm">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-800 dark:text-emerald-200">${item.kategoriTempat}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isButuhAsisten ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300' : 'green-gradient text-white'}">
+                      ${isButuhAsisten ? '⚠️ Butuh Asisten' : '✓ Aktif Bertugas'}
+                    </span>
+                  </div>
+                  <h3 class="font-extrabold text-sm sm:text-base text-emerald-950 dark:text-white">📍 ${item.tempat}</h3>
+                  <p class="text-[11px] text-slate-500 dark:text-emerald-200/70 mb-2.5">${item.alamat}</p>
+
+                  <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-1.5 text-xs">
+                    <div>
+                      <span class="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-300 block">🥋 Pelatih Utama:</span>
+                      <span class="font-extrabold text-emerald-950 dark:text-white">${item.pelatihUtama}</span>
+                    </div>
+                    <div class="pt-1 border-t border-emerald-500/15">
+                      <span class="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-300 block">🤝 Asisten Pelatih:</span>
+                      <span class="font-semibold text-slate-800 dark:text-emerald-100">${item.asistenPelatih}</span>
+                    </div>
+                  </div>
+                  <p class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 mt-2">🕒 Jadwal: ${item.jadwal}</p>
+                </div>
+
+                <div class="pt-2 border-t border-emerald-500/15 flex gap-2">
+                  <button onclick="editPenugasanPelatih(${asliIdx})" class="flex-1 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">
+                    ✏️ Edit / Rotasi Pelatih
+                  </button>
+                  <button onclick="hapusPenugasanPelatih(${asliIdx})" class="px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-600 dark:text-red-300 text-xs font-bold cursor-pointer">
+                    🗑️
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+      jalankanAnimasiPanel(container);
+    }
+
+    // ==================== RENDER SEMUA 20 MODUL ====================
+    function renderPage(id) {
+      const main = document.getElementById('main-content');
+      const isAdmin = currentUser.role === 'Admin';
+
+      if (id === 'dashboard') {
+        const totalHadir = dataPresensi.filter(d => d.status === 'Hadir').length;
+        main.innerHTML = `
+          ${renderBannerCaraKerja('dashboard', 'Pantau ringkasan statistik, titik penugasan pelatih, dan cari profil anggota secara instan.')}
+          <div class="space-y-5">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="stagger-panel glass-panel bg-white/70 dark:bg-emerald-950/50 border border-emerald-500/20 p-3.5 rounded-2xl shadow">
+                <p class="text-[11px] text-slate-500 dark:text-emerald-300/70 font-semibold">Total Anggota</p>
+                <p class="text-xl font-extrabold text-emerald-900 dark:text-white mt-0.5">${dataPresensi.length} Orang</p>
+              </div>
+              <div class="stagger-panel glass-panel bg-white/70 dark:bg-emerald-950/50 border border-emerald-500/20 p-3.5 rounded-2xl shadow">
+                <p class="text-[11px] text-slate-500 dark:text-emerald-300/70 font-semibold">Tempat Latihan</p>
+                <p class="text-xl font-extrabold text-green-600 dark:text-emerald-400 mt-0.5">${dataPenugasanPelatih.length} Lokasi</p>
+              </div>
+              <div class="stagger-panel glass-panel bg-white/70 dark:bg-emerald-950/50 border border-emerald-500/20 p-3.5 rounded-2xl shadow">
+                <p class="text-[11px] text-slate-500 dark:text-emerald-300/70 font-semibold">Hadir Hari Ini</p>
+                <p class="text-xl font-extrabold text-emerald-900 dark:text-white mt-0.5">${totalHadir} Anggota</p>
+              </div>
+              <div class="stagger-panel glass-panel bg-white/70 dark:bg-emerald-950/50 border border-emerald-500/20 p-3.5 rounded-2xl shadow">
+                <p class="text-[11px] text-slate-500 dark:text-emerald-300/70 font-semibold">Tingkatan Sabuk</p>
+                <p class="text-xl font-extrabold text-emerald-900 dark:text-white mt-0.5">${tingkatanSabuk.length} Tingkat</p>
+              </div>
+            </div>
+
+            <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/25 rounded-3xl p-4 sm:p-6 shadow-xl">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">🔍 Pencarian Cepat Anggota</h2>
+                <div class="flex items-center gap-2">
+                  <span id="jumlah-hasil-cari" class="px-2.5 py-1 rounded-full text-[11px] font-bold green-gradient text-white"></span>
+                  ${isAdmin ? `<button onclick="tambahBarisPresensi()" class="px-3 py-1.5 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Anggota</button>` : ''}
+                </div>
+              </div>
+              <div class="relative mb-4">
+                <span class="absolute inset-y-0 left-3.5 flex items-center text-emerald-600">🔎</span>
+                <input type="text" id="input-cari-dashboard" value="${kataKunciPencarian}" oninput="cariNamaDashboard(this.value)" placeholder="Ketik nama anggota, NIA, ranting, atau sabuk..." class="w-full pl-10 pr-20 py-3 rounded-2xl bg-white dark:bg-[#041d12] text-slate-900 dark:text-white text-sm font-medium border border-emerald-500/30 shadow-inner" />
+                <button onclick="document.getElementById('input-cari-dashboard').value=''; cariNamaDashboard('');" class="absolute inset-y-1.5 right-1.5 px-3 rounded-xl bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 text-xs font-bold cursor-pointer">Reset</button>
+              </div>
+              <div id="hasil-pencarian-dashboard"></div>
+            </div>
+          </div>
+        `;
+        renderHasilPencarianDashboard();
+
+      } else if (id === 'presensi') {
+        main.innerHTML = `
+          ${renderBannerCaraKerja('presensi', 'Pilih status kehadiran (Hadir/Sakit/Izin/Alfa) langsung di kolom tabel. Admin dapat menambah baris kehadiran baru.')}
+          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-2xl sm:rounded-3xl p-3 sm:p-6 shadow-xl">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">📋 Tabel Presensi Anggota</h2>
+              <button onclick="tambahBarisPresensi()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Presensi</button>
+            </div>
+            <div class="stagger-panel w-full rounded-xl sm:rounded-2xl border border-emerald-500/25 overflow-hidden">
+              <table class="w-full table-fixed text-left border-collapse text-[10px] sm:text-xs lg:text-sm">
+                <thead>
+                  <tr class="green-gradient text-white font-bold uppercase tracking-tighter sm:tracking-wider">
+                    <th class="w-[7%] py-2.5 px-1.5 sm:px-3 text-center">No</th>
+                    <th class="w-[24%] py-2.5 px-1.5 sm:px-3">Nama Anggota</th>
+                    <th class="w-[15%] py-2.5 px-1.5 sm:px-3">Ranting</th>
+                    <th class="w-[13%] py-2.5 px-1 sm:px-3">Tanggal</th>
+                    <th class="w-[14%] py-2.5 px-1 sm:px-3">Status</th>
+                    <th class="w-[14%] py-2.5 px-1 sm:px-3">Catatan</th>
+                    <th class="w-[13%] py-2.5 px-1.5 sm:px-3">Pelatih</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-emerald-500/15 bg-white/60 dark:bg-emerald-900/20">
+                  ${dataPresensi.map((row, idx) => `
+                    <tr class="hover:bg-emerald-500/10 transition align-top">
+                      <td class="py-2.5 px-1.5 sm:px-3 font-bold text-center">${row.no}</td>
+                      <td class="py-2.5 px-1.5 sm:px-3 font-bold text-emerald-950 dark:text-white break-words leading-snug">${row.nama}</td>
+                      <td class="py-2.5 px-1.5 sm:px-3 break-words leading-snug">${row.ranting}</td>
+                      <td class="py-2.5 px-1 sm:px-3 break-words leading-tight">${row.tanggal}</td>
+                      <td class="py-2.5 px-1 sm:px-3">
+                        <select onchange="dataPresensi[${idx}].status=this.value; simpanSemuaData();" class="w-full px-1 py-1 rounded-md text-[10px] sm:text-xs font-bold bg-white dark:bg-emerald-950 border border-emerald-500/30">
+                          <option ${row.status==='Hadir'?'selected':''}>Hadir</option>
+                          <option ${row.status==='Sakit'?'selected':''}>Sakit</option>
+                          <option ${row.status==='Izin'?'selected':''}>Izin</option>
+                          <option ${row.status==='Alfa'?'selected':''}>Alfa</option>
+                        </select>
+                      </td>
+                      <td class="py-2.5 px-1 sm:px-3">
+                        <input type="text" value="${row.catatan}" onchange="dataPresensi[${idx}].catatan=this.value; simpanSemuaData();" class="w-full px-1.5 py-1 rounded-md text-[10px] sm:text-xs bg-white/80 dark:bg-emerald-950/60 border border-emerald-500/20" />
+                      </td>
+                      <td class="py-2.5 px-1.5 sm:px-3 font-medium text-emerald-700 dark:text-emerald-300 break-words leading-snug">${row.pelatih}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+
+      } else if (id === 'anggota') {
+        main.innerHTML = `
+          ${renderBannerCaraKerja('anggota', 'Admin dapat mendaftarkan anggota baru, mengubah tingkatan sabuk, atau menonaktifkan akun anggota.')}
+          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">👥 Database Anggota Aktif</h2>
+              <button onclick="tambahBarisPresensi()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Anggota</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${dataPresensi.map((a, idx) => `
+                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex flex-col justify-between gap-2.5">
+                  <div>
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300">${a.nia}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${a.aktif ? 'bg-green-500/20 text-green-700 dark:text-green-300' : 'bg-red-500/20 text-red-600'}">${a.aktif ? '● Aktif' : '✕ Nonaktif'}</span>
+                    </div>
+                    <h3 class="font-extrabold text-sm sm:text-base text-emerald-950 dark:text-white">${a.nama}</h3>
+                    <p class="text-xs text-slate-500 dark:text-emerald-200/70">📍 Ranting: ${a.ranting}</p>
+                    <p class="text-xs font-bold text-emerald-700 dark:text-emerald-300 mt-1">🥋 Sabuk: ${a.sabuk}</p>
+                  </div>
+                  <div class="pt-2 border-t border-emerald-500/15 flex gap-2">
+                    <button onclick="ubahSabukAnggota(${idx})" class="flex-1 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 text-xs font-bold cursor-pointer">🔄 Ubah Sabuk</button>
+                    <button onclick="dataPresensi[${idx}].aktif=!dataPresensi[${idx}].aktif; simpanSemuaData(); renderPage('anggota')" class="px-3 py-1.5 rounded-lg bg-red-500/15 text-red-600 dark:text-red-300 text-xs font-bold cursor-pointer">${a.aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+      // MODUL BARU: PENEMPATAN & PENUGASAN PELATIH / ASISTEN PELATIH DI SETIAP TEMPAT LATIHAN
+      } else if (id === 'penugasan_pelatih') {
+        const totalTempat = dataPenugasanPelatih.length;
+        const aktifCount = dataPenugasanPelatih.filter(p => p.status === 'Aktif Bertugas').length;
+        const butuhAsistenCount = dataPenugasanPelatih.filter(p => p.status === 'Butuh Asisten').length;
+
+        main.innerHTML = `
+          ${renderBannerCaraKerja('penugasan_pelatih', 'Atur penempatan Pelatih Utama dan Asisten Pelatih di setiap tempat latihan (Ranting, Sekolah, Pesantren, maupun Lapangan Umum).')}
+          <div class="space-y-4">
+            <!-- Ringkasan Penugasan -->
+            <div class="grid grid-cols-3 gap-3">
+              <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 p-3.5 rounded-2xl border border-emerald-500/20">
+                <p class="text-[10px] font-bold text-slate-500">Total Tempat Latihan</p>
+                <p class="text-base sm:text-xl font-extrabold text-emerald-950 dark:text-white">${totalTempat} Lokasi</p>
+              </div>
+              <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 p-3.5 rounded-2xl border border-emerald-500/20">
+                <p class="text-[10px] font-bold text-slate-500">Tim Pelatih Lengkap</p>
+                <p class="text-base sm:text-xl font-extrabold text-green-600">${aktifCount} Lokasi</p>
+              </div>
+              <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 p-3.5 rounded-2xl border border-emerald-500/20">
+                <p class="text-[10px] font-bold text-slate-500">Butuh Asisten</p>
+                <p class="text-base sm:text-xl font-extrabold text-amber-600">${butuhAsistenCount} Lokasi</p>
+              </div>
+            </div>
+
+            <!-- Panel Utama Penugasan -->
+            <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">🥋 Penempatan Pelatih & Asisten Pelatih</h2>
+                  <p class="text-xs text-slate-500 dark:text-emerald-200/70">Kelola distribusi pelatih utama dan asisten di seluruh titik latihan.</p>
+                </div>
+                <button onclick="tambahPenugasanPelatih()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Penugasan</button>
+              </div>
+
+              <!-- Pencarian Cepat Tempat / Nama Pelatih -->
+              <div class="relative">
+                <span class="absolute inset-y-0 left-3.5 flex items-center text-emerald-600">🔎</span>
+                <input type="text" value="${filterTempatPelatih}" oninput="filterDaftarPenugasan(this.value)" placeholder="Cari tempat latihan, sekolah, pesantren, atau nama pelatih..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-[#041d12] text-xs font-medium border border-emerald-500/30" />
+              </div>
+
+              <div id="list-kartu-penugasan"></div>
+            </div>
+          </div>
+        `;
+        renderDaftarKartuPenugasan();
+
+      } else if (id === 'mandat') {
+        main.innerHTML = `
+          ${renderBannerCaraKerja('mandat', 'Admin dapat menambahkan & menerbitkan Surat Keputusan (SK) pengangkatan pengurus atau pelatih baru.')}
+          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">📜 Surat Pengangkatan Mandat</h2>
+              <button onclick="tambahMandat()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Mandat</button>
+            </div>
+            <div class="space-y-3">
+              ${dataMandat.map(m => `
+                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold green-gradient text-white">No. SK: ${m.noSk}</span>
+                  <h3 class="font-extrabold text-sm sm:text-base mt-1.5 text-emerald-950 dark:text-white">${m.nama}</h3>
+                  <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Jabatan: ${m.jabatan} (${m.ranting})</p>
+                  <p class="text-[11px] text-slate-500 dark:text-emerald-200/70 mt-1">Masa Bakti: ${m.periode}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+      } else if (id === 'kegiatan') {
+        main.innerHTML = `
+          ${renderBannerCaraKerja('kegiatan', 'Admin dapat menambahkan jadwal latihan gabungan, bakti sosial, dan kejuaraan beserta lokasinya.')}
+          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">📅 Agenda & Kegiatan Perguruan</h2>
+              <button onclick="tambahKegiatan()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Kegiatan</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              ${dataKegiatan.map(k => `
+                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold green-gradient text-white">${k.status}</span>
+                  <h3 class="font-extrabold text-sm mt-2 text-emerald-950 dark:text-white">${k.judul}</h3>
+                  <p class="text-xs text-slate-500 dark:text-emerald-200/70 mt-1">🗓️ ${k.tanggal}</p>
+                  <p class="text-xs text-slate-500 dark:text-emerald-200/70">📍 ${k.lokasi}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+      } else if (id === 'materi') {
+        main.innerHTML = `
+          ${renderBannerCaraKerja('materi', 'Admin dapat menambahkan materi jurus baru pada tiap tingkatan sabuk dari Polos hingga Selendang Hijau.')}
+          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">📖 Kurikulum Materi Silat Per Tingkatan</h2>
+              <button onclick="tambahMateriGlobal()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Materi Silat</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${tingkatanSabuk.map((s, i) => `
+                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full green-gradient text-white">Level ${i + 1}</span>
+                    <button onclick="tambahMateri(${i})" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 cursor-pointer">+ Tambah Jurus</button>
+                  </div>
+                  <h3 class="font-extrabold text-sm mt-1.5 text-emerald-950 dark:text-white">${s.nama}</h3>
+                  <ul class="mt-2 space-y-1 text-xs text-slate-700 dark:text-emerald-100/85">
+                    ${s.materi.map(m => `<li>✓ ${m}</li>`).join('')}
+                  </ul>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+      } else if (id === 'bank_materi') {
+        main.innerHTML = `
+          ${renderBannerCaraKerja('bank_materi', 'Admin dapat menambah Bab PDF baru atau mengedit isi dokumen PDF jurus secara langsung.')}
+          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">📂 Bank Materi Jurus (Bab & PDF)</h2>
+              <button onclick="tambahBabPdf()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Bab PDF</button>
+            </div>
+            <div class="space-y-3">
+              ${dataBankMateri.map((b, idx) => `
+                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div>
+                      <span class="text-[10px] font-extrabold uppercase text-emerald-700 dark:text-emerald-300">${b.bab}</span>
+                      <h3 class="font-extrabold text-sm text-emerald-950 dark:text-white">📄 ${b.judul}</h3>
+                    </div>
+                    <button onclick="editPdfMateri(${idx})" class="px-3 py-1.5 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">✏️ Edit Isi PDF</button>
+                  </div>
+                  <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-slate-700 dark:text-emerald-100/90 leading-relaxed">
+                    ${b.isiPdf}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+      } else if (id === 'kas') {
+        const totalMasuk = dataKas.filter(k => k.jenis === 'Masuk').reduce((a, b) => a + b.nominal, 0);
+        const totalKeluar = dataKas.filter(k => k.jenis === 'Keluar').reduce((a, b) => a + b.nominal, 0);
+        const saldo = totalMasuk - totalKeluar;
+        main.innerHTML = `
+          ${renderBannerCaraKerja('kas', 'Admin & Bendahara dapat menambah catatan pemasukan iuran dan pengeluaran kas secara langsung.')}
+          <div class="space-y-4">
+            <div class="grid grid-cols-3 gap-3">
+              <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 p-3.5 rounded-2xl border border-emerald-500/20">
+                <p class="text-[10px] font-bold text-slate-500">Pemasukan</p>
+                <p class="text-sm sm:text-lg font-extrabold text-green-600">Rp ${totalMasuk.toLocaleString('id-ID')}</p>
+              </div>
+              <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 p-3.5 rounded-2xl border border-emerald-500/20">
+                <p class="text-[10px] font-bold text-slate-500">Pengeluaran</p>
+                <p class="text-sm sm:text-lg font-extrabold text-red-500">Rp ${totalKeluar.toLocaleString('id-ID')}</p>
+              </div>
+              <div class="stagger-panel glass-panel green-gradient text-white p-3.5 rounded-2xl shadow">
+                <p class="text-[10px] font-bold opacity-85">Saldo Kas</p>
+                <p class="text-sm sm:text-lg font-extrabold">Rp ${saldo.toLocaleString('id-ID')}</p>
+              </div>
+            </div>
+            <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">💰 Riwayat Transaksi Kas & Iuran</h2>
+                <button onclick="tambahTransaksiKas()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Transaksi</button>
+              </div>
+              <div class="space-y-2">
+                ${dataKas.map(k => `
+                  <div class="stagger-panel p-3 rounded-xl bg-white/80 dark:bg-emerald-900/30 border border-emerald-500/20 flex items-center justify-between gap-2 text-xs">
+                    <div>
+                      <p class="font-bold text-emerald-950 dark:text-white">${k.keterangan}</p>
+                      <p class="text-[10px] text-slate-500">${k.tanggal}</p>
+                    </div>
+                    <span class="font-extrabold ${k.jenis==='Masuk' ? 'text-green-600' : 'text-red-500'}">
+                      ${k.jenis==='Masuk' ? '+' : '-'} Rp ${k.nominal.toLocaleString('id-ID')}
+                    </span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+      } else if (id === 'pengumuman') {
+        const urutPengumuman = [...daftarPengumuman].sort((a, b) => (b.pinned === true) - (a.pinned === true));
+        main.innerHTML = `
+          ${renderBannerCaraKerja('pengumuman', 'Admin dapat menambahkan pengumuman resmi baru dan menyematkannya di urutan paling atas.')}
+          <div class="space-y-4">
+            <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/60 border border-emerald-500/25 rounded-3xl p-4 sm:p-5 shadow-xl">
+              <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300 mb-3">✍️ Tambah Pengumuman Resmi</h2>
+              <form onsubmit="simpanPengumuman(event)" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <input type="text" id="pengumuman-judul" required placeholder="Judul Pengumuman..." class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#041d12] text-slate-900 dark:text-white text-xs font-semibold border border-emerald-500/30" />
+                  <select id="pengumuman-kategori" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#041d12] text-slate-900 dark:text-white text-xs font-bold border border-emerald-500/30">
+                    <option value="Penting">🚨 Penting</option>
+                    <option value="UKT">🥋 Info UKT</option>
+                    <option value="Latihan">📅 Latihan</option>
+                    <option value="Umum">📢 Umum</option>
+                  </select>
+                </div>
+                <textarea id="pengumuman-isi" rows="2" required placeholder="Isi pengumuman resmi..." class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-[#041d12] text-slate-900 dark:text-white text-xs border border-emerald-500/30"></textarea>
+                <div class="flex items-center justify-between">
+                  <label class="flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" id="pengumuman-pin" class="accent-emerald-600" /> 📌 Sematkan di atas</label>
+                  <button type="submit" class="px-4 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Publikasikan</button>
+                </div>
+              </form>
+            </div>
+            <div class="space-y-3">
+              ${urutPengumuman.map(item => `
+                <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border ${item.pinned ? 'border-emerald-500 ring-2 ring-emerald-500/20' : 'border-emerald-500/20'} rounded-2xl p-4 shadow">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <div class="flex items-center gap-1.5">
+                      ${item.pinned ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold green-gradient text-white">📌 Disematkan</span>' : ''}
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">${item.kategori}</span>
+                      <span class="text-[10px] text-slate-500">${item.tanggal}</span>
+                    </div>
+                    <button onclick="hapusPengumuman(${item.id})" class="text-xs text-red-500 font-bold cursor-pointer">🗑️</button>
+                  </div>
+                  <h3 class="font-extrabold text-sm text-emerald-950 dark:text-white">${item.judul}</h3>
+                  <p class="text-xs text-slate-700 dark:text-emerald-100/85 mt-1 leading-relaxed">${item.isi}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+      } else if (id === 'chat') {
+        const pesanList = dataChat[activeChatRoom] || [];
+        const ruangList = [
+          { id: 'umum', label: '🌐 Grup Umum' },
+          { id: 'pelatih', label: '🥋 Grup Pelatih' },
+          { id: 'pengurus', label: '🛡️ Grup Pengurus' }
+        ];
+        main.innerHTML = `
+          ${renderBannerCaraKerja('chat', 'Pilih saluran ruang obrolan di atas, ketik pesan di bawah, dan tekan Kirim.')}
+          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/60 border border-emerald-500/25 rounded-3xl shadow-xl flex flex-col h-[68vh] overflow-hidden">
+            <div class="p-3 border-b border-emerald-500/20 bg-white/50 dark:bg-emerald-900/30 flex gap-1.5 overflow-x-auto">
+              ${ruangList.map(r => `
+                <button onclick="activeChatRoom='${r.id}'; renderPage('chat')" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer ${activeChatRoom === r.id ? 'green-gradient text-white shadow' : 'bg-emerald-500/15 text-emerald-900 dark:text-emerald-200'}">${r.label}</button>
+              `).join('')}
+            </div>
+            <div id="chat-messages-box" class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-2.5">
+              ${pesanList.map(msg => {
+                const isMe = msg.pengirim === currentUser.username;
+                return `
+                  <div class="stagger-panel flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+                    <span class="text-[10px] font-bold text-emerald-900 dark:text-emerald-200 mb-0.5 px-1">${msg.pengirim} (${msg.role})</span>
+                    <div class="max-w-[80%] px-3.5 py-2 rounded-2xl text-xs shadow-sm ${isMe ? 'green-gradient text-white' : 'bg-white dark:bg-emerald-900/70 border border-emerald-500/20'}">
+                      <p>${msg.teks}</p>
+                      <span class="block text-[9px] opacity-75 text-right mt-1">${msg.waktu}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <form onsubmit="kirimPesanChat(event)" class="p-2.5 border-t border-emerald-500/20 bg-white/70 dark:bg-[#041d12]/80 flex gap-2">
+              <input type="text" id="input-pesan-chat" autocomplete="off" placeholder="Tulis pesan..." class="flex-1 px-3.5 py-2 rounded-xl bg-white dark:bg-emerald-950 text-xs border border-emerald-500/30" />
+              <button type="submit" class="px-4 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">Kirim ➤</button>
+            </form>
+          </div>
+        `;
+        const chatBox = document.getElementById('chat-messages-box');
+        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+
+      } else if (id === 'arsip') {
+        main.innerHTML = `
+          ${renderBannerCaraKerja('arsip', 'Admin dapat menambahkan dokumen arsip organisasi baru (AD/ART, Proposal, SK, Sertifikat).')}
+          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">🗂️ Arsip Dokumen Organisasi</h2>
+              <button onclick="tambahArsip()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Arsip</button>
+            </div>
+            <div class="space-y-2.5">
+              ${dataArsip.map(a => `
+                <div class="stagger-panel p-3.5 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex items-center justify-between">
+                  <div>
+                    <span class="text-[10px] font-bold text-emerald-600">${a.kode} • ${a.kategori} (${a.tahun})</span>
+                    <h3 class="font-bold text-sm text-emerald-950 dark:text-white">${a.nama}</h3>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-xs font-bold">📄 Tersimpan</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+      } else if (id === 'pelatihan') {
+        main.innerHTML = `
+          ${renderBannerCaraKerja('pelatihan', 'Admin dapat menambahkan program Diklat Pelatih, Penataran Wasit Juri, dan pengkaderan baru.')}
+          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">🎓 Program Pelatihan & Pengkaderan</h2>
+              <button onclick="tambahPelatihan()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Pelatihan</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${dataPelatihan.map(p => `
+                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold green-gradient text-white">${p.status}</span>
+                  <h3 class="font-extrabold text-sm mt-2 text-emerald-950 dark:text-white">${p.nama}</h3>
+                  <p class="text-xs text-slate-500 mt-1">🗓️ Jadwal: ${p.tanggal} • 👥 Kuota: ${p.peserta}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+      } else if (id === 'ukt') {
+        main.innerHTML = `
+          ${renderBannerCaraKerja('ukt', 'Admin dapat mendaftarkan peserta UKT baru, mencatat cicilan pembayaran, serta menambah materi ujian tiap sabuk.')}
+          <div class="space-y-5">
+            <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">💵 Peserta & Cicilan Pembayaran UKT</h2>
+                <button onclick="daftarPesertaUkt()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Peserta UKT</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${dataPendaftaranUkt.map((u, idx) => {
+                  const lunas = u.terbayar >= u.tagihan;
+                  return `
+                    <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 space-y-2">
+                      <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${lunas ? 'bg-green-500/20 text-green-700 dark:text-green-300' : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'}">${lunas ? '✓ LUNAS' : '⏳ CICILAN'}</span>
+                        <button onclick="editDataPesertaUkt(${idx})" class="text-xs font-bold text-amber-600 cursor-pointer">✏️ Edit Data</button>
+                      </div>
+                      <h3 class="font-extrabold text-sm text-emerald-950 dark:text-white">${u.nama}</h3>
+                      <p class="text-xs text-emerald-700 dark:text-emerald-300 font-semibold">Target: ${u.targetSabuk}</p>
+                      <p class="text-[11px] text-slate-500">NIK: ${u.nik || '-'} | HP: ${u.telp || '-'} | Wali: ${u.wali || '-'}</p>
+                      <div class="pt-2 border-t border-emerald-500/15 flex items-center justify-between text-xs">
+                        <span>Terbayar: <strong>Rp ${u.terbayar.toLocaleString('id-ID')}</strong> / Rp ${u.tagihan.toLocaleString('id-ID')}</span>
+                        ${!lunas ? `<button onclick="bayarCicilanUkt(${idx})" class="px-2.5 py-1 rounded-lg green-gradient-btn text-white text-[11px] font-bold cursor-pointer">+ Cicilan</button>` : ''}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
+              <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300 mb-3">📝 Kurikulum Materi Ujian Tiap Tingkatan</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${tingkatanSabuk.map((sabuk, index) => `
+                  <div class="stagger-panel p-3.5 rounded-2xl bg-white/80 dark:bg-emerald-900/30 border border-emerald-500/20">
+                    <div class="flex items-center justify-between mb-1">
+                      <h3 class="font-bold text-sm text-emerald-950 dark:text-white">${index + 1}. ${sabuk.nama}</h3>
+                      <button onclick="tambahMateri(${index})" class="text-[11px] font-bold text-emerald-600 cursor-pointer">+ Materi</button>
+                    </div>
+                    <p class="text-[11px] font-semibold text-emerald-600 mb-2">Biaya UKT: Rp ${sabuk.biaya.toLocaleString('id-ID')}</p>
+                    <ul class="space-y-1 text-xs">
+                      ${sabuk.materi.map((m, mIdx) => `
+                        <li class="flex justify-between bg-emerald-500/10 px-2 py-1 rounded">
+                          <span>• ${m}</span>
+                          <button onclick="hapusMateri(${index}, ${mIdx})" class="text-red-500 font-bold cursor-pointer">×</button>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+      } else if (id === 'prestasi') {
+        main.innerHTML = `
+          ${renderBannerCaraKerja('prestasi', 'Admin dapat menambahkan perolehan medali kejuaraan dan prestasi atlet Pagar Nusa.')}
+          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">🏆 Daftar Prestasi & Kejuaraan</h2>
+              <button onclick="tambahPrestasi()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Prestasi</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${dataPrestasi.map(p => `
+                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-400/25 text-amber-800 dark:text-amber-200">${p.medali}</span>
+                  <h3 class="font-extrabold text-sm mt-2 text-emerald-950 dark:text-white">${p.atlet}</h3>
+                  <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">${p.kejuaraan}</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Kategori: ${p.kategori}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+      } else if (id === 'kesehatan') {
+        main.innerHTML = `
+          ${renderBannerCaraKerja('kesehatan', 'Admin dapat menambahkan prosedur SOP Pertolongan Pertama (P3K) penanganan cedera silat baru.')}
+          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">🩹 Panduan Pertolongan Pertama (P3K Silat)</h2>
+              <button onclick="tambahKesehatan()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah SOP P3K</button>
+            </div>
+            <div class="space-y-3">
+              ${dataKesehatan.map(k => `
+                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
+                  <h3 class="font-extrabold text-sm text-red-600 dark:text-red-300">🚑 ${k.jenis}</h3>
+                  <p class="text-xs text-slate-700 dark:text-emerald-100/85 mt-1 leading-relaxed">${k.penanganan}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+      } else if (id === 'laporan') {
+        main.innerHTML = `
+          ${renderBannerCaraKerja('laporan', 'Admin dapat menambahkan catatan evaluasi laporan bulanan organisasi dan mencetak laporan terpadu.')}
+          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">📊 Laporan Terpadu Organisasi</h2>
+              <div class="flex gap-2">
+                <button onclick="tambahLaporan()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Laporan</button>
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 text-xs font-bold cursor-pointer">🖨️ Cetak</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+              <div class="stagger-panel p-3.5 rounded-2xl bg-white/80 dark:bg-emerald-900/30 border border-emerald-500/20">
+                <p class="text-xs text-slate-500">Total Anggota</p>
+                <p class="text-lg font-extrabold">${dataPresensi.length}</p>
+              </div>
+              <div class="stagger-panel p-3.5 rounded-2xl bg-white/80 dark:bg-emerald-900/30 border border-emerald-500/20">
+                <p class="text-xs text-slate-500">Tempat Latihan</p>
+                <p class="text-lg font-extrabold">${dataPenugasanPelatih.length}</p>
+              </div>
+              <div class="stagger-panel p-3.5 rounded-2xl bg-white/80 dark:bg-emerald-900/30 border border-emerald-500/20">
+                <p class="text-xs text-slate-500">Peserta UKT</p>
+                <p class="text-lg font-extrabold">${dataPendaftaranUkt.length}</p>
+              </div>
+              <div class="stagger-panel p-3.5 rounded-2xl bg-white/80 dark:bg-emerald-900/30 border border-emerald-500/20">
+                <p class="text-xs text-slate-500">Medali Prestasi</p>
+                <p class="text-lg font-extrabold">${dataPrestasi.length}</p>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              ${dataLaporanCatatan.map(l => `
+                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
+                  <span class="text-[10px] font-bold text-emerald-600">${l.periode}</span>
+                  <h3 class="font-extrabold text-sm text-emerald-950 dark:text-white">${l.judul}</h3>
+                  <p class="text-xs text-slate-600 dark:text-emerald-100/80 mt-1">${l.ringkasan}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+      } else if (id === 'mitra') {
+        main.innerHTML = `
+          ${renderBannerCaraKerja('mitra', 'Admin dapat menambahkan lembaga mitra sekolah, pesantren, dan klinik yang bekerja sama dengan perguruan.')}
+          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">🤝 Kerjasama & Mitra Perguruan</h2>
+              <button onclick="tambahMitra()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Mitra</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${dataMitra.map(m => `
+                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-green-500/20 text-green-700 dark:text-green-300">${m.status}</span>
+                  <h3 class="font-extrabold text-sm mt-1.5 text-emerald-950 dark:text-white">${m.nama}</h3>
+                  <p class="text-xs text-emerald-700 dark:text-emerald-300">${m.jenis}</p>
+                  <p class="text-[11px] text-slate-500 mt-1">📞 Kontak: ${m.kontak}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+      } else if (id === 'peta') {
+        main.innerHTML = `
+          ${renderBannerCaraKerja('peta', 'Admin dapat menambahkan lokasi ranting baru lengkap dengan alamat, jadwal latihan, dan navigasi Google Maps.')}
+          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">📍 Peta & Lokasi Ranting Latihan</h2>
+              <button onclick="tambahRanting()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Ranting</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              ${dataRanting.map(r => `
+                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex flex-col justify-between gap-3">
+                  <div>
+                    <h3 class="font-extrabold text-sm text-emerald-950 dark:text-white">📍 ${r.nama}</h3>
+                    <p class="text-xs text-slate-600 dark:text-emerald-100/80 mt-1">${r.alamat}</p>
+                    <p class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 mt-1.5">🕒 ${r.jadwal}</p>
+                    <p class="text-[11px] text-slate-500">🥋 Pelatih: ${r.pelatih}</p>
+                  </div>
+                  <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.nama + ' ' + r.alamat)}" target="_blank"
+                    class="w-full py-2 rounded-xl green-gradient-btn text-white text-center text-xs font-bold shadow">
+                    🗺️ Buka Lokasi di Peta
+                  </a>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+      } else if (id === 'pengaturan') {
+        main.innerHTML = `
+          ${renderBannerCaraKerja('pengaturan', 'Pusat kontrol untuk mengatur seluruh menu modul serta menambah/mengedit Tingkatan Sabuk & Biaya UKT.')}
+          <div class="space-y-6">
+            <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
+              <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300 mb-1">⚙️ Pengaturan Semua Menu & Modul</h2>
+              <p class="text-xs text-slate-500 dark:text-emerald-200/70 mb-4">Aktifkan atau nonaktifkan tampilan modul di sidebar, atau klik "Buka" untuk langsung masuk ke modul tersebut.</p>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                ${menus.map((m, idx) => `
+                  <div class="stagger-panel p-3 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="glass-icon-green w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0">
+                        <span class="relative z-10">${m.icon}</span>
+                      </span>
+                      <span class="font-bold text-xs text-emerald-950 dark:text-white truncate">${m.label}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button onclick="selectMenu('${m.id}')" class="px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 text-[10px] font-bold cursor-pointer">Buka</button>
+                      ${m.id !== 'pengaturan' && m.id !== 'dashboard' ? `
+                        <button onclick="toggleModulAktif(${idx})" class="px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${m.aktif ? 'green-gradient text-white' : 'bg-red-500/20 text-red-600'}">
+                          ${m.aktif ? 'ON' : 'OFF'}
+                        </button>
+                      ` : '<span class="text-[10px] font-bold text-emerald-600 px-1">Utama</span>'}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                  <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">🥋 Pengaturan Tingkatan Sabuk & Tarif UKT</h2>
+                  <p class="text-xs text-slate-500 dark:text-emerald-200/70">Tambah atau edit nama sabuk, biaya UKT, dan materi ujian tiap tingkatan.</p>
+                </div>
+                <button onclick="tambahTingkatan()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Sabuk</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${tingkatanSabuk.map((sabuk, index) => `
+                  <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold green-gradient text-white">Tingkat ${index + 1}</span>
+                      <div class="flex gap-1.5">
+                        <button onclick="editTingkatan(${index})" class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-bold cursor-pointer">✏️ Edit</button>
+                        <button onclick="hapusTingkatan(${index})" class="px-2 py-1 rounded-lg bg-red-500/20 text-red-600 text-xs font-bold cursor-pointer">🗑️</button>
+                      </div>
+                    </div>
+                    <h3 class="font-bold text-sm text-emerald-950 dark:text-white">${sabuk.nama}</h3>
+                    <p class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Biaya UKT: Rp ${sabuk.biaya.toLocaleString('id-ID')}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      jalankanAnimasiPanel(main);
+    }
+
+    // ==================== FUNGSI AKSI PENEMPATAN & PENUGASAN PELATIH ====================
+    function tambahPenugasanPelatih() {
+      const tempat = prompt('Nama Tempat Latihan (Ranting / Sekolah / Pesantren / Lapangan):');
+      if (!tempat) return;
+      const kategoriTempat = prompt('Jenis Tempat (misal: Ranting Cabang, Sekolah / Madrasah, Pondok Pesantren, Padepokan):', 'Ranting Cabang') || 'Tempat Latihan';
+      const alamat = prompt('Alamat Lokasi Latihan:', 'Karawang') || 'Karawang';
+      const pelatihUtama = prompt('Nama Pelatih Utama yang Ditugaskan:', 'Kang Ahmad Fauzi') || '-';
+      const asistenPelatih = prompt('Nama Asisten Pelatih (pisahkan dengan koma jika lebih dari 1, atau kosongkan jika belum ada):', '') || 'Belum Ditugaskan';
+      const jadwal = prompt('Hari & Jam Latihan:', 'Sabtu • 16.00 - 18.00 WIB') || 'Sesuai Jadwal';
+      const status = asistenPelatih.toLowerCase().includes('belum') ? 'Butuh Asisten' : 'Aktif Bertugas';
+
+      dataPenugasanPelatih.unshift({
+        id: Date.now(),
+        tempat,
+        kategoriTempat,
+        alamat,
+        pelatihUtama,
+        asistenPelatih,
+        jadwal,
+        status
+      });
+      simpanSemuaData();
+      renderPage('penugasan_pelatih');
+    }
+
+    function editPenugasanPelatih(idx) {
+      const item = dataPenugasanPelatih[idx];
+      if (!item) return;
+      const tempat = prompt('Edit Nama Tempat Latihan:', item.tempat);
+      if (tempat === null) return;
+      const pelatihUtama = prompt('Edit / Ganti Pelatih Utama:', item.pelatihUtama) ?? item.pelatihUtama;
+      const asistenPelatih = prompt('Edit / Tugaskan Asisten Pelatih:', item.asistenPelatih) ?? item.asistenPelatih;
+      const jadwal = prompt('Edit Hari & Jam Latihan:', item.jadwal) ?? item.jadwal;
+
+      item.tempat = tempat.trim() || item.tempat;
+      item.pelatihUtama = pelatihUtama.trim() || '-';
+      item.asistenPelatih = asistenPelatih.trim() || 'Belum Ditugaskan';
+      item.jadwal = jadwal.trim() || item.jadwal;
+      item.status = item.asistenPelatih.toLowerCase().includes('belum') ? 'Butuh Asisten' : 'Aktif Bertugas';
+
+      simpanSemuaData();
+      renderPage('penugasan_pelatih');
+    }
+
+    function hapusPenugasanPelatih(idx) {
+      if (confirm(`Hapus penugasan pelatih di "${dataPenugasanPelatih[idx].tempat}"?`)) {
+        dataPenugasanPelatih.splice(idx, 1);
+        simpanSemuaData();
+        renderPage('penugasan_pelatih');
+      }
+    }
+
+    // ==================== FUNGSI TAMBAH & EDIT MODUL LAINNYA ====================
+    function toggleModulAktif(idx) {
+      menus[idx].aktif = !menus[idx].aktif;
+      renderSidebar();
+      renderPage('pengaturan');
+    }
+
+    function tambahBarisPresensi() {
+      const nama = prompt('Masukkan Nama Lengkap Anggota:');
+      if (!nama) return;
+      const ranting = prompt('Masukkan Nama Ranting:', 'Sukatani Pusat') || 'Sukatani Pusat';
+      dataPresensi.push({
+        no: dataPresensi.length + 1,
+        nia: `PN-2026-00${dataPresensi.length + 1}`,
+        nama, ranting, sabuk: 'Polos (Tanpa Sabuk)',
+        tanggal: '2026-12-12', status: 'Hadir', catatan: '-',
+        pelatih: 'Kang Ahmad Fauzi', statusUkt: 'Belum Bayar', aktif: true
+      });
+      simpanSemuaData();
+      renderPage(activeMenu);
+    }
+
+    function ubahSabukAnggota(idx) {
+      const daftar = tingkatanSabuk.map((s, i) => `${i + 1}. ${s.nama}`).join('\n');
+      const pilih = prompt(`Pilih nomor tingkatan sabuk baru untuk ${dataPresensi[idx].nama}:\n${daftar}`);
+      const nomor = Number(pilih) - 1;
+      if (tingkatanSabuk[nomor]) {
+        dataPresensi[idx].sabuk = tingkatanSabuk[nomor].nama;
+        simpanSemuaData();
+        renderPage('anggota');
+      }
+    }
+
+    function tambahMandat() {
+      const nama = prompt('Nama Penerima Mandat:');
+      if (!nama) return;
+      const jabatan = prompt('Jabatan Mandat:', 'Ketua Ranting') || 'Ketua Ranting';
+      const ranting = prompt('Wilayah Ranting:', 'Sukatani Pusat') || 'Sukatani Pusat';
+      dataMandat.unshift({ noSk: `00${dataMandat.length + 1}/SK-PN/XII/2026`, nama, jabatan, ranting, periode: '2026 - 2029' });
+      simpanSemuaData();
+      renderPage('mandat');
+    }
+
+    function tambahKegiatan() {
+      const judul = prompt('Nama Kegiatan:');
+      if (!judul) return;
+      const tanggal = prompt('Tanggal Pelaksanaan:', '25 Des 2026') || '25 Des 2026';
+      const lokasi = prompt('Lokasi Kegiatan:', 'Lapangan Utama') || 'Lapangan Utama';
+      dataKegiatan.unshift({ judul, tanggal, lokasi, status: 'Terjadwal' });
+      simpanSemuaData();
+      renderPage('kegiatan');
+    }
+
+    function tambahMateriGlobal() {
+      const daftar = tingkatanSabuk.map((s, i) => `${i + 1}. ${s.nama}`).join('\n');
+      const pilih = prompt(`Pilih nomor tingkatan sabuk untuk menambah materi:\n${daftar}`);
+      const idx = Number(pilih) - 1;
+      if (tingkatanSabuk[idx]) tambahMateri(idx);
+    }
+
+    function tambahBabPdf() {
+      const bab = prompt('Judul Bab (misal: Bab 3: Jurus Senjata):');
+      if (!bab) return;
+      const judul = prompt('Nama File PDF:', 'Materi_Jurus_Baru.pdf') || 'Materi.pdf';
+      const isiPdf = prompt('Isi / Ringkasan Dokumen PDF:', 'Materi teknik jurus lengkap.') || '-';
+      dataBankMateri.push({ bab, judul, isiPdf });
+      simpanSemuaData();
+      renderPage('bank_materi');
+    }
+
+    function editPdfMateri(idx) {
+      const baru = prompt(`Edit Isi Dokumen PDF (${dataBankMateri[idx].judul}):`, dataBankMateri[idx].isiPdf);
+      if (baru !== null && baru.trim() !== '') {
+        dataBankMateri[idx].isiPdf = baru.trim();
+        simpanSemuaData();
+        renderPage('bank_materi');
+      }
+    }
+
+    function tambahTransaksiKas() {
+      const keterangan = prompt('Keterangan Transaksi Kas:');
+      if (!keterangan) return;
+      const jenis = confirm('Klik OK jika PEMASUKAN, klik Cancel jika PENGELUARAN') ? 'Masuk' : 'Keluar';
+      const nominal = Number(prompt('Nominal (Rp):', '100000')) || 0;
+      dataKas.unshift({ tanggal: '12 Des 2026', keterangan, jenis, nominal });
+      simpanSemuaData();
+      renderPage('kas');
+    }
+
+    function simpanPengumuman(e) {
+      e.preventDefault();
+      const judul = document.getElementById('pengumuman-judul').value.trim();
+      const kategori = document.getElementById('pengumuman-kategori').value;
+      const isi = document.getElementById('pengumuman-isi').value.trim();
+      const pinned = document.getElementById('pengumuman-pin').checked;
+      if (!judul || !isi) return;
+      daftarPengumuman.unshift({ id: Date.now(), judul, kategori, isi, penulis: currentUser.username, tanggal: '12 Des 2026 • Baru saja', pinned });
+      simpanSemuaData();
+      renderPage('pengumuman');
+    }
+
+    function hapusPengumuman(id) {
+      if (confirm('Hapus pengumuman ini?')) {
+        daftarPengumuman = daftarPengumuman.filter(p => p.id !== id);
+        simpanSemuaData();
+        renderPage('pengumuman');
+      }
+    }
+
+    function kirimPesanChat(e) {
+      e.preventDefault();
+      const input = document.getElementById('input-pesan-chat');
+      const teks = input.value.trim();
+      if (!teks) return;
+      const jam = new Date().toTimeString().slice(0, 5);
+      dataChat[activeChatRoom].push({ id: Date.now(), pengirim: currentUser.username, role: currentUser.role, teks, waktu: jam });
+      simpanSemuaData();
+      renderPage('chat');
+    }
+
+    function tambahArsip() {
+      const nama = prompt('Nama Dokumen Arsip:');
+      if (!nama) return;
+      const kategori = prompt('Kategori Arsip:', 'Surat Keputusan') || 'Umum';
+      dataArsip.unshift({ kode: `ARS-0${dataArsip.length + 1}`, nama, kategori, tahun: '2026' });
+      simpanSemuaData();
+      renderPage('arsip');
+    }
+
+    function tambahPelatihan() {
+      const nama = prompt('Nama Program Pelatihan / Kaderisasi:');
+      if (!nama) return;
+      const tanggal = prompt('Tanggal Pelaksanaan:', '15 Jan 2027') || '15 Jan 2027';
+      dataPelatihan.unshift({ nama, tanggal, peserta: '25 Kader', status: 'Pendaftaran Dibuka' });
+      simpanSemuaData();
+      renderPage('pelatihan');
+    }
+
+    function daftarPesertaUkt() {
+      const nama = prompt('Nama Peserta UKT:');
+      if (!nama) return;
+      const targetSabuk = prompt('Target Tingkatan Sabuk:', 'Hijau, Badge Putih') || 'Hijau, Badge Putih';
+      const nik = prompt('NIK Peserta (Opsional):', '') || '-';
+      const telp = prompt('No. Telepon (Opsional):', '') || '-';
+      const wali = prompt('Nama Wali (Opsional):', '') || '-';
+      const tagihan = Number(prompt('Biaya UKT (Rp):', '100000')) || 100000;
+      const terbayar = Number(prompt('Pembayaran Awal / Cicilan (Rp):', '50000')) || 0;
+      dataPendaftaranUkt.unshift({ nama, targetSabuk, nik, telp, wali, tagihan, terbayar });
+      simpanSemuaData();
+      renderPage('ukt');
+    }
+
+    function editDataPesertaUkt(idx) {
+      const u = dataPendaftaranUkt[idx];
+      u.nik = prompt('Edit NIK (Opsional):', u.nik) ?? u.nik;
+      u.telp = prompt('Edit No. Telepon (Opsional):', u.telp) ?? u.telp;
+      u.wali = prompt('Edit Nama Wali (Opsional):', u.wali) ?? u.wali;
+      simpanSemuaData();
+      renderPage('ukt');
+    }
+
+    function bayarCicilanUkt(idx) {
+      const nominal = Number(prompt('Masukkan nominal cicilan pembayaran (Rp):', '50000')) || 0;
+      dataPendaftaranUkt[idx].terbayar += nominal;
+      simpanSemuaData();
+      renderPage('ukt');
+    }
+
+    function tambahPrestasi() {
+      const atlet = prompt('Nama Atlet Peraih Prestasi:');
+      if (!atlet) return;
+      const kejuaraan = prompt('Nama Kejuaraan:', 'Kejuaraan Pencak Silat Nasional') || 'Kejuaraan';
+      const kategori = prompt('Kategori / Kelas:', 'Tanding Putra') || 'Umum';
+      const medali = prompt('Medali (Emas / Perak / Perunggu):', '🥇 Emas') || '🥇 Emas';
+      dataPrestasi.unshift({ atlet, kejuaraan, kategori, medali });
+      simpanSemuaData();
+      renderPage('prestasi');
+    }
+
+    function tambahKesehatan() {
+      const jenis = prompt('Jenis Cedera / Kondisi Medis:');
+      if (!jenis) return;
+      const penanganan = prompt('Langkah Penanganan Pertolongan Pertama (P3K):') || '-';
+      dataKesehatan.unshift({ jenis, penanganan });
+      simpanSemuaData();
+      renderPage('kesehatan');
+    }
+
+    function tambahLaporan() {
+      const periode = prompt('Periode Laporan (misal: Januari 2027):', 'Desember 2026') || 'Desember 2026';
+      const judul = prompt('Judul Laporan:');
+      if (!judul) return;
+      const ringkasan = prompt('Ringkasan Hasil / Evaluasi:') || '-';
+      dataLaporanCatatan.unshift({ periode, judul, ringkasan });
+      simpanSemuaData();
+      renderPage('laporan');
+    }
+
+    function tambahMitra() {
+      const nama = prompt('Nama Instansi / Mitra:');
+      if (!nama) return;
+      const jenis = prompt('Bentuk Kerjasama:', 'Ekstrakurikuler Silat') || 'Mitra';
+      const kontak = prompt('Kontak Penanggung Jawab:', '0812-0000-0000') || '-';
+      dataMitra.unshift({ nama, jenis, status: 'MoU Aktif', kontak });
+      simpanSemuaData();
+      renderPage('mitra');
+    }
+
+    function tambahRanting() {
+      const nama = prompt('Nama Ranting Baru:');
+      if (!nama) return;
+      const alamat = prompt('Alamat Lokasi Latihan:', 'Karawang') || 'Karawang';
+      const jadwal = prompt('Jadwal Latihan:', 'Sabtu (16.00 WIB)') || 'Sabtu';
+      const pelatih = prompt('Nama Pelatih:', 'Kang Ahmad Fauzi') || 'Pelatih';
+      dataRanting.push({ nama, alamat, jadwal, pelatih });
+      simpanSemuaData();
+      renderPage('peta');
+    }
+
+    function editTingkatan(idx) {
+      const item = tingkatanSabuk[idx];
+      const namaBaru = prompt('Edit Nama Tingkatan Sabuk:', item.nama);
+      if (namaBaru === null) return;
+      const biayaBaru = prompt('Edit Biaya UKT (Angka):', item.biaya);
+      if (namaBaru.trim() !== '') item.nama = namaBaru.trim();
+      if (biayaBaru !== null && !isNaN(biayaBaru)) item.biaya = Number(biayaBaru);
+      simpanSemuaData();
+      renderPage(activeMenu);
+    }
+
+    function tambahTingkatan() {
+      const nama = prompt('Masukkan Nama Tingkatan Sabuk Baru:');
+      if (!nama) return;
+      const biaya = Number(prompt('Masukkan Biaya UKT (Rp):', '100000')) || 0;
+      tingkatanSabuk.push({ id: Date.now(), nama, biaya, materi: ['Materi Dasar'] });
+      simpanSemuaData();
+      renderPage(activeMenu);
+    }
+
+    function hapusTingkatan(idx) {
+      if (confirm(`Hapus tingkatan "${tingkatanSabuk[idx].nama}"?`)) {
+        tingkatanSabuk.splice(idx, 1);
+        simpanSemuaData();
+        renderPage(activeMenu);
+      }
+    }
+
+    function tambahMateri(sabukIdx) {
+      const materiBaru = prompt('Masukkan Nama Materi Ujian Baru:');
+      if (materiBaru && materiBaru.trim() !== '') {
+        tingkatanSabuk[sabukIdx].materi.push(materiBaru.trim());
+        simpanSemuaData();
+        renderPage(activeMenu);
+      }
+    }
+
+    function hapusMateri(sabukIdx, materiIdx) {
+      tingkatanSabuk[sabukIdx].materi.splice(materiIdx, 1);
+      simpanSemuaData();
+      renderPage(activeMenu);
+    }
+  </script>
+</body>
+</html>
