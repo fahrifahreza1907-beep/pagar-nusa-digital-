@@ -298,7 +298,7 @@
         </div>
         <div class="pt-3 flex items-center justify-end gap-2 border-t border-emerald-500/20">
           <button type="button" onclick="tutupModalAkunUser()" class="px-4 py-2 rounded-xl bg-slate-500/15 text-slate-700 dark:text-emerald-200 font-bold cursor-pointer">Batal</button>
-          <button type="submit" class="px-5 py-2 rounded-xl green-gradient-btn text-white font-bold shadow cursor-pointer">💾 Simpan Akun</button>
+          <button type="submit" id="btn-simpan-akun-cloud" class="px-5 py-2 rounded-xl green-gradient-btn text-white font-bold shadow cursor-pointer">💾 Simpan Akun</button>
         </div>
       </form>
     </div>
@@ -338,11 +338,15 @@
             <p class="text-[10px] sm:text-[11px] text-slate-500 dark:text-emerald-300/75 truncate">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1 animate-pulse"></span>
               <span id="user-badge" class="font-bold text-emerald-700 dark:text-emerald-300">-</span>
+              <span id="cloud-status-badge" class="ml-1.5 px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">☁️ Cloud Aktif</span>
             </p>
           </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
+          <button onclick="sinkronManualSekarang()" title="Segarkan Data dari Cloud" class="px-2.5 py-2 rounded-2xl glass-panel bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-bold active:scale-95 transition cursor-pointer">
+            🔄
+          </button>
           <button onclick="toggleDarkMode()" class="px-3 py-2 rounded-2xl glass-panel bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition cursor-pointer">
             <span id="theme-icon">🌙</span>
             <span id="theme-text" class="hidden sm:inline">Mode Gelap</span>
@@ -378,9 +382,10 @@
     </nav>
   </div>
 
-  <!-- ==================== SCRIPT LOGIKA LENGKAP (MULTI-PERANGKAT + SINKRON CLOUD) ==================== -->
+  <!-- ==================== SCRIPT LOGIKA LENGKAP (TERHUBUNG FIREBASE CLOUD) ==================== -->
   <script>
     const BASE_APP_URL = 'https://fahrifahreza1907-beep.github.io/pagar-nusa-digital-/';
+    const DEFAULT_FIREBASE_URL = 'https://pagar-nusa-32d50-default-rtdb.asia-southeast1.firebasedatabase.app';
 
     const menus = [
       { id: 'dashboard', icon: '🏠', label: 'Dashboard', aktif: true },
@@ -405,7 +410,7 @@
       { id: 'pengaturan', icon: '⚙️', label: 'Pengaturan', aktif: true },
     ];
 
-    let firebaseDbUrl = localStorage.getItem('pn_v2_firebase_url') || '';
+    let firebaseDbUrl = localStorage.getItem('pn_v2_firebase_url') || DEFAULT_FIREBASE_URL;
 
     let daftarAkunPengguna = JSON.parse(localStorage.getItem('pn_v2_accounts')) || [
       { id: 1, nama: 'Admin Pusat Pagar Nusa', username: 'admin', password: '123', role: 'Admin' }
@@ -436,7 +441,7 @@
       laporan: { judul: 'Cara Kerja Laporan', langkah: ['1. Admin menambahkan catatan evaluasi laporan bulanan dan mencetak laporan terpadu.'] },
       mitra: { judul: 'Cara Kerja Kerjasama & Mitra', langkah: ['1. Admin menambahkan instansi mitra baru beserta status MoU.'] },
       peta: { judul: 'Cara Kerja Peta Ranting', langkah: ['1. Admin menambahkan lokasi ranting baru lengkap dengan alamat dan link Google Maps.'] },
-      pengaturan: { judul: 'Cara Kerja Pengaturan', langkah: ['1. Buat akun anggota lalu tekan "📲 Kirim Akun ke WA" agar anggota di HP lain bisa langsung login.', '2. Opsional: Tempel URL Firebase Realtime Database gratis agar seluruh data (Presensi, Kas, Chat, dll.) tersinkron otomatis ke semua HP.'] }
+      pengaturan: { judul: 'Cara Kerja Pengaturan', langkah: ['1. Setiap akun baru yang dibuat Admin langsung tersimpan ke Firebase Cloud dan bisa dipakai login di seluruh HP anggota.'] }
     };
 
     let tingkatanSabuk = JSON.parse(localStorage.getItem('pn_v2_sabuk')) || [
@@ -502,20 +507,37 @@
       }
     }
 
-    // ==================== SINKRONISASI CLOUD FIREBASE (OPSIONAL JIKA URL DIISI ADMIN) ====================
+    // ==================== SINKRONISASI CLOUD FIREBASE ====================
     function getCleanFirebaseEndpoint() {
-      if (!firebaseDbUrl) return '';
-      return firebaseDbUrl.trim().replace(/\/+$/, '') + '/pagar_nusa_state.json';
+      const url = (firebaseDbUrl || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, '');
+      return `${url}/pagar_nusa_state.json`;
+    }
+
+    function updateStatusCloudBadge(teks, sukses = true) {
+      const badge = document.getElementById('cloud-status-badge');
+      if (!badge) return;
+      badge.innerText = teks;
+      badge.className = sukses
+        ? 'ml-1.5 px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+        : 'ml-1.5 px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300';
     }
 
     async function tarikDataDariCloud() {
       const endpoint = getCleanFirebaseEndpoint();
-      if (!endpoint) return false;
       try {
-        const res = await fetch(endpoint);
-        if (!res.ok) return false;
+        updateStatusCloudBadge('🔄 Menyinkronkan...', true);
+        const res = await fetch(`${endpoint}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) {
+          updateStatusCloudBadge('⚠️ Offline Lokal', false);
+          return false;
+        }
         const cloud = await res.json();
-        if (!cloud) return false;
+        if (!cloud) {
+          // Database cloud masih kosong (pertama kali), unggah data awal Admin
+          await dorongDataKeCloud();
+          updateStatusCloudBadge('☁️ Cloud Terhubung', true);
+          return true;
+        }
 
         if (Array.isArray(cloud.accounts) && cloud.accounts.length > 0) daftarAkunPengguna = cloud.accounts;
         if (cloud.welcome) dashboardWelcome = cloud.welcome;
@@ -538,17 +560,19 @@
         if (Array.isArray(cloud.ranting)) dataRanting = cloud.ranting;
 
         simpanKeLocalStorageSaja();
+        updateStatusCloudBadge('☁️ Cloud Terhubung', true);
         return true;
       } catch (e) {
+        updateStatusCloudBadge('⚠️ Offline Lokal', false);
         return false;
       }
     }
 
     async function dorongDataKeCloud() {
       const endpoint = getCleanFirebaseEndpoint();
-      if (!endpoint) return;
       try {
-        await fetch(endpoint, {
+        updateStatusCloudBadge('⬆️ Menyimpan...', true);
+        const res = await fetch(endpoint, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -574,7 +598,16 @@
             updatedAt: Date.now()
           })
         });
-      } catch (e) {}
+        if (res.ok) {
+          updateStatusCloudBadge('☁️ Tersimpan di Cloud', true);
+          return true;
+        }
+        updateStatusCloudBadge('⚠️ Gagal Simpan Cloud', false);
+        return false;
+      } catch (e) {
+        updateStatusCloudBadge('⚠️ Gagal Simpan Cloud', false);
+        return false;
+      }
     }
 
     function simpanKeLocalStorageSaja() {
@@ -600,9 +633,19 @@
       localStorage.setItem('pn_v2_ranting', JSON.stringify(dataRanting));
     }
 
-    function simpanSemuaData() {
+    async function simpanSemuaData() {
       simpanKeLocalStorageSaja();
-      dorongDataKeCloud();
+      return await dorongDataKeCloud();
+    }
+
+    async function sinkronManualSekarang() {
+      const ok = await tarikDataDariCloud();
+      renderPage(activeMenu);
+      if (ok) {
+        alert('✅ Data terbaru berhasil ditarik dari Firebase Cloud!');
+      } else {
+        alert('⚠️ Gagal terhubung ke Firebase Cloud. Periksa koneksi internet Anda.');
+      }
     }
 
     // ==================== INISIALISASI SAAT HALAMAN DIBUKA ====================
@@ -612,7 +655,6 @@
       const inviteToken = urlParams.get('akun');
       const dbParam = urlParams.get('db');
 
-      // 1. Jika link membawa konfigurasi Firebase Cloud, simpan otomatis di perangkat anggota
       if (dbParam) {
         const decodedDb = decodePayloadUnicode(dbParam);
         if (decodedDb && typeof decodedDb === 'string' && decodedDb.startsWith('http')) {
@@ -621,7 +663,10 @@
         }
       }
 
-      // 2. Jika link WhatsApp membawa tiket akun baru dari Admin, daftarkan langsung ke perangkat anggota
+      // Tarik data terbaru dari Firebase Cloud terlebih dahulu agar semua HP sinkron
+      await tarikDataDariCloud();
+
+      // Jika link WhatsApp membawa tiket akun baru dari Admin, daftarkan & sinkronkan ke cloud
       if (inviteToken) {
         const akunBaru = decodePayloadUnicode(inviteToken);
         if (akunBaru && akunBaru.username && akunBaru.password) {
@@ -639,15 +684,11 @@
               role: akunBaru.role || 'Anggota'
             });
           }
-          simpanKeLocalStorageSaja();
+          await simpanSemuaData();
           notifAktivasiAkun = `Akun "${akunBaru.nama}" (@${akunBaru.username}) siap digunakan! Silakan login di bawah.`;
         }
       }
 
-      // 3. Tarik data terbaru dari Cloud Firebase jika aktif
-      await tarikDataDariCloud();
-
-      // 4. Jika link dibuka dari WhatsApp (?login=1 atau ?akun=...), paksa tampilkan Login dulu
       if (forceLogin || inviteToken) {
         localStorage.removeItem('pn_v2_user');
         if (window.history && window.history.replaceState) {
@@ -672,15 +713,12 @@
     // ==================== BAGIKAN APLIKASI UMUM KE WHATSAPP ====================
     function bagikanKeWhatsApp() {
       if (window.innerWidth < 1024) toggleSidebar(false);
-      let shareUrl = `${BASE_APP_URL}?login=1`;
-      if (firebaseDbUrl) {
-        shareUrl += `&db=${encodePayloadUnicode(firebaseDbUrl)}`;
-      }
+      const shareUrl = `${BASE_APP_URL}?login=1`;
       const pesanWa =
         `Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\n` +
         `Silakan akses aplikasi resmi *PAGAR NUSA DIGITAL* melalui tautan berikut:\n` +
         `${shareUrl}\n\n` +
-        `_(Silakan login menggunakan Username dan Kata Sandi yang telah diberikan oleh Admin)_`;
+        `_(Silakan login menggunakan Username dan Kata Sandi yang telah dibuat oleh Admin)_`;
       window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(pesanWa)}`, '_blank');
     }
 
@@ -698,10 +736,7 @@
         role: acc.role
       });
 
-      let linkAktivasi = `${BASE_APP_URL}?login=1&akun=${paketAkun}`;
-      if (firebaseDbUrl) {
-        linkAktivasi += `&db=${encodePayloadUnicode(firebaseDbUrl)}`;
-      }
+      const linkAktivasi = `${BASE_APP_URL}?login=1&akun=${paketAkun}`;
 
       const pesanWa =
         `Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\n` +
@@ -710,7 +745,7 @@
         `• Peran: *${acc.role}*\n` +
         `• Username: *${acc.username}*\n` +
         `• Kata Sandi: *${acc.password}*\n\n` +
-        `Ketuk link khusus di bawah ini untuk mengaktifkan akun di HP Anda lalu Login:\n` +
+        `Ketuk link di bawah ini untuk membuka aplikasi lalu Login:\n` +
         `${linkAktivasi}`;
 
       window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(pesanWa)}`, '_blank');
@@ -721,14 +756,14 @@
       e.preventDefault();
       if (!isUserAdmin()) return;
       const inputUrl = document.getElementById('input-firebase-url').value.trim();
-      firebaseDbUrl = inputUrl;
+      firebaseDbUrl = inputUrl || DEFAULT_FIREBASE_URL;
       localStorage.setItem('pn_v2_firebase_url', firebaseDbUrl);
 
-      if (firebaseDbUrl) {
-        await dorongDataKeCloud();
-        alert('✅ Berhasil terhubung ke Firebase Cloud! Sekarang seluruh akun dan data otomatis tersinkron ke semua HP.');
+      const berhasil = await dorongDataKeCloud();
+      if (berhasil) {
+        alert('✅ Berhasil terhubung dan menyimpan data ke Firebase Cloud! Semua HP anggota otomatis tersinkron.');
       } else {
-        alert('Sinkronisasi Firebase dinonaktifkan (mode lokal + link undangan WhatsApp).');
+        alert('⚠️ Gagal menyambung ke Firebase. Pastikan Rules di Firebase sudah ".read": true dan ".write": true.');
       }
       renderPage('pengaturan');
     }
@@ -785,12 +820,12 @@
       modal.classList.remove('flex');
     }
 
-    function simpanEditWelcome(e) {
+    async function simpanEditWelcome(e) {
       e.preventDefault();
       if (!isUserAdmin()) return;
       dashboardWelcome.salam = document.getElementById('input-welcome-salam').value.trim();
       dashboardWelcome.pesan = document.getElementById('input-welcome-pesan').value.trim();
-      simpanSemuaData();
+      await simpanSemuaData();
       tutupModalEditWelcome();
       renderPage('dashboard');
     }
@@ -868,18 +903,18 @@
       const errorBox = document.getElementById('login-error-msg');
       const btnSubmit = document.getElementById('btn-login-submit');
 
-      if (firebaseDbUrl) {
-        btnSubmit.innerText = 'MEMERIKSA AKUN...';
-        await tarikDataDariCloud();
-        btnSubmit.innerText = 'MASUK KE SISTEM ➤';
-      }
+      btnSubmit.innerText = 'MEMERIKSA AKUN DI CLOUD...';
+      btnSubmit.disabled = true;
+      await tarikDataDariCloud();
+      btnSubmit.innerText = 'MASUK KE SISTEM ➤';
+      btnSubmit.disabled = false;
 
       const akunCocok = daftarAkunPengguna.find(
         acc => acc.username.toLowerCase() === usernameInput.toLowerCase() && acc.password === passInput
       );
 
       if (!akunCocok) {
-        errorBox.innerText = 'Username atau Kata Sandi salah! Minta Admin menekan tombol "📲 Kirim Akun ke WA" di menu Pengaturan.';
+        errorBox.innerText = 'Username atau Kata Sandi salah! Hubungi Admin jika belum memiliki akun.';
         errorBox.classList.remove('hidden');
         return;
       }
@@ -996,12 +1031,13 @@
       const main = document.getElementById('main-content');
       if (window.innerWidth < 1024) toggleSidebar(false);
 
-      jalankanAnimasiKeluarPanel(main, () => {
+      jalankanAnimasiKeluarPanel(main, async () => {
         activeMenu = id;
         const menuObj = menus.find(m => m.id === id);
         document.getElementById('page-title').innerText = `${menuObj.icon} ${menuObj.label}`;
         renderSidebar();
         updateBottomNav();
+        await tarikDataDariCloud();
         renderPage(id);
         window.scrollTo({ top: 0, behavior: 'smooth' });
         isNavigating = false;
@@ -1038,7 +1074,7 @@
       modal.classList.remove('flex');
     }
 
-    function simpanAkunUser(e) {
+    async function simpanAkunUser(e) {
       e.preventDefault();
       if (!isUserAdmin()) return;
       const idx = Number(document.getElementById('edit-user-acc-idx').value);
@@ -1046,6 +1082,7 @@
       const username = document.getElementById('edit-user-acc-username').value.trim();
       const password = document.getElementById('edit-user-acc-password').value.trim();
       const role = document.getElementById('edit-user-acc-role').value;
+      const btnSimpan = document.getElementById('btn-simpan-akun-cloud');
 
       const duplikat = daftarAkunPengguna.some((a, i) => i !== idx && a.username.toLowerCase() === username.toLowerCase());
       if (duplikat) {
@@ -1062,12 +1099,17 @@
         daftarAkunPengguna[idx].role = role;
       }
 
-      simpanSemuaData();
+      btnSimpan.innerText = '⏳ Menyimpan ke Cloud...';
+      btnSimpan.disabled = true;
+      await simpanSemuaData();
+      btnSimpan.innerText = '💾 Simpan Akun';
+      btnSimpan.disabled = false;
+
       tutupModalAkunUser();
       renderPage('pengaturan');
     }
 
-    function hapusAkunUser(idx) {
+    async function hapusAkunUser(idx) {
       if (!isUserAdmin()) return;
       const target = daftarAkunPengguna[idx];
       if (!target) return;
@@ -1077,7 +1119,7 @@
       }
       if (confirm(`Hapus akun pengguna "${target.nama}" (@${target.username})?`)) {
         daftarAkunPengguna.splice(idx, 1);
-        simpanSemuaData();
+        await simpanSemuaData();
         renderPage('pengaturan');
       }
     }
@@ -1118,7 +1160,7 @@
       modal.classList.remove('flex');
     }
 
-    function simpanEditPerson(e) {
+    async function simpanEditPerson(e) {
       e.preventDefault();
       if (!isUserAdmin()) return;
       const idx = Number(document.getElementById('edit-person-idx').value);
@@ -1144,19 +1186,19 @@
         dataPresensi[idx].sabuk = sabuk;
       }
 
-      simpanSemuaData();
+      await simpanSemuaData();
       tutupModalEditPerson();
       renderPage(activeMenu);
     }
 
-    function hapusDataPersonel(idx) {
+    async function hapusDataPersonel(idx) {
       if (!isUserAdmin()) return;
       const target = dataPresensi[idx];
       if (!target) return;
       if (confirm(`Yakin ingin menghapus data "${target.nama}" (${target.peran || 'Anggota'}) secara permanen?`)) {
         dataPresensi.splice(idx, 1);
         dataPresensi.forEach((item, i) => item.no = i + 1);
-        simpanSemuaData();
+        await simpanSemuaData();
         renderPage(activeMenu);
       }
     }
@@ -2033,14 +2075,14 @@
           `;
         } else {
           main.innerHTML = `
-            ${renderBannerCaraKerja('pengaturan', 'Buat akun pengguna lalu tekan tombol "📲 Kirim Akun ke WA" agar anggota di perangkat lain langsung bisa login.')}
+            ${renderBannerCaraKerja('pengaturan', 'Setiap akun baru yang Anda buat otomatis tersinkron ke Firebase Cloud sehingga langsung bisa dipakai login di HP anggota.')}
             <div class="space-y-6">
               <!-- 1. MANAJEMEN AKUN PENGGUNA + KIRIM TIKET LOGIN KE WA ANGGOTA -->
               <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                   <div>
                     <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">🔐 Manajemen Akun, Username & Kata Sandi Pengguna</h2>
-                    <p class="text-xs text-slate-500 dark:text-emerald-200/70">Setelah membuat akun baru, tekan <strong>"📲 Kirim Akun ke WA"</strong> agar anggota bisa login di HP mereka.</p>
+                    <p class="text-xs text-slate-500 dark:text-emerald-200/70">Akun tersimpan otomatis di Firebase Cloud dan bisa langsung dipakai login di perangkat lain.</p>
                   </div>
                   <button onclick="bukaModalAkunUser(-1)" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Pengguna</button>
                 </div>
@@ -2078,20 +2120,20 @@
                 </div>
               </div>
 
-              <!-- 2. OPSIONAL: SINKRONISASI CLOUD FIREBASE REALTIME DATABASE (GRATIS) -->
+              <!-- 2. SINKRONISASI CLOUD FIREBASE REALTIME DATABASE -->
               <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">☁️ Sinkronisasi Database Cloud Firebase (Gratis)</h2>
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${firebaseDbUrl ? 'bg-green-500/20 text-green-700 dark:text-green-300' : 'bg-slate-500/15 text-slate-600 dark:text-emerald-200'}">
-                    ${firebaseDbUrl ? '● Terhubung Cloud' : '○ Belum Dihubungkan'}
+                  <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">☁️ Sinkronisasi Database Cloud Firebase</h2>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-green-500/20 text-green-700 dark:text-green-300">
+                    ● Terhubung Otomatis
                   </span>
                 </div>
                 <p class="text-xs text-slate-600 dark:text-emerald-200/80 mb-3">
-                  Opsional: Tempel URL <strong>Firebase Realtime Database</strong> gratis dari <code>console.firebase.google.com</code> agar seluruh data (Presensi, Kas, Pengumuman, Chat, UKT) tersinkron otomatis ke semua perangkat.
+                  Alamat database Firebase Anda sudah tertanam permanen di aplikasi ini. Klik <strong>Sinkronisasi Sekarang</strong> jika ingin menyegarkan atau mengunggah ulang data ke cloud.
                 </p>
                 <form onsubmit="simpanKonfigurasiFirebase(event)" class="flex flex-col sm:flex-row gap-2">
-                  <input type="url" id="input-firebase-url" value="${firebaseDbUrl}" placeholder="https://nama-proyek-default-rtdb.asia-southeast1.firebasedatabase.app" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#03180f] text-xs font-semibold border border-emerald-500/30" />
-                  <button type="submit" class="px-5 py-2.5 rounded-2xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer shrink-0">💾 Simpan URL Cloud</button>
+                  <input type="url" id="input-firebase-url" value="${firebaseDbUrl}" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#03180f] text-xs font-semibold border border-emerald-500/30" />
+                  <button type="submit" class="px-5 py-2.5 rounded-2xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer shrink-0">☁️ Sinkronisasi Sekarang</button>
                 </form>
               </div>
 
@@ -2163,7 +2205,7 @@
     }
 
     // ==================== FUNGSI AKSI KHUSUS ADMIN ====================
-    function tambahPenugasanPelatih() {
+    async function tambahPenugasanPelatih() {
       if (!isUserAdmin()) return;
       const tempat = prompt('Nama Tempat Latihan (Ranting / Sekolah / Pesantren / Lapangan):');
       if (!tempat) return;
@@ -2175,11 +2217,11 @@
       const status = asistenPelatih.toLowerCase().includes('belum') ? 'Butuh Asisten' : 'Aktif Bertugas';
 
       dataPenugasanPelatih.unshift({ id: Date.now(), tempat, kategoriTempat, alamat, pelatihUtama, asistenPelatih, jadwal, status });
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage('penugasan_pelatih');
     }
 
-    function editPenugasanPelatih(idx) {
+    async function editPenugasanPelatih(idx) {
       if (!isUserAdmin()) return;
       const item = dataPenugasanPelatih[idx];
       if (!item) return;
@@ -2190,15 +2232,15 @@
       item.asistenPelatih = prompt('Edit Asisten Pelatih:', item.asistenPelatih) ?? item.asistenPelatih;
       item.jadwal = prompt('Edit Jadwal Latihan:', item.jadwal) ?? item.jadwal;
       item.status = item.asistenPelatih.toLowerCase().includes('belum') ? 'Butuh Asisten' : 'Aktif Bertugas';
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage('penugasan_pelatih');
     }
 
-    function hapusPenugasanPelatih(idx) {
+    async function hapusPenugasanPelatih(idx) {
       if (!isUserAdmin()) return;
       if (confirm(`Hapus penugasan pelatih di "${dataPenugasanPelatih[idx].tempat}"?`)) {
         dataPenugasanPelatih.splice(idx, 1);
-        simpanSemuaData();
+        await simpanSemuaData();
         renderPage('penugasan_pelatih');
       }
     }
@@ -2210,7 +2252,7 @@
       renderPage('pengaturan');
     }
 
-    function tambahMandat() {
+    async function tambahMandat() {
       if (!isUserAdmin()) return;
       const noSk = prompt('Nomor SK Mandat:', `00${dataMandat.length + 1}/SK-PN/XII/2026`);
       if (!noSk) return;
@@ -2220,11 +2262,11 @@
       const ranting = prompt('Wilayah Ranting:', '') || '-';
       const periode = prompt('Masa Bakti / Periode:', '2026 - 2029') || '2026 - 2029';
       dataMandat.unshift({ noSk, nama, jabatan, ranting, periode });
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage('mandat');
     }
 
-    function editMandat(idx) {
+    async function editMandat(idx) {
       if (!isUserAdmin()) return;
       const m = dataMandat[idx];
       const nama = prompt('Edit Nama Penerima Mandat:', m.nama);
@@ -2233,27 +2275,27 @@
       m.jabatan = prompt('Edit Jabatan:', m.jabatan) ?? m.jabatan;
       m.ranting = prompt('Edit Wilayah Ranting:', m.ranting) ?? m.ranting;
       m.periode = prompt('Edit Masa Bakti:', m.periode) ?? m.periode;
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage('mandat');
     }
 
-    function hapusMandat(idx) {
+    async function hapusMandat(idx) {
       if (!isUserAdmin()) return;
       if (confirm(`Hapus SK Mandat atas nama "${dataMandat[idx].nama}"?`)) {
         dataMandat.splice(idx, 1);
-        simpanSemuaData();
+        await simpanSemuaData();
         renderPage('mandat');
       }
     }
 
-    function tambahKegiatan() {
+    async function tambahKegiatan() {
       if (!isUserAdmin()) return;
       const judul = prompt('Nama Kegiatan:');
       if (!judul) return;
       const tanggal = prompt('Tanggal Pelaksanaan:', '') || '-';
       const lokasi = prompt('Lokasi Kegiatan:', '') || '-';
       dataKegiatan.unshift({ judul, tanggal, lokasi, status: 'Terjadwal' });
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage('kegiatan');
     }
 
@@ -2265,28 +2307,28 @@
       if (tingkatanSabuk[idx]) tambahMateri(idx);
     }
 
-    function tambahBabPdf() {
+    async function tambahBabPdf() {
       if (!isUserAdmin()) return;
       const bab = prompt('Judul Bab:');
       if (!bab) return;
       const judul = prompt('Nama File PDF:', 'Materi.pdf') || 'Materi.pdf';
       const isiPdf = prompt('Isi / Ringkasan Dokumen PDF:', '') || '-';
       dataBankMateri.push({ bab, judul, isiPdf });
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage('bank_materi');
     }
 
-    function editPdfMateri(idx) {
+    async function editPdfMateri(idx) {
       if (!isUserAdmin()) return;
       const baru = prompt(`Edit Isi Dokumen PDF (${dataBankMateri[idx].judul}):`, dataBankMateri[idx].isiPdf);
       if (baru !== null && baru.trim() !== '') {
         dataBankMateri[idx].isiPdf = baru.trim();
-        simpanSemuaData();
+        await simpanSemuaData();
         renderPage('bank_materi');
       }
     }
 
-    function tambahTransaksiKas() {
+    async function tambahTransaksiKas() {
       if (!isUserAdmin()) return;
       const keterangan = prompt('Keterangan Transaksi Kas:');
       if (!keterangan) return;
@@ -2294,11 +2336,11 @@
       const nominal = Number(prompt('Nominal (Rp):', '0')) || 0;
       const tanggal = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
       dataKas.unshift({ tanggal, keterangan, jenis, nominal });
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage('kas');
     }
 
-    function simpanPengumuman(e) {
+    async function simpanPengumuman(e) {
       e.preventDefault();
       if (!isUserAdmin()) return;
       const judul = document.getElementById('pengumuman-judul').value.trim();
@@ -2308,52 +2350,52 @@
       if (!judul || !isi) return;
       const tanggal = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
       daftarPengumuman.unshift({ id: Date.now(), judul, kategori, isi, penulis: currentUser.nama, tanggal, pinned });
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage('pengumuman');
     }
 
-    function hapusPengumuman(id) {
+    async function hapusPengumuman(id) {
       if (!isUserAdmin()) return;
       if (confirm('Hapus pengumuman ini?')) {
         daftarPengumuman = daftarPengumuman.filter(p => p.id !== id);
-        simpanSemuaData();
+        await simpanSemuaData();
         renderPage('pengumuman');
       }
     }
 
-    function kirimPesanChat(e) {
+    async function kirimPesanChat(e) {
       e.preventDefault();
       const input = document.getElementById('input-pesan-chat');
       const teks = input.value.trim();
       if (!teks) return;
       const jam = new Date().toTimeString().slice(0, 5);
       dataChat[activeChatRoom].push({ id: Date.now(), pengirim: currentUser.nama, role: currentUser.role, teks, waktu: jam });
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage('chat');
     }
 
-    function tambahArsip() {
+    async function tambahArsip() {
       if (!isUserAdmin()) return;
       const nama = prompt('Nama Dokumen Arsip:');
       if (!nama) return;
       const kategori = prompt('Kategori Arsip:', 'Surat Keputusan') || 'Umum';
       dataArsip.unshift({ kode: `ARS-${String(dataArsip.length + 1).padStart(2, '0')}`, nama, kategori, tahun: '2026' });
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage('arsip');
     }
 
-    function tambahPelatihan() {
+    async function tambahPelatihan() {
       if (!isUserAdmin()) return;
       const nama = prompt('Nama Program Pelatihan / Kaderisasi:');
       if (!nama) return;
       const tanggal = prompt('Tanggal Pelaksanaan:', '') || '-';
       const peserta = prompt('Kuota / Jumlah Kader:', '') || '-';
       dataPelatihan.unshift({ nama, tanggal, peserta, status: 'Pendaftaran Dibuka' });
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage('pelatihan');
     }
 
-    function daftarPesertaUkt() {
+    async function daftarPesertaUkt() {
       if (!isUserAdmin()) return;
       const nama = prompt('Nama Peserta UKT:');
       if (!nama) return;
@@ -2364,29 +2406,29 @@
       const tagihan = Number(prompt('Biaya UKT (Rp):', '0')) || 0;
       const terbayar = Number(prompt('Pembayaran Awal / Cicilan (Rp):', '0')) || 0;
       dataPendaftaranUkt.unshift({ nama, targetSabuk, nik, telp, wali, tagihan, terbayar });
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage('ukt');
     }
 
-    function editDataPesertaUkt(idx) {
+    async function editDataPesertaUkt(idx) {
       if (!isUserAdmin()) return;
       const u = dataPendaftaranUkt[idx];
       u.nik = prompt('Edit NIK (Opsional):', u.nik) ?? u.nik;
       u.telp = prompt('Edit No. Telepon (Opsional):', u.telp) ?? u.telp;
       u.wali = prompt('Edit Nama Wali (Opsional):', u.wali) ?? u.wali;
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage('ukt');
     }
 
-    function bayarCicilanUkt(idx) {
+    async function bayarCicilanUkt(idx) {
       if (!isUserAdmin()) return;
       const nominal = Number(prompt('Masukkan nominal cicilan pembayaran (Rp):', '0')) || 0;
       dataPendaftaranUkt[idx].terbayar += nominal;
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage('ukt');
     }
 
-    function tambahPrestasi() {
+    async function tambahPrestasi() {
       if (!isUserAdmin()) return;
       const atlet = prompt('Nama Atlet Peraih Prestasi:');
       if (!atlet) return;
@@ -2394,43 +2436,43 @@
       const kategori = prompt('Kategori / Kelas:', '') || '-';
       const medali = prompt('Medali (Emas / Perak / Perunggu):', '🥇 Emas') || '🥇 Emas';
       dataPrestasi.unshift({ atlet, kejuaraan, kategori, medali });
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage('prestasi');
     }
 
-    function tambahKesehatan() {
+    async function tambahKesehatan() {
       if (!isUserAdmin()) return;
       const jenis = prompt('Jenis Cedera / Kondisi Medis:');
       if (!jenis) return;
       const penanganan = prompt('Langkah Penanganan Pertolongan Pertama (P3K):') || '-';
       dataKesehatan.unshift({ jenis, penanganan });
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage('kesehatan');
     }
 
-    function tambahLaporan() {
+    async function tambahLaporan() {
       if (!isUserAdmin()) return;
       const periode = prompt('Periode Laporan:', '') || '-';
       const judul = prompt('Judul Laporan:');
       if (!judul) return;
       const ringkasan = prompt('Ringkasan Hasil / Evaluasi:') || '-';
       dataLaporanCatatan.unshift({ periode, judul, ringkasan });
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage('laporan');
     }
 
-    function tambahMitra() {
+    async function tambahMitra() {
       if (!isUserAdmin()) return;
       const nama = prompt('Nama Instansi / Mitra:');
       if (!nama) return;
       const jenis = prompt('Bentuk Kerjasama:', '') || '-';
       const kontak = prompt('Kontak Penanggung Jawab:', '') || '-';
       dataMitra.unshift({ nama, jenis, status: 'MoU Aktif', kontak });
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage('mitra');
     }
 
-    function tambahRanting() {
+    async function tambahRanting() {
       if (!isUserAdmin()) return;
       const nama = prompt('Nama Ranting Baru:');
       if (!nama) return;
@@ -2438,11 +2480,11 @@
       const jadwal = prompt('Jadwal Latihan:', '') || '-';
       const pelatih = prompt('Nama Pelatih:', '') || '-';
       dataRanting.push({ nama, alamat, jadwal, pelatih });
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage('peta');
     }
 
-    function editTingkatan(idx) {
+    async function editTingkatan(idx) {
       if (!isUserAdmin()) return;
       const item = tingkatanSabuk[idx];
       const namaBaru = prompt('Edit Nama Tingkatan Sabuk:', item.nama);
@@ -2450,44 +2492,44 @@
       const biayaBaru = prompt('Edit Biaya UKT (Angka):', item.biaya);
       if (namaBaru.trim() !== '') item.nama = namaBaru.trim();
       if (biayaBaru !== null && !isNaN(biayaBaru)) item.biaya = Number(biayaBaru);
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage(activeMenu);
     }
 
-    function tambahTingkatan() {
+    async function tambahTingkatan() {
       if (!isUserAdmin()) return;
       const nama = prompt('Masukkan Nama Tingkatan Sabuk Baru:');
       if (!nama) return;
       const biaya = Number(prompt('Masukkan Biaya UKT (Rp):', '0')) || 0;
       tingkatanSabuk.push({ id: Date.now(), nama, biaya, materi: [] });
-      simpanSemuaData();
+      await simpanSemuaData();
       renderPage(activeMenu);
     }
 
-    function hapusTingkatan(idx) {
+    async function hapusTingkatan(idx) {
       if (!isUserAdmin()) return;
       if (confirm(`Hapus tingkatan "${tingkatanSabuk[idx].nama}"?`)) {
         tingkatanSabuk.splice(idx, 1);
-        simpanSemuaData();
+        await simpanSemuaData();
         renderPage(activeMenu);
       }
     }
 
-    function tambahMateri(sabukIdx) {
+    async function tambahMateri(sabukIdx) {
       if (!isUserAdmin()) return;
       const materiBaru = prompt('Masukkan Nama Materi Ujian Baru:');
       if (materiBaru && materiBaru.trim() !== '') {
         tingkatanSabuk[sabukIdx].materi.push(materiBaru.trim());
-        simpanSemuaData();
+        await simpanSemuaData();
         renderPage(activeMenu);
       }
     }
 
-    function hapusMateri(sabukIdx, materiIdx) {
+    async function hapusMateri(sabukIdx, materiIdx) {
       if (!isUserAdmin()) return;
       if (confirm('Hapus materi ini?')) {
         tingkatanSabuk[sabukIdx].materi.splice(materiIdx, 1);
-        simpanSemuaData();
+        await simpanSemuaData();
         renderPage(activeMenu);
       }
     }
