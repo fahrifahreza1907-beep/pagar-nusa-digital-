@@ -220,6 +220,13 @@
       transform: scale(0.94);
     }
 
+    /* Gaya Kertas Catatan Bergaris Halus */
+    .note-paper-bg {
+      background-image: linear-gradient(to bottom, transparent 95%, rgba(16, 185, 129, 0.14) 96%);
+      background-size: 100% 2rem;
+      line-height: 2rem;
+    }
+
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(22, 163, 74, 0.35); border-radius: 99px; }
@@ -231,9 +238,7 @@
   <div id="splash-screen" class="fixed inset-0 z-[60] flex flex-col items-center justify-center p-6 bg-[#02170e] text-white transition-opacity duration-700">
     <div id="splash-content" class="relative z-10 flex flex-col items-center text-center max-w-sm">
       <div class="relative flex items-center justify-center mb-5">
-        <!-- Cincin Vektor Lottie di belakang logo -->
         <div id="lottie-splash-ring" class="absolute w-52 h-52 sm:w-60 sm:h-60 pointer-events-none opacity-90"></div>
-        <!-- Logo Resmi Pagar Nusa Digital -->
         <img id="splash-logo-img"
              src="logo-pn.png"
              onerror="if(this.src.indexOf('1797083089514.jpg')===-1){this.src='1797083089514.jpg';}else{this.style.display='none';document.getElementById('splash-logo-fallback').classList.remove('hidden');}"
@@ -255,14 +260,13 @@
         Memuat sistem & menyinkronkan server...
       </p>
 
-      <!-- Progress Bar Halus -->
       <div class="w-48 h-1.5 rounded-full bg-emerald-950/90 border border-emerald-400/25 overflow-hidden mt-4">
         <div id="splash-progress-bar" class="h-full green-gradient transition-all duration-1000 ease-out" style="width: 15%"></div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 1. HALAMAN LOGIN (DENGAN VANTA.JS WAVES, LOGO & ROUGH NOTATION) ==================== -->
+  <!-- ==================== 1. HALAMAN LOGIN ==================== -->
   <div id="login-screen" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#02170e]">
     <div id="login-card-container" class="relative z-10 w-full max-w-md p-7 sm:p-9 rounded-[2rem] glass-panel bg-emerald-950/65 border border-emerald-300/30 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.75)] text-white stagger-panel"></div>
   </div>
@@ -338,9 +342,15 @@
             <input type="text" id="edit-person-ranting" required placeholder="Contoh: Ranting Sukatani" class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 font-semibold" />
           </div>
         </div>
-        <div>
-          <label class="block font-bold text-emerald-900 dark:text-emerald-200 mb-1">Tingkatan Sabuk / Selendang:</label>
-          <select id="edit-person-sabuk" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#03180f] border border-emerald-500/30 font-bold"></select>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-bold text-emerald-900 dark:text-emerald-200 mb-1">No. HP / WhatsApp:</label>
+            <input type="tel" id="edit-person-hp" placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 font-semibold" />
+          </div>
+          <div>
+            <label class="block font-bold text-emerald-900 dark:text-emerald-200 mb-1">Tingkatan Sabuk:</label>
+            <select id="edit-person-sabuk" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-[#03180f] border border-emerald-500/30 font-bold"></select>
+          </div>
         </div>
         <div class="pt-3 flex items-center justify-end gap-2 border-t border-emerald-500/20">
           <button type="button" onclick="tutupModalEditPerson()" class="px-4 py-2 rounded-xl bg-slate-500/15 text-slate-700 dark:text-emerald-200 font-bold cursor-pointer">Batal</button>
@@ -394,7 +404,7 @@
   <div id="app-screen" class="hidden min-h-screen flex">
     <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/55 backdrop-blur-xs z-30 hidden lg:hidden transition-opacity duration-300"></div>
 
-    <!-- SIDEBAR RESPONSIF DENGAN LOGO RESMI -->
+    <!-- SIDEBAR RESPONSIF DENGAN LOGO RESMI (20 MENU LENGKAP) -->
     <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 glass-panel bg-white/85 dark:bg-[#041d12]/90 border-r border-emerald-500/20 flex flex-col transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] -translate-x-full lg:translate-x-0 shadow-2xl lg:shadow-none">
       <div class="p-4 flex items-center justify-between border-b border-emerald-500/15">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -407,7 +417,7 @@
         <button onclick="toggleSidebar(false)" class="lg:hidden w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 active:scale-90 transition font-bold">✕</button>
       </div>
 
-      <!-- Daftar Menu & Bagikan ke WhatsApp -->
+      <!-- Daftar 20 Menu & Bagikan ke WhatsApp -->
       <nav id="menu-container" class="flex-1 overflow-y-auto p-3 space-y-1.5 text-sm font-medium"></nav>
 
       <div class="p-3 border-t border-emerald-500/15">
@@ -455,13 +465,13 @@
         <span class="text-base leading-none mb-0.5">🏠</span>
         <span>Beranda</span>
       </button>
-      <button onclick="selectMenu('presensi')" data-bnav="presensi" class="bnav-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[10px] font-bold transition-all cursor-pointer">
-        <span class="text-base leading-none mb-0.5">📋</span>
-        <span>Presensi</span>
+      <button onclick="selectMenu('arsip')" data-bnav="arsip" class="bnav-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[10px] font-bold transition-all cursor-pointer">
+        <span class="text-base leading-none mb-0.5">🗂️</span>
+        <span>Arsip</span>
       </button>
-      <button onclick="selectMenu('anggota')" data-bnav="anggota" class="bnav-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[10px] font-bold transition-all cursor-pointer">
-        <span class="text-base leading-none mb-0.5">👥</span>
-        <span>Personel</span>
+      <button onclick="selectMenu('materi')" data-bnav="materi" class="bnav-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[10px] font-bold transition-all cursor-pointer">
+        <span class="text-base leading-none mb-0.5">📖</span>
+        <span>Materi</span>
       </button>
       <button onclick="selectMenu('chat')" data-bnav="chat" class="bnav-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[10px] font-bold transition-all cursor-pointer">
         <span class="text-base leading-none mb-0.5">💬</span>
@@ -479,22 +489,26 @@
     const BASE_APP_URL = 'https://fahrifahreza1907-beep.github.io/pagar-nusa-digital-/';
     const DEFAULT_FIREBASE_URL = 'https://pagar-nusa-32d50-default-rtdb.asia-southeast1.firebasedatabase.app';
 
-    // Daftar 16 Menu Aktif
+    // Daftar Lengkap 20 Menu Sistem
     const menus = [
       { id: 'dashboard', icon: '🏠', label: 'Dashboard', aktif: true },
       { id: 'presensi', icon: '📋', label: 'Presensi ✨', aktif: true },
-      { id: 'anggota', icon: '👥', label: 'Anggota, Pengurus & Pelatih', aktif: true },
+      { id: 'anggota', icon: '👥', label: 'Personel & Anggota', aktif: true },
       { id: 'penugasan_pelatih', icon: '🥋', label: 'Penugasan Pelatih', aktif: true },
       { id: 'mandat', icon: '📜', label: 'Pengangkatan Mandat', aktif: true },
       { id: 'kegiatan', icon: '📅', label: 'Kegiatan', aktif: true },
       { id: 'materi', icon: '📖', label: 'Materi Silat', aktif: true },
+      { id: 'bank_materi', icon: '📚', label: 'Bank Materi', aktif: true },
       { id: 'kas', icon: '💰', label: 'Kas & Iuran', aktif: true },
       { id: 'pengumuman', icon: '📢', label: 'Pengumuman Resmi', aktif: true },
       { id: 'chat', icon: '💬', label: 'Grup Chat', aktif: true },
+      { id: 'arsip', icon: '🗂️', label: 'Arsip Dokumen', aktif: true },
       { id: 'pelatihan', icon: '🎓', label: 'Pelatihan & Pengkaderan', aktif: true },
       { id: 'ukt', icon: '📝', label: 'Ujian Kenaikan Tingkat', aktif: true },
       { id: 'prestasi', icon: '🏆', label: 'Prestasi & Perlombaan', aktif: true },
+      { id: 'kesehatan', icon: '🩺', label: 'Kesehatan & Medis', aktif: true },
       { id: 'laporan', icon: '📊', label: 'Laporan', aktif: true },
+      { id: 'mitra', icon: '🤝', label: 'Mitra & Sponsor', aktif: true },
       { id: 'peta', icon: '📍', label: 'Peta Ranting', aktif: true },
       { id: 'pengaturan', icon: '⚙️', label: 'Pengaturan', aktif: true },
     ];
@@ -514,22 +528,26 @@
     };
 
     const panduanModul = {
-      dashboard: { judul: 'Cara Kerja Dashboard', langkah: ['1. Admin dapat mengedit kata-kata pembuka (Assalamu\'alaikum / sambutan) di kartu paling atas.', '2. Pantau statistik dan cari profil personel yang sudah diinput.'] },
-      presensi: { judul: 'Cara Kerja Presensi', langkah: ['1. Admin menginput data personel terlebih dahulu, lalu mengelola status kehadiran (Hadir/Sakit/Izin/Alfa) di tabel presensi.'] },
-      anggota: { judul: 'Cara Kerja Database Personel', langkah: ['1. Admin mengisi data Anggota, Siswa, Dewan Harian, Pengurus, Pelatih, & Asisten Pelatih dari awal melalui tombol + Tambah Personel.'] },
-      penugasan_pelatih: { judul: 'Cara Kerja Penugasan Pelatih', langkah: ['1. Admin menambahkan lokasi latihan beserta Pelatih Utama dan Asisten Pelatih yang bertugas.'] },
-      mandat: { judul: 'Cara Kerja Pengangkatan Mandat', langkah: ['1. Admin menerbitkan, mengedit, atau menghapus SK Mandat pengurus dan pelatih.'] },
-      kegiatan: { judul: 'Cara Kerja Kegiatan', langkah: ['1. Admin menambahkan jadwal latihan, bakti sosial, dan kejuaraan dari awal.'] },
-      materi: { judul: 'Cara Kerja Materi Silat', langkah: ['1. Admin mengatur kurikulum materi teknik per tingkatan sabuk.'] },
-      kas: { judul: 'Cara Kerja Kas & Iuran', langkah: ['1. Admin mencatat setiap pemasukan dan pengeluaran kas organisasi mulai dari Rp 0.'] },
-      pengumuman: { judul: 'Cara Kerja Pengumuman Resmi', langkah: ['1. Admin mempublikasikan pengumuman resmi dan menyematkannya di bagian atas.'] },
-      chat: { judul: 'Cara Kerja Grup Chat', langkah: ['1. Grup Umum: Semua akun terdaftar dapat mengirim pesan.', '2. Grup Pelatih: Hanya Admin, Pelatih, dan Asisten Pelatih yang dapat mengirim pesan.', '3. Grup Pengurus: Hanya Admin dan Dewan Harian yang dapat mengirim pesan.', '4. Admin dapat menghapus semua pesan, dan setiap pengguna dapat menghapus pesannya sendiri.'] },
-      pelatihan: { judul: 'Cara Kerja Pelatihan & Pengkaderan', langkah: ['1. Admin menambahkan jadwal Diklat Pelatih dan Penataran Wasit Juri.'] },
-      ukt: { judul: 'Cara Kerja UKT', langkah: ['1. Admin mengelola pendaftaran peserta UKT, cicilan pembayaran, dan kurikulum materi ujian.'] },
-      prestasi: { judul: 'Cara Kerja Prestasi & Perlombaan', langkah: ['1. Admin mencatat perolehan medali kejuaraan atlet Pagar Nusa.'] },
-      laporan: { judul: 'Cara Kerja Laporan', langkah: ['1. Admin menambahkan catatan evaluasi laporan bulanan dan mencetak laporan terpadu.'] },
-      peta: { judul: 'Cara Kerja Peta Ranting', langkah: ['1. Admin menambahkan lokasi ranting baru lengkap dengan alamat dan link Google Maps.'] },
-      pengaturan: { judul: 'Cara Kerja Pengaturan', langkah: ['1. Setiap akun baru yang dibuat Admin langsung tersimpan otomatis ke server Firebase Cloud dan bisa dipakai login di seluruh HP anggota.'] }
+      dashboard: { judul: 'Cara Kerja Dashboard', langkah: ['1. Admin dapat mengedit kata-kata pembuka di kartu paling atas.', '2. Pantau statistik dan cari profil personel beserta tombol koneksi WhatsApp/Telepon langsung.'] },
+      presensi: { judul: 'Cara Kerja Presensi', langkah: ['1. Admin menginput data personel dan mengelola status kehadiran (Hadir/Sakit/Izin/Alfa).', '2. Tanggal latihan bisa langsung disimpan ke Kalender Perangkat.'] },
+      anggota: { judul: 'Cara Kerja Database Personel', langkah: ['1. Admin mengisi data Anggota, Siswa, Dewan Harian, Pengurus, Pelatih, & Asisten Pelatih.', '2. Setiap personel yang memiliki nomor HP dapat langsung dihubungi via WhatsApp atau Telepon.'] },
+      penugasan_pelatih: { judul: 'Cara Kerja Penugasan Pelatih', langkah: ['1. Admin menambahkan lokasi latihan beserta Pelatih Utama dan Asisten Pelatih.', '2. Tersedia tombol buka Google Maps lokasi latihan dan simpan jadwal ke Kalender HP.'] },
+      mandat: { judul: 'Cara Kerja Pengangkatan Mandat', langkah: ['1. Admin menerbitkan, mengedit, atau menghapus SK Mandat.', '2. Tanggal masa bakti dapat langsung dijadwalkan ke Kalender Perangkat.'] },
+      kegiatan: { judul: 'Cara Kerja Kegiatan', langkah: ['1. Admin menambahkan jadwal latihan, bakti sosial, dan kejuaraan.', '2. Klik "📅 Kalender HP" untuk menyinkronkan tanggal acara ke aplikasi Kalender perangkat, dan "🗺️ Peta" untuk navigasi lokasi.'] },
+      materi: { judul: 'Cara Kerja Materi Silat (Tampilan Catatan)', langkah: ['1. Klik "+ Buat Catatan Materi" atau klik kartu catatan materi yang ada untuk langsung membuka tampilan editor catatan penuh.', '2. Admin dapat menulis isi materi jurus panjang lebar, mengedit, menyalin, membagikan ke WhatsApp, atau menghapusnya.'] },
+      bank_materi: { judul: 'Cara Kerja Bank Materi (Tampilan Catatan)', langkah: ['1. Berfungsi sama dengan Materi Silat & Arsip Dokumen dengan tampilan editor catatan penuh.', '2. Simpan kumpulan modul diklat, link video jurus, dan panduan teknik yang bisa langsung dibuka dan diedit kapan saja.'] },
+      kas: { judul: 'Cara Kerja Kas & Iuran', langkah: ['1. Admin mencatat setiap pemasukan dan pengeluaran kas organisasi mulai dari Rp 0, mengedit, atau menghapus transaksi.'] },
+      pengumuman: { judul: 'Cara Kerja Pengumuman Resmi', langkah: ['1. Admin mempublikasikan pengumuman resmi dan menyematkannya di bagian atas.', '2. Setiap pengumuman bisa langsung dibagikan ke WhatsApp atau disimpan tanggalnya ke Kalender HP.'] },
+      chat: { judul: 'Cara Kerja Grup Chat', langkah: ['1. Grup Umum: Semua akun terdaftar dapat mengirim pesan.', '2. Grup Pelatih: Hanya Admin, Pelatih, dan Asisten Pelatih.', '3. Grup Pengurus: Hanya Admin dan Dewan Harian.'] },
+      arsip: { judul: 'Cara Kerja Arsip Dokumen (Tampilan Catatan)', langkah: ['1. Klik "+ Buat Dokumen / Catatan" atau tekan kartu dokumen mana saja untuk langsung masuk ke tampilan halaman catatan.', '2. Anda dapat menulis isi surat/notulensi panjang, mengedit isi dokumen, menyalin teks, membagikan ke WhatsApp, atau menghapus dokumen.'] },
+      pelatihan: { judul: 'Cara Kerja Pelatihan & Pengkaderan', langkah: ['1. Admin menambahkan jadwal Diklat Pelatih dan Penataran Wasit Juri.', '2. Tanggal pelatihan terhubung langsung dengan aplikasi Kalender perangkat.'] },
+      ukt: { judul: 'Cara Kerja UKT', langkah: ['1. Admin mengelola pendaftaran peserta UKT, cicilan pembayaran, dan kurikulum materi ujian.', '2. Tersedia tombol hubungi WhatsApp peserta/wali secara langsung.'] },
+      prestasi: { judul: 'Cara Kerja Prestasi & Perlombaan', langkah: ['1. Admin mencatat perolehan medali kejuaraan atlet Pagar Nusa dan mengeditnya kapan saja.'] },
+      kesehatan: { judul: 'Cara Kerja Kesehatan & Medis', langkah: ['1. Catat riwayat cedera, kondisi fisik, golongan darah, dan nomor kontak darurat atlet.', '2. Dilengkapi tombol panggilan darurat langsung ke Telepon HP (tel:) dan WhatsApp wali atlet.'] },
+      laporan: { judul: 'Cara Kerja Laporan', langkah: ['1. Admin menambahkan catatan evaluasi laporan bulanan, mencetak PDF/Printer, atau membagikan rekap laporan ke WhatsApp.'] },
+      mitra: { judul: 'Cara Kerja Mitra & Sponsor', langkah: ['1. Simpan data sekolah, pesantren, instansi pemerintah, dan sponsor pendukung.', '2. Terhubung langsung dengan aplikasi Telepon, WhatsApp, Email, dan Google Maps lokasi mitra.'] },
+      peta: { judul: 'Cara Kerja Peta Ranting', langkah: ['1. Admin menambahkan lokasi ranting baru lengkap dengan alamat, jadwal, dan navigasi langsung ke aplikasi Google Maps.'] },
+      pengaturan: { judul: 'Cara Kerja Pengaturan', langkah: ['1. Kelola akun pengguna, aktivasi 20 menu, tingkatan sabuk, dan sinkronisasi server Firebase Cloud.'] }
     };
 
     let tingkatanSabuk = JSON.parse(localStorage.getItem('pn_v2_sabuk')) || [
@@ -543,10 +561,14 @@
       { id: 8, nama: 'Selendang Hijau (Pelatih)', biaya: 0, materi: [] },
     ];
 
+    // State Data Terpadu (Termasuk Catatan Arsip, Materi Silat, Bank Materi, Kesehatan, & Mitra)
     let dataPresensi = JSON.parse(localStorage.getItem('pn_v2_presensi')) || [];
     let dataPenugasanPelatih = JSON.parse(localStorage.getItem('pn_v2_penugasan_pelatih')) || [];
     let dataMandat = JSON.parse(localStorage.getItem('pn_v2_mandat')) || [];
     let dataKegiatan = JSON.parse(localStorage.getItem('pn_v2_kegiatan')) || [];
+    let dataArsipDokumen = JSON.parse(localStorage.getItem('pn_v2_arsip')) || [];
+    let dataCatatanMateri = JSON.parse(localStorage.getItem('pn_v2_catatan_materi')) || [];
+    let dataBankMateri = JSON.parse(localStorage.getItem('pn_v2_bank_materi')) || [];
     let dataKas = JSON.parse(localStorage.getItem('pn_v2_kas')) || [];
     let daftarPengumuman = JSON.parse(localStorage.getItem('pn_v2_pengumuman')) || [];
     let activeChatRoom = 'umum';
@@ -554,11 +576,21 @@
     let dataPelatihan = JSON.parse(localStorage.getItem('pn_v2_pelatihan')) || [];
     let dataPendaftaranUkt = JSON.parse(localStorage.getItem('pn_v2_ukt')) || [];
     let dataPrestasi = JSON.parse(localStorage.getItem('pn_v2_prestasi')) || [];
+    let dataKesehatan = JSON.parse(localStorage.getItem('pn_v2_kesehatan')) || [];
     let dataLaporanCatatan = JSON.parse(localStorage.getItem('pn_v2_laporan')) || [];
+    let dataMitra = JSON.parse(localStorage.getItem('pn_v2_mitra')) || [];
     let dataRanting = JSON.parse(localStorage.getItem('pn_v2_ranting')) || [];
+
+    // State Tampilan Editor Catatan Penuh (Untuk Arsip Dokumen, Materi Silat, & Bank Materi)
+    let noteEditorState = {
+      aktif: false,
+      modul: 'arsip', // 'arsip' | 'materi' | 'bank_materi'
+      index: -1
+    };
 
     let activeMenu = 'dashboard';
     let kataKunciPencarian = '';
+    let kataKunciCatatan = '';
     let filterPeranAnggota = 'Semua';
     let filterTempatPelatih = '';
     let isNavigating = false;
@@ -567,6 +599,94 @@
 
     function isUserAdmin() {
       return currentUser && currentUser.role === 'Admin';
+    }
+
+    // ==================== KONEKSI APLIKASI EKSTERNAL PERANGKAT ====================
+    function bukaKalenderPerangkat(judul, tanggalStr, lokasi = 'Pagar Nusa', deskripsi = 'Agenda Resmi Pagar Nusa Digital') {
+      let dtStart = '';
+      let dtEnd = '';
+      const parsedDate = new Date(tanggalStr);
+
+      if (!isNaN(parsedDate.getTime())) {
+        const y = parsedDate.getFullYear();
+        const m = String(parsedDate.getMonth() + 1).padStart(2, '0');
+        const d = String(parsedDate.getDate()).padStart(2, '0');
+        dtStart = `${y}${m}${d}T080000`;
+        dtEnd = `${y}${m}${d}T110000`;
+      } else {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        dtStart = `${y}${m}${d}T080000`;
+        dtEnd = `${y}${m}${d}T110000`;
+      }
+
+      // 1. Unduh file .ics agar otomatis membuka aplikasi Kalender bawaan Android / iOS / PC
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Pagar Nusa Digital//ID',
+        'BEGIN:VEVENT',
+        `SUMMARY:${judul}`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        `LOCATION:${lokasi}`,
+        `DESCRIPTION:${deskripsi} (Tanggal tercatat: ${tanggalStr})`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = `${judul.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+
+      // 2. Juga tawarkan sinkronisasi ke Google Calendar Web/App
+      const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(judul)}&dates=${dtStart}/${dtEnd}&details=${encodeURIComponent(deskripsi + ' | Jadwal: ' + tanggalStr)}&location=${encodeURIComponent(lokasi)}`;
+      window.open(gcalUrl, '_blank');
+    }
+
+    function formatNomorWa(nomor) {
+      if (!nomor) return '';
+      let clean = String(nomor).replace(/[^0-9]/g, '');
+      if (clean.startsWith('0')) clean = '62' + clean.slice(1);
+      return clean;
+    }
+
+    function bukaWhatsAppKontak(nomor, pesan = '') {
+      const waNum = formatNomorWa(nomor);
+      if (!waNum) {
+        alert('Nomor WhatsApp belum diisi.');
+        return;
+      }
+      const textQuery = pesan ? `?text=${encodeURIComponent(pesan)}` : '';
+      window.open(`https://wa.me/${waNum}${textQuery}`, '_blank');
+    }
+
+    function bukaTeleponPerangkat(nomor) {
+      if (!nomor || nomor === '-') {
+        alert('Nomor telepon belum diisi.');
+        return;
+      }
+      window.location.href = `tel:${String(nomor).replace(/[^0-9+]/g, '')}`;
+    }
+
+    function bukaEmailPerangkat(email, subjek = 'Koordinasi Pagar Nusa Digital') {
+      if (!email || email === '-') {
+        alert('Alamat email belum diisi.');
+        return;
+      }
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(subjek)}`;
+    }
+
+    function bukaPetaPerangkat(queryLokasi) {
+      window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(queryLokasi)}`, '_blank');
     }
 
     // ==================== KONTROL VANTA.JS, LOTTIE & ROUGH NOTATION ====================
@@ -740,7 +860,6 @@
       const statusEl = document.getElementById('splash-status-text');
       const progBar = document.getElementById('splash-progress-bar');
 
-      // Pastikan gerbang logo tampil dengan efek Vanta.js + Lottie + Rough Notation
       splash.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
       if (statusEl) statusEl.innerText = `Selamat datang, ${user.nama} (${user.role})...`;
       if (progBar) progBar.style.width = '100%';
@@ -751,7 +870,6 @@
       renderLottieRing('lottie-splash-ring');
       applyRoughNotation('rn-splash-title', 'highlight', 'rgba(22, 163, 74, 0.45)', 180);
 
-      // Setelah animasi logo penyambutan selesai, buka halaman utama dengan animasi reveal
       setTimeout(() => {
         loginScreen.classList.add('hidden');
         loginScreen.classList.remove('flex');
@@ -834,6 +952,9 @@
         if (Array.isArray(cloud.penugasan)) dataPenugasanPelatih = cloud.penugasan;
         if (Array.isArray(cloud.mandat)) dataMandat = cloud.mandat;
         if (Array.isArray(cloud.kegiatan)) dataKegiatan = cloud.kegiatan;
+        if (Array.isArray(cloud.arsip)) dataArsipDokumen = cloud.arsip;
+        if (Array.isArray(cloud.catatanMateri)) dataCatatanMateri = cloud.catatanMateri;
+        if (Array.isArray(cloud.bankMateri)) dataBankMateri = cloud.bankMateri;
         if (Array.isArray(cloud.kas)) dataKas = cloud.kas;
         if (Array.isArray(cloud.pengumuman)) daftarPengumuman = cloud.pengumuman;
         if (cloud.chats) {
@@ -846,7 +967,9 @@
         if (Array.isArray(cloud.pelatihan)) dataPelatihan = cloud.pelatihan;
         if (Array.isArray(cloud.ukt)) dataPendaftaranUkt = cloud.ukt;
         if (Array.isArray(cloud.prestasi)) dataPrestasi = cloud.prestasi;
+        if (Array.isArray(cloud.kesehatan)) dataKesehatan = cloud.kesehatan;
         if (Array.isArray(cloud.laporan)) dataLaporanCatatan = cloud.laporan;
+        if (Array.isArray(cloud.mitra)) dataMitra = cloud.mitra;
         if (Array.isArray(cloud.ranting)) dataRanting = cloud.ranting;
 
         simpanKeLocalStorageSaja();
@@ -873,13 +996,18 @@
             penugasan: dataPenugasanPelatih,
             mandat: dataMandat,
             kegiatan: dataKegiatan,
+            arsip: dataArsipDokumen,
+            catatanMateri: dataCatatanMateri,
+            bankMateri: dataBankMateri,
             kas: dataKas,
             pengumuman: daftarPengumuman,
             chats: dataChat,
             pelatihan: dataPelatihan,
             ukt: dataPendaftaranUkt,
             prestasi: dataPrestasi,
+            kesehatan: dataKesehatan,
             laporan: dataLaporanCatatan,
+            mitra: dataMitra,
             ranting: dataRanting,
             updatedAt: Date.now()
           })
@@ -905,13 +1033,18 @@
       localStorage.setItem('pn_v2_penugasan_pelatih', JSON.stringify(dataPenugasanPelatih));
       localStorage.setItem('pn_v2_mandat', JSON.stringify(dataMandat));
       localStorage.setItem('pn_v2_kegiatan', JSON.stringify(dataKegiatan));
+      localStorage.setItem('pn_v2_arsip', JSON.stringify(dataArsipDokumen));
+      localStorage.setItem('pn_v2_catatan_materi', JSON.stringify(dataCatatanMateri));
+      localStorage.setItem('pn_v2_bank_materi', JSON.stringify(dataBankMateri));
       localStorage.setItem('pn_v2_kas', JSON.stringify(dataKas));
       localStorage.setItem('pn_v2_pengumuman', JSON.stringify(daftarPengumuman));
       localStorage.setItem('pn_v2_chats', JSON.stringify(dataChat));
       localStorage.setItem('pn_v2_pelatihan', JSON.stringify(dataPelatihan));
       localStorage.setItem('pn_v2_ukt', JSON.stringify(dataPendaftaranUkt));
       localStorage.setItem('pn_v2_prestasi', JSON.stringify(dataPrestasi));
+      localStorage.setItem('pn_v2_kesehatan', JSON.stringify(dataKesehatan));
       localStorage.setItem('pn_v2_laporan', JSON.stringify(dataLaporanCatatan));
+      localStorage.setItem('pn_v2_mitra', JSON.stringify(dataMitra));
       localStorage.setItem('pn_v2_ranting', JSON.stringify(dataRanting));
     }
 
@@ -945,7 +1078,6 @@
 
     // ==================== INISIALISASI SAAT HALAMAN DIBUKA ====================
     window.onload = async () => {
-      // 1. Selalu mulai dengan Splash Screen Logo Pagar Nusa Digital
       tampilkanSplashScreen('Memuat aplikasi & menyinkronkan data server...');
 
       const urlParams = new URLSearchParams(window.location.search);
@@ -998,13 +1130,11 @@
 
       const savedUser = localStorage.getItem('pn_v2_user');
       if (savedUser) {
-        // Jika sudah pernah login: alurnya langsung dari Splash Logo -> Animasi Masuk Halaman Utama
         currentUser = JSON.parse(savedUser);
         setTimeout(() => {
           jalankanAnimasiMasukHalamanUtama(currentUser);
         }, 900);
       } else {
-        // Jika belum login: Splash Logo -> Halaman Login -> Animasi Masuk Halaman Utama
         setTimeout(() => {
           sembunyikanSplashKeLogin();
         }, 1400);
@@ -1079,7 +1209,7 @@
         panel.style.opacity = '0';
         void panel.offsetWidth;
         panel.style.animation = '';
-        panel.style.animationDelay = `${index * 95}ms`;
+        panel.style.animationDelay = `${index * 85}ms`;
       });
     }
 
@@ -1096,10 +1226,10 @@
       const totalPanels = panels.length;
       panels.forEach((panel, index) => {
         const reverseOrder = (totalPanels - 1 - index);
-        panel.style.animationDelay = `${reverseOrder * 40}ms`;
+        panel.style.animationDelay = `${reverseOrder * 35}ms`;
         panel.classList.add('stagger-panel-exit');
       });
-      const totalDurasi = Math.min(440 + (totalPanels * 40), 720);
+      const totalDurasi = Math.min(400 + (totalPanels * 35), 680);
       setTimeout(() => {
         if (callbackSelesai) callbackSelesai();
       }, totalDurasi);
@@ -1249,7 +1379,6 @@
           role: akunCocok.role
         };
         localStorage.setItem('pn_v2_user', JSON.stringify(currentUser));
-        // Jalankan animasi gerbang logo masuk halaman utama yang sama
         jalankanAnimasiMasukHalamanUtama(currentUser);
       });
     }
@@ -1333,7 +1462,7 @@
         <div class="pt-2 mt-2 border-t border-emerald-500/15">
           <button onclick="bagikanKeWhatsApp()"
             class="menu-btn w-full px-3.5 py-2.5 rounded-2xl text-left cursor-pointer bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-900 dark:text-emerald-200 font-bold text-xs tracking-wide">
-            Bagikan Aplikasi ke WhatsApp
+            📲 Bagikan Aplikasi ke WhatsApp
           </button>
         </div>
       `;
@@ -1341,17 +1470,19 @@
       container.innerHTML = menuHtml + shareMenuHtml;
     }
 
-    // Perpindahan halaman dengan program Vanta/Lottie/RoughNotation & stagger panel
     function selectMenu(id) {
-      if (id === activeMenu || isNavigating) {
+      if (id === activeMenu && !noteEditorState.aktif) {
         if (window.innerWidth < 1024) toggleSidebar(false);
         return;
       }
+      if (isNavigating) return;
       isNavigating = true;
+      noteEditorState.aktif = false;
+      kataKunciCatatan = '';
+
       const main = document.getElementById('main-content');
       if (window.innerWidth < 1024) toggleSidebar(false);
 
-      // Denyut animasi Lottie di header saat perpindahan halaman dimulai
       renderLottieRing('lottie-header-pulse');
 
       jalankanAnimasiKeluarPanel(main, async () => {
@@ -1365,6 +1496,283 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
         isNavigating = false;
       });
+    }
+
+    // ==================== SISTEM EDITOR CATATAN TERPADU (ARSIP DOKUMEN, MATERI SILAT, BANK MATERI) ====================
+    function getKoleksiCatatanByModul(modul) {
+      if (modul === 'arsip') return dataArsipDokumen;
+      if (modul === 'materi') return dataCatatanMateri;
+      if (modul === 'bank_materi') return dataBankMateri;
+      return [];
+    }
+
+    function bukaEditorCatatan(modul, idx = -1) {
+      noteEditorState = { aktif: true, modul, index: idx };
+      const main = document.getElementById('main-content');
+      jalankanAnimasiKeluarPanel(main, () => {
+        renderPage(modul);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    function tutupEditorCatatan() {
+      const modul = noteEditorState.modul;
+      noteEditorState.aktif = false;
+      const main = document.getElementById('main-content');
+      jalankanAnimasiKeluarPanel(main, () => {
+        renderPage(modul);
+      });
+    }
+
+    async function simpanCatatanTerpadu(e) {
+      e.preventDefault();
+      if (!isUserAdmin()) return;
+
+      const modul = noteEditorState.modul;
+      const idx = noteEditorState.index;
+      const list = getKoleksiCatatanByModul(modul);
+
+      const judul = document.getElementById('note-ed-judul').value.trim();
+      const kategori = document.getElementById('note-ed-kategori').value.trim();
+      const nomorKode = document.getElementById('note-ed-kode').value.trim();
+      const tanggal = document.getElementById('note-ed-tanggal').value;
+      const tautan = document.getElementById('note-ed-tautan').value.trim();
+      const isi = document.getElementById('note-ed-isi').value.trim();
+
+      const waktuSimpan = new Date().toLocaleString('id-ID', {
+        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+
+      const payload = {
+        id: idx >= 0 && list[idx] ? list[idx].id : Date.now(),
+        judul,
+        kategori: kategori || 'Umum',
+        nomorKode: nomorKode || '-',
+        tanggal: tanggal || new Date().toISOString().split('T')[0],
+        tautan,
+        isi,
+        penulis: currentUser.nama,
+        diperbarui: waktuSimpan
+      };
+
+      if (idx === -1) {
+        list.unshift(payload);
+      } else {
+        list[idx] = payload;
+      }
+
+      await simpanSemuaData();
+      tutupEditorCatatan();
+    }
+
+    async function hapusCatatanTerpadu(modul, idx) {
+      if (!isUserAdmin()) return;
+      const list = getKoleksiCatatanByModul(modul);
+      const item = list[idx];
+      if (!item) return;
+      if (confirm(`Hapus catatan/dokumen "${item.judul}" secara permanen?`)) {
+        list.splice(idx, 1);
+        await simpanSemuaData();
+        if (noteEditorState.aktif) {
+          tutupEditorCatatan();
+        } else {
+          renderPage(modul);
+        }
+      }
+    }
+
+    function salinIsiCatatan(modul, idx) {
+      const list = getKoleksiCatatanByModul(modul);
+      const item = list[idx];
+      if (!item) return;
+      const teksLengkap = `${item.judul}\n(${item.kategori} | ${item.tanggal})\n\n${item.isi}${item.tautan ? '\n\nLampiran: ' + item.tautan : ''}`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(teksLengkap);
+        alert('📋 Isi catatan/dokumen berhasil disalin ke papan klip!');
+      }
+    }
+
+    function bagikanCatatanKeWa(modul, idx) {
+      const list = getKoleksiCatatanByModul(modul);
+      const item = list[idx];
+      if (!item) return;
+      const pesan =
+        `*${item.judul.toUpperCase()}*\n` +
+        `Kategori: ${item.kategori} | Tanggal: ${item.tanggal}\n\n` +
+        `${item.isi}\n` +
+        `${item.tautan ? `\n🔗 Lampiran: ${item.tautan}` : ''}`;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(pesan)}`, '_blank');
+    }
+
+    function renderTampilanCatatanModul(modulConfig) {
+      const { modul, judulHalaman, subJudul, labelTombolTambah, placeholderJudul, kategoriOptions, ringkasanPanduan, extraBawahHtml = '' } = modulConfig;
+      const admin = isUserAdmin();
+      const list = getKoleksiCatatanByModul(modul);
+
+      // JIKA MODE EDITOR CATATAN PENUH SEDANG DIBUKA
+      if (noteEditorState.aktif && noteEditorState.modul === modul) {
+        const isEdit = noteEditorState.index >= 0;
+        const item = isEdit ? list[noteEditorState.index] : {
+          judul: '',
+          kategori: kategoriOptions[0] || 'Umum',
+          nomorKode: `${modul.toUpperCase()}-${new Date().getFullYear()}-${String(list.length + 1).padStart(3, '0')}`,
+          tanggal: new Date().toISOString().split('T')[0],
+          tautan: '',
+          isi: ''
+        };
+
+        return `
+          <div class="stagger-panel glass-panel bg-white/90 dark:bg-emerald-950/75 border border-emerald-500/30 rounded-[2rem] p-4 sm:p-7 shadow-2xl space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-emerald-500/20">
+              <button type="button" onclick="tutupEditorCatatan()" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-900 dark:text-emerald-200 text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
+                ← Kembali ke Daftar
+              </button>
+              <div class="flex items-center gap-2">
+                ${isEdit ? `
+                  <button type="button" onclick="bagikanCatatanKeWa('${modul}', ${noteEditorState.index})" class="px-3 py-2 rounded-xl bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 text-xs font-bold cursor-pointer">📲 Kirim WA</button>
+                  <button type="button" onclick="bukaKalenderPerangkat('${item.judul.replace(/'/g, "\\'")}', '${item.tanggal}', 'Pagar Nusa Digital', '${item.kategori}')" class="px-3 py-2 rounded-xl bg-amber-500/20 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">📅 Kalender HP</button>
+                ` : ''}
+                ${isEdit && admin ? `
+                  <button type="button" onclick="hapusCatatanTerpadu('${modul}', ${noteEditorState.index})" class="px-3 py-2 rounded-xl bg-red-500/15 text-red-600 text-xs font-bold cursor-pointer">🗑️ Hapus</button>
+                ` : ''}
+              </div>
+            </div>
+
+            <form onsubmit="simpanCatatanTerpadu(event)" class="space-y-4">
+              <div>
+                <label class="block text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">Judul Dokumen / Catatan:</label>
+                <input type="text" id="note-ed-judul" value="${item.judul}" ${admin ? '' : 'readonly'} required placeholder="${placeholderJudul}"
+                  class="w-full px-4 py-3 rounded-2xl bg-white dark:bg-[#03180f] text-base sm:text-lg font-extrabold text-emerald-950 dark:text-white border border-emerald-500/30 shadow-inner" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div>
+                  <label class="block font-bold text-emerald-800 dark:text-emerald-300 mb-1">Kategori / Tingkatan:</label>
+                  <select id="note-ed-kategori" ${admin ? '' : 'disabled'} class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#03180f] border border-emerald-500/30 font-bold">
+                    ${kategoriOptions.map(opt => `<option value="${opt}" ${item.kategori === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-bold text-emerald-800 dark:text-emerald-300 mb-1">Nomor / Kode Referensi:</label>
+                  <input type="text" id="note-ed-kode" value="${item.nomorKode}" ${admin ? '' : 'readonly'} placeholder="Contoh: DOC-001"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#03180f] border border-emerald-500/30 font-semibold" />
+                </div>
+                <div>
+                  <label class="block font-bold text-emerald-800 dark:text-emerald-300 mb-1">Tanggal Dokumen / Jadwal:</label>
+                  <input type="date" id="note-ed-tanggal" value="${item.tanggal}" ${admin ? '' : 'readonly'}
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#03180f] border border-emerald-500/30 font-semibold" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-emerald-800 dark:text-emerald-300 mb-1">Isi Catatan / Dokumen Lengkap:</label>
+                <textarea id="note-ed-isi" rows="11" ${admin ? '' : 'readonly'} required placeholder="Tuliskan isi catatan, rincian dokumen, langkah jurus, atau notulensi lengkap di sini..."
+                  class="w-full p-4 rounded-2xl bg-white/95 dark:bg-[#03180f] note-paper-bg text-sm text-slate-800 dark:text-emerald-50 border border-emerald-500/30 shadow-inner">${item.isi}</textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-emerald-800 dark:text-emerald-300 mb-1">Tautan Lampiran Eksternal (Google Drive / YouTube / PDF - Opsional):</label>
+                <div class="flex gap-2">
+                  <input type="url" id="note-ed-tautan" value="${item.tautan || ''}" ${admin ? '' : 'readonly'} placeholder="https://..."
+                    class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#03180f] text-xs border border-emerald-500/30" />
+                  ${item.tautan ? `<a href="${item.tautan}" target="_blank" class="px-4 py-2.5 rounded-xl bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 text-xs font-bold shrink-0">🔗 Buka Link</a>` : ''}
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-emerald-500/20 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] text-slate-500 dark:text-emerald-300/70">
+                  ${isEdit ? `Terakhir diperbarui: ${item.diperbarui || item.tanggal} oleh ${item.penulis || 'Admin'}` : 'Catatan baru akan langsung tersimpan ke Cloud.'}
+                </span>
+                ${admin ? `
+                  <div class="flex gap-2">
+                    <button type="button" onclick="tutupEditorCatatan()" class="px-4 py-2.5 rounded-xl bg-slate-500/15 text-slate-700 dark:text-emerald-200 text-xs font-bold cursor-pointer">Batal</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl green-gradient-btn text-white text-xs font-extrabold shadow-lg cursor-pointer">💾 Simpan Catatan / Dokumen</button>
+                  </div>
+                ` : ''}
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      // TAMPILAN DAFTAR KARTU CATATAN (SEPERTI APLIKASI NOTES / KEEP)
+      const q = kataKunciCatatan.trim().toLowerCase();
+      const filteredList = list.map((item, originalIndex) => ({ ...item, originalIndex }))
+        .filter(item =>
+          item.judul.toLowerCase().includes(q) ||
+          item.kategori.toLowerCase().includes(q) ||
+          item.isi.toLowerCase().includes(q) ||
+          (item.nomorKode || '').toLowerCase().includes(q)
+        );
+
+      return `
+        ${renderBannerCaraKerja(modul, ringkasanPanduan)}
+        <div class="space-y-5">
+          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">${judulHalaman}</h2>
+                <p class="text-xs text-slate-500 dark:text-emerald-200/70">${subJudul}</p>
+              </div>
+              ${admin ? `
+                <button onclick="bukaEditorCatatan('${modul}', -1)" class="px-4 py-2.5 rounded-2xl green-gradient-btn text-white text-xs font-extrabold shadow-lg cursor-pointer flex items-center gap-1.5">
+                  <span>✍️</span>
+                  <span>${labelTombolTambah}</span>
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="relative">
+              <span class="absolute inset-y-0 left-3.5 flex items-center text-emerald-600">🔎</span>
+              <input type="text" value="${kataKunciCatatan}" oninput="kataKunciCatatan=this.value; renderPage('${modul}')"
+                placeholder="Cari judul catatan, kode dokumen, kategori, atau isi tulisan..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-[#03180f] text-xs font-medium border border-emerald-500/30" />
+            </div>
+
+            ${filteredList.length === 0 ? `
+              <div class="p-8 text-center rounded-3xl bg-white/45 dark:bg-emerald-900/20 border border-dashed border-emerald-500/30 space-y-3">
+                <div class="text-3xl">📝</div>
+                <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-emerald-200">Belum ada catatan/dokumen yang tersimpan di sini.</p>
+                ${admin ? `
+                  <button onclick="bukaEditorCatatan('${modul}', -1)" class="px-4 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">
+                    + Mulai Tulis Catatan Pertama
+                  </button>
+                ` : ''}
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                ${filteredList.map(item => `
+                  <div onclick="bukaEditorCatatan('${modul}', ${item.originalIndex})"
+                    class="stagger-panel glass-card p-4 rounded-3xl bg-white/90 dark:bg-emerald-900/40 border border-emerald-500/25 hover:border-emerald-400 flex flex-col justify-between gap-3 shadow-sm cursor-pointer">
+                    <div>
+                      <div class="flex items-center justify-between gap-1.5 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold green-gradient text-white">${item.kategori}</span>
+                        <span class="text-[10px] font-bold text-slate-400">${item.tanggal}</span>
+                      </div>
+                      <h3 class="font-extrabold text-sm sm:text-base text-emerald-950 dark:text-white line-clamp-1">${item.judul}</h3>
+                      <p class="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 mt-0.5">Kode: ${item.nomorKode || '-'}</p>
+                      <p class="text-xs text-slate-600 dark:text-emerald-100/80 mt-2 line-clamp-4 whitespace-pre-line leading-relaxed bg-emerald-500/5 p-2.5 rounded-2xl border border-emerald-500/10">${item.isi}</p>
+                    </div>
+
+                    <div onclick="event.stopPropagation()" class="pt-2.5 border-t border-emerald-500/15 flex flex-wrap items-center justify-between gap-1.5">
+                      <button onclick="bukaEditorCatatan('${modul}', ${item.originalIndex})" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-900 dark:text-emerald-200 text-[11px] font-bold cursor-pointer">
+                        ${admin ? '✏️ Buka & Edit' : '📖 Baca Penuh'}
+                      </button>
+                      <div class="flex items-center gap-1">
+                        <button onclick="bukaKalenderPerangkat('${item.judul.replace(/'/g, "\\'")}', '${item.tanggal}', 'Pagar Nusa Digital', '${item.kategori}')" title="Simpan ke Kalender HP" class="p-1.5 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-200 text-xs cursor-pointer">📅</button>
+                        <button onclick="bagikanCatatanKeWa('${modul}', ${item.originalIndex})" title="Kirim ke WhatsApp" class="p-1.5 rounded-xl bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 text-xs cursor-pointer">📲</button>
+                        <button onclick="salinIsiCatatan('${modul}', ${item.originalIndex})" title="Salin Catatan" class="p-1.5 rounded-xl bg-slate-500/15 text-slate-700 dark:text-emerald-200 text-xs cursor-pointer">📋</button>
+                        ${admin ? `<button onclick="hapusCatatanTerpadu('${modul}', ${item.originalIndex})" title="Hapus" class="p-1.5 rounded-xl bg-red-500/15 text-red-600 text-xs cursor-pointer">🗑️</button>` : ''}
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+          ${extraBawahHtml}
+        </div>
+      `;
     }
 
     // ==================== MODAL AKUN PENGGUNA (KHUSUS ADMIN) ====================
@@ -1461,6 +1869,7 @@
         document.getElementById('edit-person-nama').value = '';
         document.getElementById('edit-person-peran').value = 'Anggota / Siswa';
         document.getElementById('edit-person-ranting').value = '';
+        document.getElementById('edit-person-hp').value = '';
         selectSabuk.value = tingkatanSabuk[0]?.nama || 'Polos (Tanpa Sabuk)';
       } else {
         const p = dataPresensi[idx];
@@ -1470,6 +1879,7 @@
         document.getElementById('edit-person-nama').value = p.nama;
         document.getElementById('edit-person-peran').value = p.peran || 'Anggota / Siswa';
         document.getElementById('edit-person-ranting').value = p.ranting;
+        document.getElementById('edit-person-hp').value = p.hp || '';
         selectSabuk.value = p.sabuk;
       }
 
@@ -1491,13 +1901,14 @@
       const nama = document.getElementById('edit-person-nama').value.trim();
       const peran = document.getElementById('edit-person-peran').value;
       const ranting = document.getElementById('edit-person-ranting').value.trim();
+      const hp = document.getElementById('edit-person-hp').value.trim();
       const sabuk = document.getElementById('edit-person-sabuk').value;
       const hariIni = new Date().toISOString().split('T')[0];
 
       if (idx === -1) {
         dataPresensi.push({
           no: dataPresensi.length + 1,
-          nia, nama, peran, ranting, sabuk,
+          nia, nama, peran, ranting, hp, sabuk,
           tanggal: hariIni, status: 'Hadir', catatan: '-',
           pelatih: currentUser.nama, statusUkt: 'Belum Bayar', aktif: true
         });
@@ -1506,6 +1917,7 @@
         dataPresensi[idx].nama = nama;
         dataPresensi[idx].peran = peran;
         dataPresensi[idx].ranting = ranting;
+        dataPresensi[idx].hp = hp;
         dataPresensi[idx].sabuk = sabuk;
       }
 
@@ -1557,14 +1969,22 @@
       container.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           ${hasil.map(item => `
-            <div class="stagger-panel glass-card p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 shadow-sm">
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">${item.nia}</span>
-                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300">${item.peran || 'Anggota / Siswa'}</span>
+            <div class="stagger-panel glass-card p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 shadow-sm flex flex-col justify-between gap-2">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">${item.nia}</span>
+                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300">${item.peran || 'Anggota / Siswa'}</span>
+                </div>
+                <h4 class="font-extrabold text-sm text-emerald-950 dark:text-white leading-snug">${item.nama}</h4>
+                <p class="text-xs text-slate-500 dark:text-emerald-200/70 mt-0.5">📍 ${item.ranting}</p>
+                <span class="inline-block mt-2 text-[10px] font-bold px-2.5 py-1 rounded-xl green-gradient text-white shadow-xs">🥋 ${item.sabuk}</span>
               </div>
-              <h4 class="font-extrabold text-sm text-emerald-950 dark:text-white leading-snug">${item.nama}</h4>
-              <p class="text-xs text-slate-500 dark:text-emerald-200/70 mt-0.5">📍 ${item.ranting}</p>
-              <span class="inline-block mt-2.5 text-[10px] font-bold px-2.5 py-1 rounded-xl green-gradient text-white shadow-xs">🥋 ${item.sabuk}</span>
+              ${item.hp ? `
+                <div class="pt-2 border-t border-emerald-500/15 flex gap-1.5">
+                  <button onclick="bukaWhatsAppKontak('${item.hp}', 'Assalamu\'alaikum ${item.nama}, ')" class="flex-1 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 text-[11px] font-bold cursor-pointer">📲 WhatsApp</button>
+                  <button onclick="bukaTeleponPerangkat('${item.hp}')" class="px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-200 text-[11px] font-bold cursor-pointer">📞 Telp</button>
+                </div>
+              ` : ''}
             </div>
           `).join('')}
         </div>
@@ -1627,16 +2047,18 @@
                   <p class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 mt-2">🕒 Jadwal: ${item.jadwal}</p>
                 </div>
 
-                ${admin ? `
-                  <div class="pt-2 border-t border-emerald-500/15 flex gap-2">
+                <div class="pt-2 border-t border-emerald-500/15 flex flex-wrap gap-1.5">
+                  <button onclick="bukaPetaPerangkat('${item.tempat} ${item.alamat}')" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 text-xs font-bold cursor-pointer">🗺️ Peta</button>
+                  <button onclick="bukaKalenderPerangkat('Latihan di ${item.tempat}', '${item.jadwal}', '${item.alamat}', 'Pelatih: ${item.pelatihUtama}')" class="px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">📅 Kalender</button>
+                  ${admin ? `
                     <button onclick="editPenugasanPelatih(${asliIdx})" class="flex-1 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">
-                      ✏️ Edit / Rotasi
+                      ✏️ Edit
                     </button>
                     <button onclick="hapusPenugasanPelatih(${asliIdx})" class="px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-600 dark:text-red-300 text-xs font-bold cursor-pointer">
                       🗑️
                     </button>
-                  </div>
-                ` : ''}
+                  ` : ''}
+                </div>
               </div>
             `;
           }).join('')}
@@ -1648,19 +2070,13 @@
     // ==================== HAK AKSES GRUP CHAT ====================
     function bolehAksesRuangChat(roomId) {
       const role = (currentUser && currentUser.role) || 'Anggota';
-      if (roomId === 'umum') {
-        return true;
-      }
-      if (roomId === 'pelatih') {
-        return ['Admin', 'Pelatih', 'Asisten Pelatih'].includes(role);
-      }
-      if (roomId === 'pengurus') {
-        return ['Admin', 'Dewan Harian'].includes(role);
-      }
+      if (roomId === 'umum') return true;
+      if (roomId === 'pelatih') return ['Admin', 'Pelatih', 'Asisten Pelatih'].includes(role);
+      if (roomId === 'pengurus') return ['Admin', 'Dewan Harian'].includes(role);
       return false;
     }
 
-    // ==================== RENDER SEMUA 16 MODUL ====================
+    // ==================== RENDER SEMUA 20 MODUL ====================
     function renderPage(id) {
       const main = document.getElementById('main-content');
       const admin = isUserAdmin();
@@ -1702,9 +2118,9 @@
                 <p class="text-xl font-extrabold text-emerald-950 dark:text-white mt-0.5">${dataPresensi.length} Orang</p>
               </div>
               <div class="stagger-panel glass-card glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 p-4 rounded-3xl shadow-sm">
-                <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 flex items-center justify-center text-lg mb-2">📍</div>
-                <p class="text-[11px] text-slate-500 dark:text-emerald-300/70 font-semibold">Tempat Latihan</p>
-                <p class="text-xl font-extrabold text-green-600 dark:text-emerald-400 mt-0.5">${dataPenugasanPelatih.length} Lokasi</p>
+                <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 flex items-center justify-center text-lg mb-2">🗂️</div>
+                <p class="text-[11px] text-slate-500 dark:text-emerald-300/70 font-semibold">Arsip & Materi</p>
+                <p class="text-xl font-extrabold text-green-600 dark:text-emerald-400 mt-0.5">${dataArsipDokumen.length + dataCatatanMateri.length + dataBankMateri.length} Catatan</p>
               </div>
               <div class="stagger-panel glass-card glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 p-4 rounded-3xl shadow-sm">
                 <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 flex items-center justify-center text-lg mb-2">✅</div>
@@ -1712,9 +2128,9 @@
                 <p class="text-xl font-extrabold text-emerald-950 dark:text-white mt-0.5">${totalHadir} Orang</p>
               </div>
               <div class="stagger-panel glass-card glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 p-4 rounded-3xl shadow-sm">
-                <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 flex items-center justify-center text-lg mb-2">🥋</div>
-                <p class="text-[11px] text-slate-500 dark:text-emerald-300/70 font-semibold">Tingkatan Sabuk</p>
-                <p class="text-xl font-extrabold text-emerald-950 dark:text-white mt-0.5">${tingkatanSabuk.length} Tingkat</p>
+                <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 flex items-center justify-center text-lg mb-2">📍</div>
+                <p class="text-[11px] text-slate-500 dark:text-emerald-300/70 font-semibold">Lokasi Latihan</p>
+                <p class="text-xl font-extrabold text-emerald-950 dark:text-white mt-0.5">${dataPenugasanPelatih.length} Titik</p>
               </div>
             </div>
 
@@ -1738,13 +2154,78 @@
         applyRoughNotation('rn-welcome-salam', 'underline', '#a7f3d0', 300);
         renderHasilPencarianDashboard();
 
+      } else if (id === 'arsip') {
+        main.innerHTML = renderTampilanCatatanModul({
+          modul: 'arsip',
+          judulHalaman: '🗂️ Arsip Dokumen & Catatan Organisasi',
+          subJudul: 'Klik kartu dokumen untuk membuka tampilan catatan penuh, mengedit isi, atau membuat arsip baru.',
+          labelTombolTambah: 'Buat Dokumen / Catatan',
+          placeholderJudul: 'Judul Dokumen (Contoh: Notulensi Rapat Pengurus / Surat Edaran)...',
+          kategoriOptions: ['Surat Masuk & Keluar', 'Notulensi Rapat', 'AD / ART & Peraturan', 'Proposal & Laporan', 'Arsip Umum'],
+          ringkasanPanduan: 'Tekan tombol "+ Buat Dokumen / Catatan" atau klik dokumen yang tersedia untuk langsung masuk ke editor catatan.'
+        });
+
+      } else if (id === 'materi') {
+        const kurikulumHtml = `
+          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">🥋 Daftar Jurus Per Tingkatan Sabuk</h2>
+                <p class="text-xs text-slate-500 dark:text-emerald-200/70">Ringkasan poin jurus wajib per level sabuk.</p>
+              </div>
+              ${admin ? `<button onclick="tambahMateriGlobal()" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 text-xs font-bold cursor-pointer">+ Tambah Poin Jurus</button>` : ''}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${tingkatanSabuk.map((s, i) => `
+                <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full green-gradient text-white">Level ${i + 1}</span>
+                    ${admin ? `<button onclick="tambahMateri(${i})" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 cursor-pointer">+ Poin</button>` : ''}
+                  </div>
+                  <h3 class="font-extrabold text-sm mt-1.5 text-emerald-950 dark:text-white">${s.nama}</h3>
+                  ${s.materi.length === 0 ? `<p class="text-[11px] text-slate-400 italic mt-2">Belum ada poin jurus diinput.</p>` : `
+                    <ul class="mt-2 space-y-1 text-xs text-slate-700 dark:text-emerald-100/85">
+                      ${s.materi.map(m => `<li>✓ ${m}</li>`).join('')}
+                    </ul>
+                  `}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        main.innerHTML = renderTampilanCatatanModul({
+          modul: 'materi',
+          judulHalaman: '📖 Materi Silat (Catatan Panduan Jurus & Teknik)',
+          subJudul: 'Klik catatan materi untuk membuka editor catatan penuh, mengedit langkah jurus, atau membuat materi baru.',
+          labelTombolTambah: 'Buat Catatan Materi',
+          placeholderJudul: 'Judul Materi Silat (Contoh: Rincian Jurus Paket 1 & Pernapasan)...',
+          kategoriOptions: tingkatanSabuk.map(s => s.nama),
+          ringkasanPanduan: 'Fungsi catatan disamakan dengan Arsip Dokumen: klik kartu untuk membuka/mengedit catatan materi penuh.',
+          extraBawahHtml: kurikulumHtml
+        });
+
+      } else if (id === 'bank_materi') {
+        main.innerHTML = renderTampilanCatatanModul({
+          modul: 'bank_materi',
+          judulHalaman: '📚 Bank Materi (Gudang Modul, Video & Referensi)',
+          subJudul: 'Kumpulan catatan modul kepelatihan, link video teknik, dan referensi ke-NU-an.',
+          labelTombolTambah: 'Tambah ke Bank Materi',
+          placeholderJudul: 'Judul Referensi Bank Materi (Contoh: Modul Fisik & Stamina Atlet)...',
+          kategoriOptions: ['Modul Jurus & Teknik', 'Ke-NU-an & Aswaja', 'Fisik & Pernapasan', 'Peraturan Pertandingan IPSI', 'Video Referensi'],
+          ringkasanPanduan: 'Fungsi disamakan dengan Arsip Dokumen & Materi Silat: klik kartu untuk langsung masuk ke tampilan catatan.'
+        });
+
       } else if (id === 'presensi') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('presensi', admin ? 'Admin dapat menambahkan baris presensi dan mengubah status kehadiran.' : 'Rekap kehadiran latihan anggota & siswa (Hanya Admin yang dapat mengubah data).')}
+          ${renderBannerCaraKerja('presensi', admin ? 'Admin dapat menambahkan baris presensi, mengubah status kehadiran, atau menyinkronkan jadwal ke Kalender HP.' : 'Rekap kehadiran latihan anggota & siswa.')}
           <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-3.5 sm:p-6 shadow-xl">
-            <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">📋 Tabel Presensi Anggota & Siswa</h2>
-              ${admin ? `<button onclick="bukaModalPersonel(-1)" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Presensi</button>` : ''}
+              <div class="flex gap-2">
+                <button onclick="bukaKalenderPerangkat('Latihan Rutin Pagar Nusa', '${new Date().toISOString().split('T')[0]}', 'Ranting Latihan', 'Presensi Kehadiran Latihan')" class="px-3 py-2 rounded-xl bg-amber-500/20 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">📅 Kalender HP</button>
+                ${admin ? `<button onclick="bukaModalPersonel(-1)" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Presensi</button>` : ''}
+              </div>
             </div>
             ${dataPresensi.length === 0 ? `
               <div class="p-8 text-center rounded-2xl bg-white/40 dark:bg-emerald-900/20 border border-dashed border-emerald-500/30 text-xs sm:text-sm font-bold text-slate-600 dark:text-emerald-200">
@@ -1802,12 +2283,12 @@
           .filter(item => filterPeranAnggota === 'Semua' || (item.peran || 'Anggota / Siswa') === filterPeranAnggota);
 
         main.innerHTML = `
-          ${renderBannerCaraKerja('anggota', admin ? 'Mode Admin: Tambah, edit profil/peran/sabuk, atau hapus Anggota, Siswa, Dewan Harian, Pengurus, Pelatih, & Asisten Pelatih.' : 'Daftar resmi Anggota, Siswa, Dewan Harian, Pengurus, Pelatih, dan Asisten Pelatih.')}
+          ${renderBannerCaraKerja('anggota', admin ? 'Admin dapat menambah, mengedit profil/nomor HP/sabuk, atau menghapus personel.' : 'Daftar resmi Anggota, Siswa, Dewan Harian, Pengurus, & Pelatih.')}
           <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">👥 Database Anggota, Siswa, Pengurus & Pelatih</h2>
-                <p class="text-xs text-slate-500 dark:text-emerald-200/70">Kelola seluruh personel perguruan dari awal.</p>
+                <p class="text-xs text-slate-500 dark:text-emerald-200/70">Kelola seluruh personel perguruan beserta kontak WhatsApp & Telepon.</p>
               </div>
               ${admin ? `<button onclick="bukaModalPersonel(-1)" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Personel</button>` : ''}
             </div>
@@ -1844,20 +2325,25 @@
                       <h3 class="font-extrabold text-sm sm:text-base text-emerald-950 dark:text-white">${a.nama}</h3>
                       <p class="text-xs text-slate-500 dark:text-emerald-200/70 mt-0.5">📍 Ranting / Tugas: ${a.ranting}</p>
                       <p class="text-xs font-bold text-emerald-700 dark:text-emerald-300 mt-1">🥋 Sabuk: ${a.sabuk}</p>
+                      ${a.hp ? `<p class="text-[11px] font-semibold text-slate-600 dark:text-emerald-200 mt-1">📱 HP: ${a.hp}</p>` : ''}
                     </div>
-                    ${admin ? `
-                      <div class="pt-2.5 border-t border-emerald-500/15 flex flex-wrap gap-1.5">
+                    <div class="pt-2.5 border-t border-emerald-500/15 flex flex-wrap gap-1.5">
+                      ${a.hp ? `
+                        <button onclick="bukaWhatsAppKontak('${a.hp}', 'Assalamu\'alaikum ${a.nama}, ')" class="py-1.5 px-2.5 rounded-xl bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 text-xs font-bold cursor-pointer">📲 WA</button>
+                        <button onclick="bukaTeleponPerangkat('${a.hp}')" class="py-1.5 px-2.5 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">📞 Telp</button>
+                      ` : ''}
+                      ${admin ? `
                         <button onclick="bukaModalPersonel(${a.originalIndex})" class="flex-1 py-1.5 px-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">
-                          ✏️ Edit Data
+                          ✏️ Edit
                         </button>
                         <button onclick="dataPresensi[${a.originalIndex}].aktif=!dataPresensi[${a.originalIndex}].aktif; simpanSemuaData(); renderPage('anggota')" class="py-1.5 px-2.5 rounded-xl bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 text-xs font-bold cursor-pointer">
-                          ${a.aktif ? 'Nonaktifkan' : 'Aktifkan'}
+                          ${a.aktif ? 'Nonaktif' : 'Aktifkan'}
                         </button>
                         <button onclick="hapusDataPersonel(${a.originalIndex})" class="py-1.5 px-3 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-600 dark:text-red-300 text-xs font-bold cursor-pointer">
-                          🗑️ Hapus
+                          🗑️
                         </button>
-                      </div>
-                    ` : ''}
+                      ` : ''}
+                    </div>
                   </div>
                 `).join('')}
               </div>
@@ -1910,7 +2396,7 @@
 
       } else if (id === 'mandat') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('mandat', admin ? 'Admin dapat menerbitkan, mengedit, atau menghapus SK Mandat.' : 'Daftar resmi Surat Keputusan (SK) pengangkatan mandat.')}
+          ${renderBannerCaraKerja('mandat', admin ? 'Admin dapat menerbitkan, mengedit, atau menghapus SK Mandat serta menyimpan tanggalnya ke Kalender HP.' : 'Daftar resmi Surat Keputusan (SK) pengangkatan mandat.')}
           <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">📜 Surat Pengangkatan Mandat</h2>
@@ -1926,12 +2412,13 @@
                       <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Jabatan: ${m.jabatan} (${m.ranting})</p>
                       <p class="text-[11px] text-slate-500 dark:text-emerald-200/70 mt-1">Masa Bakti: ${m.periode}</p>
                     </div>
-                    ${admin ? `
-                      <div class="flex gap-1.5">
+                    <div class="flex flex-wrap gap-1.5">
+                      <button onclick="bukaKalenderPerangkat('Masa Bakti Mandat: ${m.nama}', '${m.periode}', '${m.ranting}', 'SK ${m.noSk} - ${m.jabatan}')" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 text-xs font-bold cursor-pointer">📅 Kalender HP</button>
+                      ${admin ? `
                         <button onclick="editMandat(${idx})" class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">✏️ Edit</button>
                         <button onclick="hapusMandat(${idx})" class="px-3 py-1.5 rounded-xl bg-red-500/15 text-red-600 text-xs font-bold cursor-pointer">🗑️ Hapus</button>
-                      </div>
-                    ` : ''}
+                      ` : ''}
+                    </div>
                   </div>
                 `).join('')}
               </div>
@@ -1941,7 +2428,7 @@
 
       } else if (id === 'kegiatan') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('kegiatan', admin ? 'Admin dapat menambah atau menghapus jadwal kegiatan perguruan.' : 'Daftar jadwal latihan gabungan, bakti sosial, dan kejuaraan.')}
+          ${renderBannerCaraKerja('kegiatan', 'Setiap tanggal kegiatan dapat langsung disimpan ke aplikasi Kalender HP, dan lokasi dibuka di Google Maps.')}
           <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">📅 Agenda & Kegiatan Perguruan</h2>
@@ -1950,45 +2437,29 @@
             ${dataKegiatan.length === 0 ? `<div class="p-6 text-center rounded-2xl bg-white/40 dark:bg-emerald-900/20 border border-dashed border-emerald-500/30 text-xs font-bold">Belum ada jadwal kegiatan.</div>` : `
               <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                 ${dataKegiatan.map((k, idx) => `
-                  <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex flex-col justify-between gap-2">
+                  <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex flex-col justify-between gap-3">
                     <div>
                       <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold green-gradient text-white">${k.status}</span>
                       <h3 class="font-extrabold text-sm mt-2 text-emerald-950 dark:text-white">${k.judul}</h3>
                       <p class="text-xs text-slate-500 dark:text-emerald-200/70 mt-1">🗓️ ${k.tanggal}</p>
                       <p class="text-xs text-slate-500 dark:text-emerald-200/70">📍 ${k.lokasi}</p>
                     </div>
-                    ${admin ? `<button onclick="dataKegiatan.splice(${idx},1); simpanSemuaData(); renderPage('kegiatan')" class="self-end text-[11px] font-bold text-red-500 cursor-pointer">🗑️ Hapus</button>` : ''}
+                    <div class="pt-2 border-t border-emerald-500/15 flex flex-wrap gap-1.5">
+                      <button onclick="bukaKalenderPerangkat('${k.judul.replace(/'/g, "\\'")}', '${k.tanggal}', '${k.lokasi}', 'Agenda Kegiatan Pagar Nusa')" class="flex-1 py-1.5 px-2.5 rounded-xl green-gradient-btn text-white text-[11px] font-bold shadow cursor-pointer">
+                        📅 Kalender HP
+                      </button>
+                      <button onclick="bukaPetaPerangkat('${k.lokasi}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 text-[11px] font-bold cursor-pointer">
+                        🗺️ Peta
+                      </button>
+                      ${admin ? `
+                        <button onclick="editKegiatan(${idx})" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 text-amber-800 dark:text-amber-200 text-[11px] font-bold cursor-pointer">✏️</button>
+                        <button onclick="dataKegiatan.splice(${idx},1); simpanSemuaData(); renderPage('kegiatan')" class="px-2.5 py-1.5 rounded-xl bg-red-500/15 text-red-500 text-[11px] font-bold cursor-pointer">🗑️</button>
+                      ` : ''}
+                    </div>
                   </div>
                 `).join('')}
               </div>
             `}
-          </div>
-        `;
-
-      } else if (id === 'materi') {
-        main.innerHTML = `
-          ${renderBannerCaraKerja('materi', admin ? 'Admin dapat menambahkan jurus baru pada setiap tingkatan sabuk.' : 'Kurikulum resmi materi silat dari sabuk Polos hingga Selendang Hijau.')}
-          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">📖 Kurikulum Materi Silat Per Tingkatan</h2>
-              ${admin ? `<button onclick="tambahMateriGlobal()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Materi Silat</button>` : ''}
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              ${tingkatanSabuk.map((s, i) => `
-                <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
-                  <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full green-gradient text-white">Level ${i + 1}</span>
-                    ${admin ? `<button onclick="tambahMateri(${i})" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 cursor-pointer">+ Tambah Jurus</button>` : ''}
-                  </div>
-                  <h3 class="font-extrabold text-sm mt-1.5 text-emerald-950 dark:text-white">${s.nama}</h3>
-                  ${s.materi.length === 0 ? `<p class="text-[11px] text-slate-400 italic mt-2">Belum ada materi jurus diinput.</p>` : `
-                    <ul class="mt-2 space-y-1 text-xs text-slate-700 dark:text-emerald-100/85">
-                      ${s.materi.map(m => `<li>✓ ${m}</li>`).join('')}
-                    </ul>
-                  `}
-                </div>
-              `).join('')}
-            </div>
           </div>
         `;
 
@@ -1997,7 +2468,7 @@
         const totalKeluar = dataKas.filter(k => k.jenis === 'Keluar').reduce((a, b) => a + b.nominal, 0);
         const saldo = totalMasuk - totalKeluar;
         main.innerHTML = `
-          ${renderBannerCaraKerja('kas', admin ? 'Admin dapat menambahkan transaksi pemasukan iuran dan pengeluaran kas.' : 'Laporan transparansi pemasukan, pengeluaran, dan saldo kas.')}
+          ${renderBannerCaraKerja('kas', admin ? 'Admin dapat menambah, mengedit, atau menghapus transaksi pemasukan iuran dan pengeluaran kas.' : 'Laporan transparansi pemasukan, pengeluaran, dan saldo kas.')}
           <div class="space-y-4">
             <div class="grid grid-cols-3 gap-3">
               <div class="stagger-panel glass-card bg-white/80 dark:bg-emerald-950/55 p-3.5 rounded-3xl border border-emerald-500/20">
@@ -2020,15 +2491,21 @@
               </div>
               ${dataKas.length === 0 ? `<div class="p-6 text-center rounded-2xl bg-white/40 dark:bg-emerald-900/20 border border-dashed border-emerald-500/30 text-xs font-bold">Belum ada riwayat transaksi kas.</div>` : `
                 <div class="space-y-2">
-                  ${dataKas.map(k => `
+                  ${dataKas.map((k, idx) => `
                     <div class="stagger-panel glass-card p-3.5 rounded-2xl bg-white/85 dark:bg-emerald-900/30 border border-emerald-500/20 flex items-center justify-between gap-2 text-xs">
                       <div>
                         <p class="font-bold text-emerald-950 dark:text-white">${k.keterangan}</p>
                         <p class="text-[10px] text-slate-500">${k.tanggal}</p>
                       </div>
-                      <span class="font-extrabold ${k.jenis==='Masuk' ? 'text-green-600' : 'text-red-500'}">
-                        ${k.jenis==='Masuk' ? '+' : '-'} Rp ${k.nominal.toLocaleString('id-ID')}
-                      </span>
+                      <div class="flex items-center gap-2">
+                        <span class="font-extrabold ${k.jenis==='Masuk' ? 'text-green-600' : 'text-red-500'}">
+                          ${k.jenis==='Masuk' ? '+' : '-'} Rp ${k.nominal.toLocaleString('id-ID')}
+                        </span>
+                        ${admin ? `
+                          <button onclick="editTransaksiKas(${idx})" class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-800 dark:text-amber-200 font-bold cursor-pointer">✏️</button>
+                          <button onclick="dataKas.splice(${idx},1); simpanSemuaData(); renderPage('kas')" class="px-2 py-1 rounded-lg bg-red-500/15 text-red-500 font-bold cursor-pointer">🗑️</button>
+                        ` : ''}
+                      </div>
                     </div>
                   `).join('')}
                 </div>
@@ -2040,7 +2517,7 @@
       } else if (id === 'pengumuman') {
         const urutPengumuman = [...daftarPengumuman].sort((a, b) => (b.pinned === true) - (a.pinned === true));
         main.innerHTML = `
-          ${renderBannerCaraKerja('pengumuman', admin ? 'Admin dapat menerbitkan atau menghapus pengumuman resmi.' : 'Papan pengumuman resmi perguruan Pagar Nusa.')}
+          ${renderBannerCaraKerja('pengumuman', admin ? 'Admin dapat menerbitkan, mengedit, atau menghapus pengumuman resmi.' : 'Papan pengumuman resmi perguruan Pagar Nusa.')}
           <div class="space-y-4">
             ${admin ? `
               <div class="stagger-panel glass-panel bg-white/85 dark:bg-emerald-950/60 border border-emerald-500/25 rounded-3xl p-4 sm:p-5 shadow-xl">
@@ -2073,7 +2550,11 @@
                         <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">${item.kategori}</span>
                         <span class="text-[10px] text-slate-500">${item.tanggal}</span>
                       </div>
-                      ${admin ? `<button onclick="hapusPengumuman(${item.id})" class="text-xs text-red-500 font-bold cursor-pointer">🗑️</button>` : ''}
+                      <div class="flex items-center gap-1.5">
+                        <button onclick="bukaKalenderPerangkat('${item.judul.replace(/'/g, "\\'")}', '${item.tanggal}', 'Pagar Nusa', '${item.isi.replace(/'/g, "\\'")}')" title="Simpan ke Kalender HP" class="text-xs px-2 py-1 rounded-lg bg-amber-500/15 text-amber-800 dark:text-amber-200 font-bold cursor-pointer">📅</button>
+                        <button onclick="window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent('*PENGUMUMAN PAGAR NUSA*\\n*' + '${item.judul.replace(/'/g, "\\'")}' + '*\\n\\n' + '${item.isi.replace(/'/g, "\\'")}'), '_blank')" title="Kirim ke WA" class="text-xs px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 font-bold cursor-pointer">📲</button>
+                        ${admin ? `<button onclick="hapusPengumuman(${item.id})" class="text-xs text-red-500 font-bold cursor-pointer">🗑️</button>` : ''}
+                      </div>
                     </div>
                     <h3 class="font-extrabold text-sm text-emerald-950 dark:text-white">${item.judul}</h3>
                     <p class="text-xs text-slate-700 dark:text-emerald-100/85 mt-1 leading-relaxed">${item.isi}</p>
@@ -2153,7 +2634,7 @@
 
       } else if (id === 'pelatihan') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('pelatihan', admin ? 'Admin dapat menambahkan jadwal Diklat Pelatih & Pengkaderan.' : 'Jadwal program pelatihan dan pengkaderan.')}
+          ${renderBannerCaraKerja('pelatihan', admin ? 'Admin dapat menambahkan, mengedit, atau menghapus jadwal Diklat & Pengkaderan.' : 'Jadwal program pelatihan dan pengkaderan.')}
           <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">🎓 Program Pelatihan & Pengkaderan</h2>
@@ -2161,11 +2642,20 @@
             </div>
             ${dataPelatihan.length === 0 ? `<div class="p-6 text-center rounded-2xl bg-white/40 dark:bg-emerald-900/20 border border-dashed border-emerald-500/30 text-xs font-bold">Belum ada program pelatihan & pengkaderan.</div>` : `
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                ${dataPelatihan.map(p => `
-                  <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
-                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold green-gradient text-white">${p.status}</span>
-                    <h3 class="font-extrabold text-sm mt-2 text-emerald-950 dark:text-white">${p.nama}</h3>
-                    <p class="text-xs text-slate-500 mt-1">🗓️ Jadwal: ${p.tanggal} • 👥 Kuota: ${p.peserta}</p>
+                ${dataPelatihan.map((p, idx) => `
+                  <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex flex-col justify-between gap-2.5">
+                    <div>
+                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold green-gradient text-white">${p.status}</span>
+                      <h3 class="font-extrabold text-sm mt-2 text-emerald-950 dark:text-white">${p.nama}</h3>
+                      <p class="text-xs text-slate-500 mt-1">🗓️ Jadwal: ${p.tanggal} • 👥 Kuota: ${p.peserta}</p>
+                    </div>
+                    <div class="pt-2 border-t border-emerald-500/15 flex gap-1.5">
+                      <button onclick="bukaKalenderPerangkat('${p.nama.replace(/'/g, "\\'")}', '${p.tanggal}', 'Pagar Nusa', 'Program Pelatihan & Pengkaderan')" class="flex-1 py-1.5 rounded-xl green-gradient-btn text-white text-[11px] font-bold cursor-pointer">📅 Simpan ke Kalender HP</button>
+                      ${admin ? `
+                        <button onclick="editPelatihan(${idx})" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">✏️</button>
+                        <button onclick="dataPelatihan.splice(${idx},1); simpanSemuaData(); renderPage('pelatihan')" class="px-2.5 py-1.5 rounded-xl bg-red-500/15 text-red-500 text-xs font-bold cursor-pointer">🗑️</button>
+                      ` : ''}
+                    </div>
                   </div>
                 `).join('')}
               </div>
@@ -2190,7 +2680,10 @@
                       <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 space-y-2">
                         <div class="flex items-center justify-between">
                           <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${lunas ? 'bg-green-500/20 text-green-700 dark:text-green-300' : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'}">${lunas ? '✓ LUNAS' : '⏳ CICILAN'}</span>
-                          ${admin ? `<button onclick="editDataPesertaUkt(${idx})" class="text-xs font-bold text-amber-600 cursor-pointer">✏️ Edit Data</button>` : ''}
+                          <div class="flex gap-1.5">
+                            ${u.telp && u.telp !== '-' ? `<button onclick="bukaWhatsAppKontak('${u.telp}', 'Info UKT Pagar Nusa a.n. ${u.nama}: ')" class="text-xs font-bold text-emerald-700 dark:text-emerald-300 cursor-pointer">📲 WA</button>` : ''}
+                            ${admin ? `<button onclick="editDataPesertaUkt(${idx})" class="text-xs font-bold text-amber-600 cursor-pointer">✏️ Edit</button>` : ''}
+                          </div>
                         </div>
                         <h3 class="font-extrabold text-sm text-emerald-950 dark:text-white">${u.nama}</h3>
                         <p class="text-xs text-emerald-700 dark:text-emerald-300 font-semibold">Target: ${u.targetSabuk}</p>
@@ -2235,7 +2728,7 @@
 
       } else if (id === 'prestasi') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('prestasi', admin ? 'Admin dapat menambahkan perolehan medali kejuaraan atlet.' : 'Daftar prestasi kejuaraan atlet Pagar Nusa.')}
+          ${renderBannerCaraKerja('prestasi', admin ? 'Admin dapat menambahkan, mengedit, atau menghapus perolehan medali atlet.' : 'Daftar prestasi kejuaraan atlet Pagar Nusa.')}
           <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">🏆 Daftar Prestasi & Kejuaraan</h2>
@@ -2243,12 +2736,62 @@
             </div>
             ${dataPrestasi.length === 0 ? `<div class="p-6 text-center rounded-2xl bg-white/40 dark:bg-emerald-900/20 border border-dashed border-emerald-500/30 text-xs font-bold">Belum ada data prestasi tercatat.</div>` : `
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                ${dataPrestasi.map(p => `
-                  <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-400/25 text-amber-800 dark:text-amber-200">${p.medali}</span>
-                    <h3 class="font-extrabold text-sm mt-2 text-emerald-950 dark:text-white">${p.atlet}</h3>
-                    <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">${p.kejuaraan}</p>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Kategori: ${p.kategori}</p>
+                ${dataPrestasi.map((p, idx) => `
+                  <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex flex-col justify-between gap-2">
+                    <div>
+                      <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-400/25 text-amber-800 dark:text-amber-200">${p.medali}</span>
+                      <h3 class="font-extrabold text-sm mt-2 text-emerald-950 dark:text-white">${p.atlet}</h3>
+                      <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">${p.kejuaraan}</p>
+                      <p class="text-[11px] text-slate-500 mt-0.5">Kategori: ${p.kategori}</p>
+                    </div>
+                    ${admin ? `
+                      <div class="pt-2 border-t border-emerald-500/15 flex gap-1.5">
+                        <button onclick="editPrestasi(${idx})" class="flex-1 py-1.5 rounded-xl bg-amber-500/20 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">✏️ Edit</button>
+                        <button onclick="dataPrestasi.splice(${idx},1); simpanSemuaData(); renderPage('prestasi')" class="px-3 py-1.5 rounded-xl bg-red-500/15 text-red-500 text-xs font-bold cursor-pointer">🗑️</button>
+                      </div>
+                    ` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        `;
+
+      } else if (id === 'kesehatan') {
+        main.innerHTML = `
+          ${renderBannerCaraKerja('kesehatan', 'Catat kondisi medis, golongan darah, riwayat cedera atlet, & terhubung langsung ke Telepon Darurat / WhatsApp wali.')}
+          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">🩺 Data Kesehatan, Medis & Kontak Darurat</h2>
+                <p class="text-xs text-slate-500 dark:text-emerald-200/70">Pemantauan kesiapan fisik atlet & akses cepat kontak darurat.</p>
+              </div>
+              ${admin ? `<button onclick="tambahDataKesehatan()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Data Medis</button>` : ''}
+            </div>
+
+            ${dataKesehatan.length === 0 ? `<div class="p-6 text-center rounded-2xl bg-white/40 dark:bg-emerald-900/20 border border-dashed border-emerald-500/30 text-xs font-bold">Belum ada catatan kesehatan atlet.</div>` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                ${dataKesehatan.map((k, idx) => `
+                  <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex flex-col justify-between gap-3">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-red-500/15 text-red-700 dark:text-red-300">Gol. Darah: ${k.golDarah || '-'}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold green-gradient text-white">${k.kondisi || 'Siap Latihan'}</span>
+                      </div>
+                      <h3 class="font-extrabold text-sm sm:text-base text-emerald-950 dark:text-white">${k.nama}</h3>
+                      <p class="text-xs text-slate-600 dark:text-emerald-100/80 mt-1">📋 Riwayat / Alergi: <strong>${k.catatanMedis || 'Tidak ada'}</strong></p>
+                      <p class="text-[11px] text-emerald-700 dark:text-emerald-300 font-semibold mt-1">🆘 Kontak Darurat: ${k.kontakDarurat || '-'}</p>
+                    </div>
+                    <div class="pt-2 border-t border-emerald-500/15 flex flex-wrap gap-1.5">
+                      ${k.kontakDarurat && k.kontakDarurat !== '-' ? `
+                        <button onclick="bukaTeleponPerangkat('${k.kontakDarurat}')" class="flex-1 py-1.5 rounded-xl bg-red-600 text-white text-xs font-bold cursor-pointer">📞 Telp Darurat</button>
+                        <button onclick="bukaWhatsAppKontak('${k.kontakDarurat}', 'Informasi Kesehatan Atlet ${k.nama}: ')" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 text-xs font-bold cursor-pointer">📲 WA</button>
+                      ` : ''}
+                      ${admin ? `
+                        <button onclick="editDataKesehatan(${idx})" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">✏️</button>
+                        <button onclick="dataKesehatan.splice(${idx},1); simpanSemuaData(); renderPage('kesehatan')" class="px-2.5 py-1.5 rounded-xl bg-red-500/15 text-red-500 text-xs font-bold cursor-pointer">🗑️</button>
+                      ` : ''}
+                    </div>
                   </div>
                 `).join('')}
               </div>
@@ -2258,13 +2801,14 @@
 
       } else if (id === 'laporan') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('laporan', admin ? 'Admin dapat menambahkan catatan evaluasi laporan dan mencetak laporan.' : 'Rekapitulasi laporan terpadu organisasi.')}
+          ${renderBannerCaraKerja('laporan', admin ? 'Admin dapat menambahkan catatan evaluasi laporan, mencetak PDF/Printer, atau membagikan rekap laporan ke WA.' : 'Rekapitulasi laporan terpadu organisasi.')}
           <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">📊 Laporan Terpadu Organisasi</h2>
-              <div class="flex gap-2">
+              <div class="flex flex-wrap gap-2">
                 ${admin ? `<button onclick="tambahLaporan()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Laporan</button>` : ''}
-                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 text-xs font-bold cursor-pointer">🖨️ Cetak</button>
+                <button onclick="window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent('*REKAP LAPORAN PAGAR NUSA DIGITAL*\\n• Personel: ${dataPresensi.length}\\n• Lokasi Latihan: ${dataPenugasanPelatih.length}\\n• Peserta UKT: ${dataPendaftaranUkt.length}\\n• Medali Prestasi: ${dataPrestasi.length}'), '_blank')" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 text-xs font-bold cursor-pointer">📲 Kirim WA</button>
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 text-amber-900 dark:text-amber-200 text-xs font-bold cursor-pointer">🖨️ Cetak</button>
               </div>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
@@ -2287,11 +2831,55 @@
             </div>
             ${dataLaporanCatatan.length === 0 ? `<div class="p-6 text-center rounded-2xl bg-white/40 dark:bg-emerald-900/20 border border-dashed border-emerald-500/30 text-xs font-bold">Belum ada catatan laporan evaluasi.</div>` : `
               <div class="space-y-2.5">
-                ${dataLaporanCatatan.map(l => `
-                  <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
-                    <span class="text-[10px] font-bold text-emerald-600">${l.periode}</span>
-                    <h3 class="font-extrabold text-sm text-emerald-950 dark:text-white">${l.judul}</h3>
-                    <p class="text-xs text-slate-600 dark:text-emerald-100/80 mt-1">${l.ringkasan}</p>
+                ${dataLaporanCatatan.map((l, idx) => `
+                  <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex items-start justify-between gap-2">
+                    <div>
+                      <span class="text-[10px] font-bold text-emerald-600">${l.periode}</span>
+                      <h3 class="font-extrabold text-sm text-emerald-950 dark:text-white">${l.judul}</h3>
+                      <p class="text-xs text-slate-600 dark:text-emerald-100/80 mt-1">${l.ringkasan}</p>
+                    </div>
+                    ${admin ? `<button onclick="dataLaporanCatatan.splice(${idx},1); simpanSemuaData(); renderPage('laporan')" class="text-xs text-red-500 font-bold cursor-pointer">🗑️</button>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        `;
+
+      } else if (id === 'mitra') {
+        main.innerHTML = `
+          ${renderBannerCaraKerja('mitra', 'Data Mitra, Sekolah, Pesantren, & Sponsor dengan koneksi langsung ke Telepon, WhatsApp, Email, dan Google Maps.')}
+          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">🤝 Mitra, Sekolah, Pesantren & Sponsor</h2>
+                <p class="text-xs text-slate-500 dark:text-emerald-200/70">Jejaring kerjasama perguruan dan akses komunikasi cepat.</p>
+              </div>
+              ${admin ? `<button onclick="tambahMitra()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Mitra</button>` : ''}
+            </div>
+
+            ${dataMitra.length === 0 ? `<div class="p-6 text-center rounded-2xl bg-white/40 dark:bg-emerald-900/20 border border-dashed border-emerald-500/30 text-xs font-bold">Belum ada data mitra terdaftar.</div>` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                ${dataMitra.map((m, idx) => `
+                  <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex flex-col justify-between gap-3">
+                    <div>
+                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-800 dark:text-emerald-200">${m.jenis || 'Instansi Mitra'}</span>
+                      <h3 class="font-extrabold text-sm sm:text-base text-emerald-950 dark:text-white mt-1.5">${m.nama}</h3>
+                      <p class="text-xs text-slate-600 dark:text-emerald-100/80 mt-0.5">📍 ${m.alamat}</p>
+                      <p class="text-[11px] text-slate-500 mt-1">👤 PIC: ${m.pic || '-'} • 📱 ${m.telp || '-'}</p>
+                    </div>
+                    <div class="pt-2 border-t border-emerald-500/15 flex flex-wrap gap-1.5">
+                      ${m.telp && m.telp !== '-' ? `
+                        <button onclick="bukaWhatsAppKontak('${m.telp}', 'Assalamu\'alaikum ${m.pic || m.nama}, ')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 text-xs font-bold cursor-pointer">📲 WA</button>
+                        <button onclick="bukaTeleponPerangkat('${m.telp}')" class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">📞 Telp</button>
+                      ` : ''}
+                      ${m.email && m.email !== '-' ? `<button onclick="bukaEmailPerangkat('${m.email}', 'Kerjasama Pagar Nusa')" class="px-2.5 py-1.5 rounded-xl bg-sky-500/15 text-sky-800 dark:text-sky-200 text-xs font-bold cursor-pointer">✉️ Email</button>` : ''}
+                      <button onclick="bukaPetaPerangkat('${m.nama} ${m.alamat}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 text-xs font-bold cursor-pointer">🗺️ Peta</button>
+                      ${admin ? `
+                        <button onclick="editMitra(${idx})" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">✏️</button>
+                        <button onclick="dataMitra.splice(${idx},1); simpanSemuaData(); renderPage('mitra')" class="px-2.5 py-1.5 rounded-xl bg-red-500/15 text-red-500 text-xs font-bold cursor-pointer">🗑️</button>
+                      ` : ''}
+                    </div>
                   </div>
                 `).join('')}
               </div>
@@ -2301,7 +2889,7 @@
 
       } else if (id === 'peta') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('peta', admin ? 'Admin dapat menambahkan lokasi ranting latihan baru.' : 'Lokasi ranting latihan beserta navigasi Google Maps.')}
+          ${renderBannerCaraKerja('peta', admin ? 'Admin dapat menambahkan, mengedit, atau menghapus lokasi ranting latihan baru.' : 'Lokasi ranting latihan beserta navigasi Google Maps.')}
           <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">📍 Peta & Lokasi Ranting Latihan</h2>
@@ -2309,7 +2897,7 @@
             </div>
             ${dataRanting.length === 0 ? `<div class="p-6 text-center rounded-2xl bg-white/40 dark:bg-emerald-900/20 border border-dashed border-emerald-500/30 text-xs font-bold">Belum ada lokasi ranting ditambahkan.</div>` : `
               <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                ${dataRanting.map(r => `
+                ${dataRanting.map((r, idx) => `
                   <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex flex-col justify-between gap-3">
                     <div>
                       <h3 class="font-extrabold text-sm text-emerald-950 dark:text-white">📍 ${r.nama}</h3>
@@ -2317,10 +2905,13 @@
                       <p class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 mt-1.5">🕒 ${r.jadwal}</p>
                       <p class="text-[11px] text-slate-500">🥋 Pelatih: ${r.pelatih}</p>
                     </div>
-                    <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.nama + ' ' + r.alamat)}" target="_blank"
-                      class="w-full py-2.5 rounded-2xl green-gradient-btn text-white text-center text-xs font-bold shadow">
-                      🗺️ Buka Lokasi di Peta
-                    </a>
+                    <div class="flex gap-1.5">
+                      <button onclick="bukaPetaPerangkat('${r.nama} ${r.alamat}')"
+                        class="flex-1 py-2.5 rounded-2xl green-gradient-btn text-white text-center text-xs font-bold shadow cursor-pointer">
+                        🗺️ Buka di Google Maps
+                      </button>
+                      ${admin ? `<button onclick="dataRanting.splice(${idx},1); simpanSemuaData(); renderPage('peta')" class="px-3 py-2 rounded-2xl bg-red-500/15 text-red-500 text-xs font-bold cursor-pointer">🗑️</button>` : ''}
+                    </div>
                   </div>
                 `).join('')}
               </div>
@@ -2403,7 +2994,7 @@
                   </span>
                 </div>
                 <p class="text-xs text-slate-600 dark:text-emerald-200/80 mb-3">
-                  Seluruh data menu dan pesan chat otomatis disimpan ke server Firebase Cloud setiap kali terjadi perubahan.
+                  Seluruh data 20 menu dan pesan chat otomatis disimpan ke server Firebase Cloud setiap kali terjadi perubahan.
                 </p>
                 <form onsubmit="simpanKonfigurasiFirebase(event)" class="flex flex-col sm:flex-row gap-2">
                   <input type="url" id="input-firebase-url" value="${firebaseDbUrl}" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#03180f] text-xs font-semibold border border-emerald-500/30" />
@@ -2411,9 +3002,9 @@
                 </form>
               </div>
 
-              <!-- 3. PENGATURAN SEMUA MENU MODUL -->
+              <!-- 3. PENGATURAN SEMUA 20 MENU MODUL -->
               <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
-                <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300 mb-1">⚙️ Pengaturan Tampilan Semua Menu & Modul</h2>
+                <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300 mb-1">⚙️ Pengaturan Tampilan Semua 20 Menu & Modul</h2>
                 <p class="text-xs text-slate-500 dark:text-emerald-200/70 mb-4">Aktifkan atau nonaktifkan tampilan modul di sidebar, atau klik "Buka" untuk mengedit datanya.</p>
                 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -2550,6 +3141,7 @@
       const tempat = prompt('Edit Nama Tempat Latihan:', item.tempat);
       if (tempat === null) return;
       item.tempat = tempat.trim() || item.tempat;
+      item.alamat = prompt('Edit Alamat Lokasi:', item.alamat) ?? item.alamat;
       item.pelatihUtama = prompt('Edit Pelatih Utama:', item.pelatihUtama) ?? item.pelatihUtama;
       item.asistenPelatih = prompt('Edit Asisten Pelatih:', item.asistenPelatih) ?? item.asistenPelatih;
       item.jadwal = prompt('Edit Jadwal Latihan:', item.jadwal) ?? item.jadwal;
@@ -2582,7 +3174,7 @@
       if (!nama) return;
       const jabatan = prompt('Jabatan Mandat:', 'Ketua Ranting') || 'Ketua Ranting';
       const ranting = prompt('Wilayah Ranting:', '') || '-';
-      const periode = prompt('Masa Bakti / Periode:', '2026 - 2029') || '2026 - 2029';
+      const periode = prompt('Tanggal SK / Masa Bakti:', new Date().toISOString().split('T')[0]) || '2026 - 2029';
       dataMandat.unshift({ noSk, nama, jabatan, ranting, periode });
       await simpanSemuaData();
       renderPage('mandat');
@@ -2596,7 +3188,7 @@
       m.nama = nama.trim() || m.nama;
       m.jabatan = prompt('Edit Jabatan:', m.jabatan) ?? m.jabatan;
       m.ranting = prompt('Edit Wilayah Ranting:', m.ranting) ?? m.ranting;
-      m.periode = prompt('Edit Masa Bakti:', m.periode) ?? m.periode;
+      m.periode = prompt('Edit Tanggal / Masa Bakti:', m.periode) ?? m.periode;
       await simpanSemuaData();
       renderPage('mandat');
     }
@@ -2614,9 +3206,21 @@
       if (!isUserAdmin()) return;
       const judul = prompt('Nama Kegiatan:');
       if (!judul) return;
-      const tanggal = prompt('Tanggal Pelaksanaan:', '') || '-';
+      const tanggal = prompt('Tanggal Pelaksanaan (Format YYYY-MM-DD agar sinkron Kalender):', new Date().toISOString().split('T')[0]) || '-';
       const lokasi = prompt('Lokasi Kegiatan:', '') || '-';
       dataKegiatan.unshift({ judul, tanggal, lokasi, status: 'Terjadwal' });
+      await simpanSemuaData();
+      renderPage('kegiatan');
+    }
+
+    async function editKegiatan(idx) {
+      if (!isUserAdmin()) return;
+      const k = dataKegiatan[idx];
+      const judul = prompt('Edit Nama Kegiatan:', k.judul);
+      if (judul === null) return;
+      k.judul = judul.trim() || k.judul;
+      k.tanggal = prompt('Edit Tanggal (YYYY-MM-DD):', k.tanggal) ?? k.tanggal;
+      k.lokasi = prompt('Edit Lokasi:', k.lokasi) ?? k.lokasi;
       await simpanSemuaData();
       renderPage('kegiatan');
     }
@@ -2624,7 +3228,7 @@
     function tambahMateriGlobal() {
       if (!isUserAdmin()) return;
       const daftar = tingkatanSabuk.map((s, i) => `${i + 1}. ${s.nama}`).join('\n');
-      const pilih = prompt(`Pilih nomor tingkatan sabuk untuk menambah materi:\n${daftar}`);
+      const pilih = prompt(`Pilih nomor tingkatan sabuk untuk menambah poin jurus:\n${daftar}`);
       const idx = Number(pilih) - 1;
       if (tingkatanSabuk[idx]) tambahMateri(idx);
     }
@@ -2641,6 +3245,18 @@
       renderPage('kas');
     }
 
+    async function editTransaksiKas(idx) {
+      if (!isUserAdmin()) return;
+      const k = dataKas[idx];
+      const ket = prompt('Edit Keterangan Kas:', k.keterangan);
+      if (ket === null) return;
+      k.keterangan = ket.trim() || k.keterangan;
+      const nom = prompt('Edit Nominal (Rp):', k.nominal);
+      if (nom !== null && !isNaN(nom)) k.nominal = Number(nom);
+      await simpanSemuaData();
+      renderPage('kas');
+    }
+
     async function simpanPengumuman(e) {
       e.preventDefault();
       if (!isUserAdmin()) return;
@@ -2649,7 +3265,7 @@
       const isi = document.getElementById('pengumuman-isi').value.trim();
       const pinned = document.getElementById('pengumuman-pin').checked;
       if (!judul || !isi) return;
-      const tanggal = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+      const tanggal = new Date().toISOString().split('T')[0];
       daftarPengumuman.unshift({ id: Date.now(), judul, kategori, isi, penulis: currentUser.nama, tanggal, pinned });
       await simpanSemuaData();
       renderPage('pengumuman');
@@ -2668,9 +3284,21 @@
       if (!isUserAdmin()) return;
       const nama = prompt('Nama Program Pelatihan / Kaderisasi:');
       if (!nama) return;
-      const tanggal = prompt('Tanggal Pelaksanaan:', '') || '-';
+      const tanggal = prompt('Tanggal Pelaksanaan (YYYY-MM-DD):', new Date().toISOString().split('T')[0]) || '-';
       const peserta = prompt('Kuota / Jumlah Kader:', '') || '-';
       dataPelatihan.unshift({ nama, tanggal, peserta, status: 'Pendaftaran Dibuka' });
+      await simpanSemuaData();
+      renderPage('pelatihan');
+    }
+
+    async function editPelatihan(idx) {
+      if (!isUserAdmin()) return;
+      const p = dataPelatihan[idx];
+      const nama = prompt('Edit Nama Pelatihan:', p.nama);
+      if (nama === null) return;
+      p.nama = nama.trim() || p.nama;
+      p.tanggal = prompt('Edit Tanggal (YYYY-MM-DD):', p.tanggal) ?? p.tanggal;
+      p.peserta = prompt('Edit Kuota / Peserta:', p.peserta) ?? p.peserta;
       await simpanSemuaData();
       renderPage('pelatihan');
     }
@@ -2681,7 +3309,7 @@
       if (!nama) return;
       const targetSabuk = prompt('Target Tingkatan Sabuk:', '') || '-';
       const nik = prompt('NIK Peserta (Opsional):', '') || '-';
-      const telp = prompt('No. Telepon (Opsional):', '') || '-';
+      const telp = prompt('No. WhatsApp / Telepon (Opsional):', '') || '-';
       const wali = prompt('Nama Wali (Opsional):', '') || '-';
       const tagihan = Number(prompt('Biaya UKT (Rp):', '0')) || 0;
       const terbayar = Number(prompt('Pembayaran Awal / Cicilan (Rp):', '0')) || 0;
@@ -2694,7 +3322,7 @@
       if (!isUserAdmin()) return;
       const u = dataPendaftaranUkt[idx];
       u.nik = prompt('Edit NIK (Opsional):', u.nik) ?? u.nik;
-      u.telp = prompt('Edit No. Telepon (Opsional):', u.telp) ?? u.telp;
+      u.telp = prompt('Edit No. WhatsApp / Telepon (Opsional):', u.telp) ?? u.telp;
       u.wali = prompt('Edit Nama Wali (Opsional):', u.wali) ?? u.wali;
       await simpanSemuaData();
       renderPage('ukt');
@@ -2718,6 +3346,75 @@
       dataPrestasi.unshift({ atlet, kejuaraan, kategori, medali });
       await simpanSemuaData();
       renderPage('prestasi');
+    }
+
+    async function editPrestasi(idx) {
+      if (!isUserAdmin()) return;
+      const p = dataPrestasi[idx];
+      const atlet = prompt('Edit Nama Atlet:', p.atlet);
+      if (atlet === null) return;
+      p.atlet = atlet.trim() || p.atlet;
+      p.kejuaraan = prompt('Edit Nama Kejuaraan:', p.kejuaraan) ?? p.kejuaraan;
+      p.kategori = prompt('Edit Kategori:', p.kategori) ?? p.kategori;
+      p.medali = prompt('Edit Medali:', p.medali) ?? p.medali;
+      await simpanSemuaData();
+      renderPage('prestasi');
+    }
+
+    async function tambahDataKesehatan() {
+      if (!isUserAdmin()) return;
+      const nama = prompt('Nama Atlet / Anggota:');
+      if (!nama) return;
+      const golDarah = prompt('Golongan Darah (A / B / AB / O):', '-') || '-';
+      const kondisi = prompt('Status Kesiapan Fisik:', 'Siap Latihan & Tanding') || 'Siap Latihan';
+      const catatanMedis = prompt('Riwayat Cedera / Alergi Obat:', 'Tidak ada') || 'Tidak ada';
+      const kontakDarurat = prompt('Nomor Telepon / WA Darurat Wali:', '') || '-';
+      dataKesehatan.unshift({ nama, golDarah, kondisi, catatanMedis, kontakDarurat });
+      await simpanSemuaData();
+      renderPage('kesehatan');
+    }
+
+    async function editDataKesehatan(idx) {
+      if (!isUserAdmin()) return;
+      const k = dataKesehatan[idx];
+      const nama = prompt('Edit Nama Atlet:', k.nama);
+      if (nama === null) return;
+      k.nama = nama.trim() || k.nama;
+      k.golDarah = prompt('Edit Golongan Darah:', k.golDarah) ?? k.golDarah;
+      k.kondisi = prompt('Edit Status Fisik:', k.kondisi) ?? k.kondisi;
+      k.catatanMedis = prompt('Edit Riwayat Medis:', k.catatanMedis) ?? k.catatanMedis;
+      k.kontakDarurat = prompt('Edit Kontak Darurat:', k.kontakDarurat) ?? k.kontakDarurat;
+      await simpanSemuaData();
+      renderPage('kesehatan');
+    }
+
+    async function tambahMitra() {
+      if (!isUserAdmin()) return;
+      const nama = prompt('Nama Mitra / Sekolah / Pesantren / Sponsor:');
+      if (!nama) return;
+      const jenis = prompt('Kategori Mitra (Sekolah / Pesantren / Sponsor / Instansi):', 'Instansi Mitra') || 'Instansi Mitra';
+      const alamat = prompt('Alamat Mitra:', '') || '-';
+      const pic = prompt('Nama Penanggung Jawab (PIC):', '') || '-';
+      const telp = prompt('Nomor Telepon / WhatsApp Mitra:', '') || '-';
+      const email = prompt('Alamat Email Mitra (Opsional):', '') || '-';
+      dataMitra.unshift({ nama, jenis, alamat, pic, telp, email });
+      await simpanSemuaData();
+      renderPage('mitra');
+    }
+
+    async function editMitra(idx) {
+      if (!isUserAdmin()) return;
+      const m = dataMitra[idx];
+      const nama = prompt('Edit Nama Mitra:', m.nama);
+      if (nama === null) return;
+      m.nama = nama.trim() || m.nama;
+      m.jenis = prompt('Edit Kategori:', m.jenis) ?? m.jenis;
+      m.alamat = prompt('Edit Alamat:', m.alamat) ?? m.alamat;
+      m.pic = prompt('Edit PIC:', m.pic) ?? m.pic;
+      m.telp = prompt('Edit No. Telp / WA:', m.telp) ?? m.telp;
+      m.email = prompt('Edit Email:', m.email) ?? m.email;
+      await simpanSemuaData();
+      renderPage('mitra');
     }
 
     async function tambahLaporan() {
