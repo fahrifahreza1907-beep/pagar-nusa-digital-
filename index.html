@@ -2,8 +2,8 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pagar Nusa Digital & AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pagar Nusa Digital</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
@@ -13,16 +13,15 @@
         extend: {
           fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
           colors: {
-            pnDark: '#062617',
-            pnMid: '#1B5E20',
-            pnLight: '#4CAF50',
+            pnDark: '#041f13',
+            pnMid: '#15803d',
+            pnLight: '#4ade80',
           }
         }
       }
     }
   </script>
   <style>
-    /* HILANGKAN EFEK SOROTAN BIRU BAWAAN HP */
     * {
       -webkit-tap-highlight-color: transparent !important;
       -webkit-touch-callout: none;
@@ -31,166 +30,283 @@
       outline: none !important;
       -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
     }
-    button:focus, button:active {
-      outline: none !important;
-      box-shadow: none;
+
+    /* LATAR BELAKANG MESH GRADIENT MODERN */
+    .bg-modern-light {
+      background-color: #ecfdf5;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(52, 211, 153, 0.28) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(163, 230, 53, 0.22) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.25) 0px, transparent 50%);
+    }
+    .dark .bg-modern-dark {
+      background-color: #03150d;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.18) 0px, transparent 50%),
+        radial-gradient(at 100% 15%, rgba(6, 78, 59, 0.45) 0px, transparent 55%),
+        radial-gradient(at 50% 100%, rgba(20, 83, 45, 0.35) 0px, transparent 55%);
     }
 
-    /* Efek Glassmorphism & Gradasi Hijau */
+    /* EFEK GLASSMORPHISM BERKEDALAMAN */
     .glass-panel {
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
     }
+    .glass-card {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -8px rgba(6, 78, 59, 0.18);
+    }
+
+    /* GRADASI HIJAU EMERALD PREMIUM */
     .green-gradient {
-      background: linear-gradient(135deg, #14532d 0%, #15803d 50%, #4ade80 100%);
+      background: linear-gradient(135deg, #064e3b 0%, #15803d 52%, #22c55e 100%);
     }
     .green-gradient-btn {
-      background: linear-gradient(135deg, #166534 0%, #22c55e 100%);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #14532d 0%, #16a34a 55%, #22c55e 100%);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+    .green-gradient-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+      pointer-events: none;
+    }
+    .green-gradient-btn:hover::before {
+      left: 150%;
     }
     .green-gradient-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px -4px rgba(34, 197, 94, 0.45);
+      transform: translateY(-1.5px);
+      box-shadow: 0 10px 22px -5px rgba(22, 163, 74, 0.5);
     }
     .green-gradient-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
-    /* TEKSTUR GLASS & GRADASI HIJAU SERAGAM UNTUK SEMUA IKON MENU */
+    /* IKON MENU GLASS 3D */
     .glass-icon-green {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, rgba(20, 83, 45, 0.92) 0%, rgba(22, 163, 74, 0.85) 55%, rgba(74, 222, 128, 0.80) 100%);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: linear-gradient(145deg, rgba(20, 83, 45, 0.95) 0%, rgba(22, 163, 74, 0.88) 60%, rgba(74, 222, 128, 0.85) 100%);
       border: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 4px 12px -2px rgba(21, 128, 61, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      box-shadow: 0 4px 10px -2px rgba(21, 128, 61, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.6);
     }
     .glass-icon-green::after {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 48%;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.04) 100%);
+      top: 0; left: 0; right: 0; height: 46%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.02) 100%);
       border-radius: inherit;
       pointer-events: none;
     }
 
-    /* ANIMASI PER PANEL MUNCUL DARI BAWAH KE ATAS TERPISAH & TERATUR */
+    /* ANIMASI ORB MELAYANG HALUS DI LOGIN */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-16px) scale(1.05); }
+    }
+    .orb-float {
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+
+    /* ANIMASI MASUK HALAMAN: MUNCUL DARI BAWAH SATU PER SATU LAMBAT, SMOOTH & FLUID */
     @keyframes panelRiseUp {
       0% {
         opacity: 0;
-        transform: translateY(28px) scale(0.975);
+        transform: translateY(42px) scale(0.965);
+        filter: blur(4px);
       }
       100% {
         opacity: 1;
         transform: translateY(0) scale(1);
+        filter: blur(0px);
       }
     }
+
+    /* ANIMASI KELUAR HALAMAN: TURUN KE BAWAH LAMBAT & SMOOTH */
+    @keyframes panelSinkDown {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0px);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(42px) scale(0.965);
+        filter: blur(3px);
+      }
+    }
+
     .stagger-panel {
       opacity: 0;
-      animation: panelRiseUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: panelRiseUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       will-change: transform, opacity;
     }
 
+    .stagger-panel-exit {
+      opacity: 1;
+      animation: panelSinkDown 0.52s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+      will-change: transform, opacity;
+    }
+
+    /* ANIMASI MODAL POP-IN */
+    @keyframes modalScaleIn {
+      0% { opacity: 0; transform: translateY(28px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate-in {
+      animation: modalScaleIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     .menu-btn {
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, box-shadow 0.25s ease;
       user-select: none;
     }
     .menu-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(34, 197, 94, 0.4); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: rgba(22, 163, 74, 0.35); border-radius: 99px; }
   </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-emerald-100 via-green-50 to-lime-100 dark:from-[#041a10] dark:via-[#082c1c] dark:to-[#0d3b26] text-slate-800 dark:text-emerald-50 transition-colors duration-300 overflow-x-hidden">
+<body class="min-h-screen bg-modern-light dark:bg-modern-dark text-slate-800 dark:text-emerald-50 transition-colors duration-500 overflow-x-hidden pb-20 lg:pb-0">
 
-  <!-- ==================== 1. HALAMAN LOGIN ==================== -->
-  <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-green-950 via-emerald-900 to-green-700">
-    <div class="absolute w-72 h-72 bg-emerald-400/30 rounded-full blur-3xl top-10 left-10 pointer-events-none"></div>
-    <div class="absolute w-80 h-80 bg-lime-400/20 rounded-full blur-3xl bottom-10 right-10 pointer-events-none"></div>
-    <div id="login-card-container" class="relative w-full max-w-md p-8 rounded-3xl glass-panel bg-emerald-900/45 border border-emerald-300/30 shadow-2xl text-white stagger-panel"></div>
+  <!-- ==================== 1. HALAMAN LOGIN (MURNI MANUAL & MODERN) ==================== -->
+  <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-[#02170e] via-[#063722] to-[#0f5c38]">
+    <div class="orb-float absolute w-72 h-72 bg-emerald-400/25 rounded-full blur-3xl top-8 left-6 pointer-events-none"></div>
+    <div class="orb-float absolute w-80 h-80 bg-lime-400/15 rounded-full blur-3xl bottom-8 right-6 pointer-events-none" style="animation-delay: 2.5s;"></div>
+    <div id="login-card-container" class="relative w-full max-w-md p-7 sm:p-9 rounded-[2rem] glass-panel bg-emerald-950/55 border border-emerald-300/25 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.65)] text-white stagger-panel"></div>
   </div>
 
-  <!-- ==================== 2. MODAL PANDUAN / TANYA CARA KERJA ==================== -->
-  <div id="panduan-modal" onclick="tutupPanduan()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-    <div onclick="event.stopPropagation()" class="w-full max-w-lg p-6 rounded-3xl glass-panel bg-white/95 dark:bg-[#062617]/95 border border-emerald-500/30 shadow-2xl stagger-panel">
+  <!-- ==================== 2. MODAL PANDUAN CARA KERJA MODUL ==================== -->
+  <div id="panduan-modal" onclick="tutupPanduan()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div onclick="event.stopPropagation()" class="w-full max-w-lg p-6 rounded-3xl glass-panel bg-white/95 dark:bg-[#052315]/95 border border-emerald-500/30 shadow-2xl modal-animate-in">
       <div class="flex items-center justify-between gap-2 pb-3 border-b border-emerald-500/20">
-        <h3 id="panduan-judul" class="font-extrabold text-base sm:text-lg text-emerald-900 dark:text-emerald-300">❓ Panduan Cara Kerja Modul</h3>
-        <button onclick="tutupPanduan()" class="p-1.5 rounded-lg bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 font-bold text-xs cursor-pointer">✕</button>
+        <h3 id="panduan-judul" class="font-extrabold text-base sm:text-lg text-emerald-900 dark:text-emerald-300">❓ Panduan Modul</h3>
+        <button onclick="tutupPanduan()" class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 font-bold text-xs cursor-pointer">✕</button>
       </div>
       <div id="panduan-isi" class="py-4 text-xs sm:text-sm text-slate-700 dark:text-emerald-100/90 space-y-2.5 leading-relaxed"></div>
-      <div class="pt-3 border-t border-emerald-500/20">
-        <label class="block text-[11px] font-bold text-emerald-800 dark:text-emerald-300 mb-1">Tanya AI Asisten tentang modul ini:</label>
-        <div class="flex gap-2">
-          <input type="text" id="input-tanya-modul" placeholder="Ketik pertanyaan Anda..." class="flex-1 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs" />
-          <button onclick="kirimPertanyaanModul()" class="px-4 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">Tanya AI</button>
-        </div>
-        <p id="jawaban-tanya-modul" class="mt-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300 hidden"></p>
+      <div class="pt-3 border-t border-emerald-500/20 flex justify-end">
+        <button onclick="tutupPanduan()" class="px-5 py-2.5 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">Mengerti</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 3. PANEL ASISTEN KECERDASAN BUATAN (AI) ==================== -->
-  <div id="ai-drawer" onclick="toggleAiPanel(false)" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs justify-end">
-    <div onclick="event.stopPropagation()" class="w-full max-w-md h-full glass-panel bg-white/95 dark:bg-[#052214]/95 border-l border-emerald-500/30 shadow-2xl flex flex-col">
-      <div class="p-4 green-gradient text-white flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-lg font-bold border border-white/40">🤖</div>
+  <!-- ==================== 3. MODAL EDIT / TAMBAH PERSONEL (KHUSUS ADMIN) ==================== -->
+  <div id="edit-person-modal" onclick="tutupModalEditPerson()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div onclick="event.stopPropagation()" class="w-full max-w-md p-6 rounded-3xl glass-panel bg-white/95 dark:bg-[#052315]/95 border border-emerald-500/30 shadow-2xl modal-animate-in">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-emerald-500/20">
+        <h3 id="modal-person-title" class="font-extrabold text-base text-emerald-900 dark:text-emerald-300">✏️ Edit Data Personel</h3>
+        <button onclick="tutupModalEditPerson()" class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 font-bold text-xs cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="simpanEditPerson(event)" class="mt-4 space-y-3 text-xs">
+        <input type="hidden" id="edit-person-idx" />
+        <div>
+          <label class="block font-bold text-emerald-900 dark:text-emerald-200 mb-1">Nomor Induk (NIA / ID):</label>
+          <input type="text" id="edit-person-nia" required class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 font-semibold" />
+        </div>
+        <div>
+          <label class="block font-bold text-emerald-900 dark:text-emerald-200 mb-1">Nama Lengkap:</label>
+          <input type="text" id="edit-person-nama" required class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 font-semibold" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <h3 class="font-extrabold text-sm">Asisten AI Pagar Nusa</h3>
-            <p class="text-[10px] text-emerald-100">Penanganan Data, Pelatih, Kas, UKT & Materi</p>
+            <label class="block font-bold text-emerald-900 dark:text-emerald-200 mb-1">Peran / Jabatan:</label>
+            <select id="edit-person-peran" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-[#03180f] border border-emerald-500/30 font-bold">
+              <option value="Anggota / Siswa">Anggota / Siswa</option>
+              <option value="Pengurus">Pengurus</option>
+              <option value="Pelatih">Pelatih</option>
+              <option value="Asisten Pelatih">Asisten Pelatih</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-emerald-900 dark:text-emerald-200 mb-1">Ranting / Tempat:</label>
+            <input type="text" id="edit-person-ranting" required class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 font-semibold" />
           </div>
         </div>
-        <button onclick="toggleAiPanel(false)" class="p-1.5 rounded-lg bg-white/20 text-white text-xs font-bold cursor-pointer">✕</button>
-      </div>
-
-      <!-- Tombol Perintah Cepat AI -->
-      <div class="p-2.5 border-b border-emerald-500/20 bg-emerald-500/10 flex gap-1.5 overflow-x-auto text-[11px]">
-        <button onclick="perintahCepatAi('Cek penempatan pelatih & asisten')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-emerald-900 font-bold text-emerald-800 dark:text-emerald-200 whitespace-nowrap cursor-pointer">🥋 Cek Pelatih</button>
-        <button onclick="perintahCepatAi('Analisis kehadiran & anggota')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-emerald-900 font-bold text-emerald-800 dark:text-emerald-200 whitespace-nowrap cursor-pointer">📊 Kehadiran</button>
-        <button onclick="perintahCepatAi('Ringkasan saldo kas & UKT')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-emerald-900 font-bold text-emerald-800 dark:text-emerald-200 whitespace-nowrap cursor-pointer">💰 Kas & UKT</button>
-        <button onclick="perintahCepatAi('Buatkan draf pengumuman latihan')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-emerald-900 font-bold text-emerald-800 dark:text-emerald-200 whitespace-nowrap cursor-pointer">✍️ Pengumuman</button>
-      </div>
-
-      <!-- Riwayat Chat AI -->
-      <div id="ai-chat-history" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs">
-        <div class="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-950 dark:text-emerald-100 leading-relaxed">
-          Assalamualaikum! Saya <strong>Asisten AI Pagar Nusa</strong>. Saya siap membantu mengecek distribusi penempatan pelatih & asisten pelatih di setiap tempat latihan, analisis kehadiran, kas, UKT, dan pembuatan pengumuman otomatis.
+        <div>
+          <label class="block font-bold text-emerald-900 dark:text-emerald-200 mb-1">Tingkatan Sabuk / Selendang:</label>
+          <select id="edit-person-sabuk" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#03180f] border border-emerald-500/30 font-bold"></select>
         </div>
-      </div>
-
-      <form onsubmit="kirimPesanKeAi(event)" class="p-3 border-t border-emerald-500/20 flex gap-2">
-        <input type="text" id="ai-user-input" autocomplete="off" placeholder="Perintahkan AI (misal: cek penugasan pelatih)..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs" />
-        <button type="submit" class="px-4 py-2.5 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">Kirim</button>
+        <div class="pt-3 flex items-center justify-end gap-2 border-t border-emerald-500/20">
+          <button type="button" onclick="tutupModalEditPerson()" class="px-4 py-2 rounded-xl bg-slate-500/15 text-slate-700 dark:text-emerald-200 font-bold cursor-pointer">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl green-gradient-btn text-white font-bold shadow cursor-pointer">💾 Simpan Perubahan</button>
+        </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== 4. APLIKASI UTAMA ==================== -->
-  <div id="app-screen" class="hidden min-h-screen flex">
-    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-30 hidden lg:hidden transition-opacity"></div>
+  <!-- ==================== 4. MODAL TAMBAH / EDIT AKUN PENGGUNA (KHUSUS ADMIN) ==================== -->
+  <div id="edit-user-account-modal" onclick="tutupModalAkunUser()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div onclick="event.stopPropagation()" class="w-full max-w-md p-6 rounded-3xl glass-panel bg-white/95 dark:bg-[#052315]/95 border border-emerald-500/30 shadow-2xl modal-animate-in">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-emerald-500/20">
+        <h3 id="modal-user-acc-title" class="font-extrabold text-base text-emerald-900 dark:text-emerald-300">🔐 Tambah / Edit Akun Pengguna</h3>
+        <button onclick="tutupModalAkunUser()" class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 font-bold text-xs cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="simpanAkunUser(event)" autocomplete="off" class="mt-4 space-y-3 text-xs">
+        <input type="hidden" id="edit-user-acc-idx" />
+        <div>
+          <label class="block font-bold text-emerald-900 dark:text-emerald-200 mb-1">Nama Lengkap Pengguna:</label>
+          <input type="text" id="edit-user-acc-nama" required placeholder="Contoh: Kang Ahmad Fauzi" class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 font-semibold" />
+        </div>
+        <div>
+          <label class="block font-bold text-emerald-900 dark:text-emerald-200 mb-1">Username Login (Unik):</label>
+          <input type="text" id="edit-user-acc-username" required placeholder="Contoh: pelatih_sukatani" class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 font-semibold" />
+        </div>
+        <div>
+          <label class="block font-bold text-emerald-900 dark:text-emerald-200 mb-1">Kata Sandi (Password):</label>
+          <input type="text" id="edit-user-acc-password" required placeholder="Masukkan kata sandi..." class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 font-semibold" />
+        </div>
+        <div>
+          <label class="block font-bold text-emerald-900 dark:text-emerald-200 mb-1">Hak Akses / Peran Akun:</label>
+          <select id="edit-user-acc-role" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#03180f] border border-emerald-500/30 font-bold">
+            <option value="Admin">Admin (Akses Penuh Edit & Hapus Semua Menu)</option>
+            <option value="Pelatih">Pelatih / Asisten Pelatih (Hanya Lihat & Chat)</option>
+            <option value="Bendahara">Bendahara (Hanya Lihat & Chat)</option>
+            <option value="Anggota">Anggota / Siswa (Hanya Lihat & Chat)</option>
+          </select>
+        </div>
+        <div class="pt-3 flex items-center justify-end gap-2 border-t border-emerald-500/20">
+          <button type="button" onclick="tutupModalAkunUser()" class="px-4 py-2 rounded-xl bg-slate-500/15 text-slate-700 dark:text-emerald-200 font-bold cursor-pointer">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl green-gradient-btn text-white font-bold shadow cursor-pointer">💾 Simpan Akun</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-    <!-- SIDEBAR RESPONSIF -->
-    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 glass-panel bg-white/80 dark:bg-[#062416]/90 border-r border-emerald-500/20 flex flex-col transition-transform duration-300 ease-out -translate-x-full lg:translate-x-0 shadow-2xl lg:shadow-none">
+  <!-- ==================== 5. APLIKASI UTAMA ==================== -->
+  <div id="app-screen" class="hidden min-h-screen flex">
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/55 backdrop-blur-xs z-30 hidden lg:hidden transition-opacity duration-300"></div>
+
+    <!-- SIDEBAR RESPONSIF (TANPA LOGO / ICON DI JUDUL PALING ATAS) -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 glass-panel bg-white/85 dark:bg-[#041d12]/90 border-r border-emerald-500/20 flex flex-col transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] -translate-x-full lg:translate-x-0 shadow-2xl lg:shadow-none">
       <div class="p-5 flex items-center justify-between border-b border-emerald-500/15">
         <div>
-          <h2 class="font-extrabold text-base text-emerald-900 dark:text-emerald-300 leading-tight">PAGAR NUSA</h2>
-          <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Digital & AI System v4.1</span>
+          <h2 class="font-extrabold text-base text-emerald-950 dark:text-emerald-300 tracking-wide leading-tight">PAGAR NUSA</h2>
+          <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Digital System</span>
         </div>
-        <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 active:scale-90 transition">✕</button>
+        <button onclick="toggleSidebar(false)" class="lg:hidden w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 active:scale-90 transition font-bold">✕</button>
       </div>
 
-      <!-- Daftar 20 Menu (Termasuk Penugasan Pelatih & Asisten Pelatih) -->
+      <!-- Daftar 20 Menu -->
       <nav id="menu-container" class="flex-1 overflow-y-auto p-3 space-y-1.5 text-sm font-medium"></nav>
 
       <div class="p-3 border-t border-emerald-500/15">
-        <button onclick="handleLogout()" class="w-full py-2.5 px-4 rounded-xl bg-red-500/15 hover:bg-red-500 text-red-600 dark:text-red-300 hover:text-white font-bold text-xs transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
+        <button onclick="handleLogout()" class="w-full py-2.5 px-4 rounded-2xl bg-red-500/15 hover:bg-red-500 text-red-600 dark:text-red-300 hover:text-white font-bold text-xs transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
           🚪 Keluar / Logout
         </button>
       </div>
@@ -198,39 +314,60 @@
 
     <!-- KONTEN UTAMA -->
     <div class="flex-1 flex flex-col min-w-0">
-      <header class="sticky top-0 z-20 glass-panel bg-white/70 dark:bg-[#062416]/80 border-b border-emerald-500/15 px-3 lg:px-8 py-3 flex items-center justify-between gap-2">
+      <header class="sticky top-0 z-20 glass-panel bg-white/75 dark:bg-[#041d12]/80 border-b border-emerald-500/15 px-3.5 lg:px-8 py-3 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl green-gradient-btn text-white shadow shrink-0">☰</button>
+          <button onclick="toggleSidebar(true)" class="lg:hidden w-9 h-9 rounded-xl green-gradient-btn text-white shadow shrink-0 flex items-center justify-center font-bold">☰</button>
           <div class="min-w-0">
-            <h1 id="page-title" class="font-bold text-sm sm:text-base lg:text-lg text-emerald-950 dark:text-white truncate">🏠 Dashboard</h1>
-            <p class="text-[10px] sm:text-[11px] text-slate-500 dark:text-emerald-300/70 truncate">Aktif: <span id="user-badge" class="font-bold text-emerald-700 dark:text-emerald-300">Admin</span></p>
+            <h1 id="page-title" class="font-extrabold text-sm sm:text-base lg:text-lg text-emerald-950 dark:text-white truncate">🏠 Dashboard</h1>
+            <p class="text-[10px] sm:text-[11px] text-slate-500 dark:text-emerald-300/75 truncate">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1 animate-pulse"></span>
+              <span id="user-badge" class="font-bold text-emerald-700 dark:text-emerald-300">-</span>
+            </p>
           </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
-          <button onclick="toggleAiPanel(true)" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl green-gradient-btn text-white text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer">
-            <span>🤖</span>
-            <span>Asisten AI</span>
-          </button>
-
-          <button onclick="toggleDarkMode()" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl glass-panel bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition cursor-pointer">
+          <button onclick="toggleDarkMode()" class="px-3 py-2 rounded-2xl glass-panel bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition cursor-pointer">
             <span id="theme-icon">🌙</span>
             <span id="theme-text" class="hidden sm:inline">Mode Gelap</span>
           </button>
         </div>
       </header>
 
-      <main id="main-content" class="flex-1 p-3 sm:p-4 lg:p-8 max-w-7xl w-full mx-auto"></main>
+      <main id="main-content" class="flex-1 p-3.5 sm:p-5 lg:p-8 max-w-7xl w-full mx-auto"></main>
     </div>
+
+    <!-- FLOATING BOTTOM NAVIGATION BAR (KHUSUS HP / TABLET) -->
+    <nav id="bottom-nav" class="lg:hidden fixed bottom-2.5 inset-x-3 z-30 glass-panel bg-white/90 dark:bg-[#052416]/92 border border-emerald-500/30 rounded-2xl shadow-[0_12px_32px_-8px_rgba(6,78,59,0.4)] px-2 py-1.5 flex items-center justify-around">
+      <button onclick="selectMenu('dashboard')" data-bnav="dashboard" class="bnav-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[10px] font-bold transition-all cursor-pointer">
+        <span class="text-base leading-none mb-0.5">🏠</span>
+        <span>Beranda</span>
+      </button>
+      <button onclick="selectMenu('presensi')" data-bnav="presensi" class="bnav-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[10px] font-bold transition-all cursor-pointer">
+        <span class="text-base leading-none mb-0.5">📋</span>
+        <span>Presensi</span>
+      </button>
+      <button onclick="selectMenu('anggota')" data-bnav="anggota" class="bnav-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[10px] font-bold transition-all cursor-pointer">
+        <span class="text-base leading-none mb-0.5">👥</span>
+        <span>Personel</span>
+      </button>
+      <button onclick="selectMenu('kas')" data-bnav="kas" class="bnav-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[10px] font-bold transition-all cursor-pointer">
+        <span class="text-base leading-none mb-0.5">💰</span>
+        <span>Kas</span>
+      </button>
+      <button onclick="toggleSidebar(true)" class="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[10px] font-bold text-emerald-800 dark:text-emerald-200 active:scale-90 transition cursor-pointer">
+        <span class="text-base leading-none mb-0.5">☰</span>
+        <span>Semua</span>
+      </button>
+    </nav>
   </div>
 
   <!-- ==================== SCRIPT LOGIKA LENGKAP ==================== -->
   <script>
-    // 1. Daftar 20 Menu (Termasuk Penempatan & Penugasan Pelatih / Asisten Pelatih)
     const menus = [
       { id: 'dashboard', icon: '🏠', label: 'Dashboard', aktif: true },
       { id: 'presensi', icon: '📋', label: 'Presensi ✨', aktif: true },
-      { id: 'anggota', icon: '👥', label: 'Data Anggota', aktif: true },
+      { id: 'anggota', icon: '👥', label: 'Anggota, Pengurus & Pelatih', aktif: true },
       { id: 'penugasan_pelatih', icon: '🥋', label: 'Penugasan Pelatih', aktif: true },
       { id: 'mandat', icon: '📜', label: 'Pengangkatan Mandat', aktif: true },
       { id: 'kegiatan', icon: '📅', label: 'Kegiatan', aktif: true },
@@ -250,37 +387,35 @@
       { id: 'pengaturan', icon: '⚙️', label: 'Pengaturan', aktif: true },
     ];
 
+    let daftarAkunPengguna = JSON.parse(localStorage.getItem('pn_accounts')) || [
+      { id: 1, nama: 'Admin Pusat Pagar Nusa', username: 'admin', password: '123', role: 'Admin' },
+      { id: 2, nama: 'Kang Ahmad Fauzi', username: 'pelatih', password: '123', role: 'Pelatih' },
+      { id: 3, nama: 'Siti Nurhaliza Putri', username: 'anggota', password: '123', role: 'Anggota' }
+    ];
+
     const panduanModul = {
-      dashboard: { judul: 'Cara Kerja Dashboard', langkah: ['1. Pantau statistik real-time dan gunakan pencarian cepat untuk mencari anggota.', '2. Gunakan tombol "Asisten AI" di pojok kanan atas untuk analisis otomatis.'] },
-      presensi: { judul: 'Cara Kerja Presensi', langkah: ['1. Ubah status kehadiran langsung pada tabel 7 kolom.', '2. Admin dapat menambah baris kehadiran baru kapan saja.'] },
-      anggota: { judul: 'Cara Kerja Data Anggota', langkah: ['1. Admin dapat mendaftarkan anggota baru, mengubah sabuk, dan mengatur status aktif/nonaktif.'] },
-      penugasan_pelatih: {
-        judul: 'Cara Kerja Penempatan & Penugasan Pelatih / Asisten',
-        langkah: [
-          '1. Klik "+ Tambah Penugasan" untuk menempatkan Pelatih Utama dan Asisten Pelatih di setiap tempat latihan apa pun (Ranting, Sekolah, Pondok Pesantren, Madrasah, atau Padepokan).',
-          '2. Isi Nama Tempat Latihan, Jenis Tempat, Nama Pelatih Utama, Nama Asisten Pelatih, serta Hari & Jam Latihan.',
-          '3. Klik "✏️ Edit Tugas" pada kartu mana pun untuk merotasi atau mengganti pelatih & asisten pelatih sewaktu-waktu.'
-        ]
-      },
-      mandat: { judul: 'Cara Kerja Pengangkatan Mandat', langkah: ['1. Admin menerbitkan SK Mandat baru yang otomatis mendapatkan nomor registrasi resmi.'] },
-      kegiatan: { judul: 'Cara Kerja Kegiatan', langkah: ['1. Admin menambahkan agenda latihan, bakti sosial, dan kejuaraan beserta tanggal & lokasi.'] },
-      materi: { judul: 'Cara Kerja Materi Silat', langkah: ['1. Admin dapat menambahkan materi teknik baru pada setiap tingkatan sabuk.'] },
-      bank_materi: { judul: 'Cara Kerja Bank Materi (PDF)', langkah: ['1. Admin dapat menambah Bab PDF baru atau mengedit isi dokumen PDF jurus secara langsung.'] },
-      kas: { judul: 'Cara Kerja Kas & Iuran', langkah: ['1. Admin/Bendahara mencatat pemasukan dan pengeluaran; saldo kas dihitung otomatis.'] },
-      pengumuman: { judul: 'Cara Kerja Pengumuman Resmi', langkah: ['1. Admin mempublikasikan pengumuman baru dan dapat menyematkannya di urutan paling atas.'] },
-      chat: { judul: 'Cara Kerja Grup Chat', langkah: ['1. Pilih saluran diskusi (Umum, Pelatih, Pengurus) lalu kirim pesan real-time.'] },
+      dashboard: { judul: 'Cara Kerja Dashboard', langkah: ['1. Pantau statistik real-time dan gunakan pencarian cepat untuk mencari profil anggota, siswa, pengurus, maupun pelatih.'] },
+      presensi: { judul: 'Cara Kerja Presensi', langkah: ['1. Hanya Admin yang dapat mengubah status kehadiran dan menambah baris presensi. Pengguna non-admin dapat melihat rekap kehadiran.'] },
+      anggota: { judul: 'Cara Kerja Database Personel', langkah: ['1. Hanya Admin yang dapat menambah, mengedit profil/peran/sabuk, atau menghapus data Anggota, Siswa, Pengurus, Pelatih, & Asisten Pelatih.'] },
+      penugasan_pelatih: { judul: 'Cara Kerja Penugasan Pelatih', langkah: ['1. Admin mengatur penempatan, rotasi, atau penghapusan Pelatih Utama dan Asisten Pelatih di setiap titik latihan.'] },
+      mandat: { judul: 'Cara Kerja Pengangkatan Mandat', langkah: ['1. Admin menerbitkan, mengedit, atau menghapus SK Mandat pengurus dan pelatih.'] },
+      kegiatan: { judul: 'Cara Kerja Kegiatan', langkah: ['1. Admin mengelola jadwal latihan, bakti sosial, dan kejuaraan.'] },
+      materi: { judul: 'Cara Kerja Materi Silat', langkah: ['1. Admin mengatur kurikulum materi teknik per tingkatan sabuk.'] },
+      bank_materi: { judul: 'Cara Kerja Bank Materi (PDF)', langkah: ['1. Admin menambah Bab PDF baru atau mengedit isi dokumen PDF jurus.'] },
+      kas: { judul: 'Cara Kerja Kas & Iuran', langkah: ['1. Admin mencatat pemasukan dan pengeluaran kas organisasi.'] },
+      pengumuman: { judul: 'Cara Kerja Pengumuman Resmi', langkah: ['1. Admin mempublikasikan pengumuman resmi dan menyematkannya di bagian atas.'] },
+      chat: { judul: 'Cara Kerja Grup Chat', langkah: ['1. Seluruh pengguna terdaftar dapat berdiskusi pada saluran ruang obrolan.'] },
       arsip: { judul: 'Cara Kerja Arsip Dokumen', langkah: ['1. Admin menambahkan arsip dokumen AD/ART, proposal, dan surat penting.'] },
       pelatihan: { judul: 'Cara Kerja Pelatihan & Pengkaderan', langkah: ['1. Admin menambahkan jadwal Diklat Pelatih dan Penataran Wasit Juri.'] },
-      ukt: { judul: 'Cara Kerja UKT', langkah: ['1. Admin menambah peserta UKT, mencatat cicilan pembayaran, dan mengatur materi ujian tiap sabuk.'] },
+      ukt: { judul: 'Cara Kerja UKT', langkah: ['1. Admin mengelola pendaftaran peserta UKT, cicilan pembayaran, dan kurikulum materi ujian.'] },
       prestasi: { judul: 'Cara Kerja Prestasi & Perlombaan', langkah: ['1. Admin mencatat perolehan medali kejuaraan atlet Pagar Nusa.'] },
-      kesehatan: { judul: 'Cara Kerja Pertolongan Pertama', langkah: ['1. Admin dapat menambahkan SOP penanganan cedera P3K baru untuk panduan di lapangan.'] },
-      laporan: { judul: 'Cara Kerja Laporan', langkah: ['1. Admin dapat menambahkan catatan evaluasi laporan bulanan dan mencetak laporan terpadu.'] },
-      mitra: { judul: 'Cara Kerja Kerjasama & Mitra', langkah: ['1. Admin menambahkan instansi mitra baru beserta status MoU dan kontak.'] },
-      peta: { judul: 'Cara Kerja Peta Ranting', langkah: ['1. Admin menambahkan lokasi ranting baru lengkap dengan alamat, jadwal latihan, dan link Google Maps.'] },
-      pengaturan: { judul: 'Cara Kerja Pengaturan', langkah: ['1. Mengatur aktif/nonaktif seluruh menu modul serta menambah/mengedit Tingkatan Sabuk.'] }
+      kesehatan: { judul: 'Cara Kerja Pertolongan Pertama', langkah: ['1. Admin mengelola SOP penanganan cedera P3K untuk panduan di lapangan.'] },
+      laporan: { judul: 'Cara Kerja Laporan', langkah: ['1. Admin menambahkan catatan evaluasi laporan bulanan dan mencetak laporan terpadu.'] },
+      mitra: { judul: 'Cara Kerja Kerjasama & Mitra', langkah: ['1. Admin menambahkan instansi mitra baru beserta status MoU.'] },
+      peta: { judul: 'Cara Kerja Peta Ranting', langkah: ['1. Admin menambahkan lokasi ranting baru lengkap dengan alamat dan link Google Maps.'] },
+      pengaturan: { judul: 'Cara Kerja Pengaturan', langkah: ['1. Khusus Admin: Dapat menambah/mengubah username & kata sandi seluruh pengguna, mengatur modul aktif, dan mengatur sabuk. Selain Admin: Hanya tersedia tombol Logout.'] }
     };
 
-    // Data Dinamis Tersimpan di LocalStorage
     let tingkatanSabuk = JSON.parse(localStorage.getItem('pn_sabuk')) || [
       { id: 1, nama: 'Polos (Tanpa Sabuk)', biaya: 50000, materi: ['Kuda-kuda Dasar', 'Sikap Pasang 1-4', 'Salam Pagar Nusa'] },
       { id: 2, nama: 'Hijau, Badge (-)', biaya: 75000, materi: ['Jurus Paket A', 'Pukulan & Tangkisan Dasar'] },
@@ -293,14 +428,13 @@
     ];
 
     let dataPresensi = JSON.parse(localStorage.getItem('pn_presensi')) || [
-      { no: 1, nia: 'PN-2026-001', nama: 'Muhammad Abdul Rahman Al-Faruq', ranting: 'Sukatani Pusat', sabuk: 'Hijau, Badge Merah', tanggal: '2026-12-12', status: 'Hadir', catatan: 'Latihan fisik lengkap', pelatih: 'Kang Ahmad Fauzi', statusUkt: 'Lunas', aktif: true },
-      { no: 2, nia: 'PN-2026-002', nama: 'Siti Nurhaliza Putri Kusumawardhani', ranting: 'Karawang Timur', sabuk: 'Hijau, Badge Kuning', tanggal: '2026-12-12', status: 'Izin', catatan: 'Acara keluarga', pelatih: 'Kang Ahmad Fauzi', statusUkt: 'Cicilan', aktif: true },
-      { no: 3, nia: 'PN-2026-003', nama: 'Raden Mas Bagus Panji Prakoso', ranting: 'Sukatani Pusat', sabuk: 'Hijau, Badge Biru', tanggal: '2026-12-12', status: 'Hadir', catatan: 'Persiapan UKT', pelatih: 'Kang Ahmad Fauzi', statusUkt: 'Lunas', aktif: true },
-      { no: 4, nia: 'PN-2026-004', nama: 'Ahmad Zulfikar Hidayatullah', ranting: 'Cikampek', sabuk: 'Hijau, Badge Putih', tanggal: '2026-12-12', status: 'Sakit', catatan: 'Demam ringan', pelatih: 'Kang Ahmad Fauzi', statusUkt: 'Belum Bayar', aktif: true },
-      { no: 5, nia: 'PN-2026-005', nama: 'Dewi Ratna Sari Ningsih', ranting: 'Sukatani Pusat', sabuk: 'Polos (Tanpa Sabuk)', tanggal: '2026-12-12', status: 'Hadir', catatan: 'Anggota baru', pelatih: 'Kang Ahmad Fauzi', statusUkt: 'Lunas', aktif: true },
+      { no: 1, nia: 'PN-2026-001', nama: 'Kang Ahmad Fauzi', peran: 'Pelatih', ranting: 'Sukatani Pusat', sabuk: 'Selendang Hijau (Pelatih)', tanggal: '2026-12-13', status: 'Hadir', catatan: 'Pelatih Kepala', pelatih: 'Kang Ahmad Fauzi', statusUkt: 'Lunas', aktif: true },
+      { no: 2, nia: 'PN-2026-002', nama: 'Muhammad Abdul Rahman Al-Faruq', peran: 'Asisten Pelatih', ranting: 'Sukatani Pusat', sabuk: 'Hijau, Badge Coklat', tanggal: '2026-12-13', status: 'Hadir', catatan: 'Asisten pelatih fisik', pelatih: 'Kang Ahmad Fauzi', statusUkt: 'Lunas', aktif: true },
+      { no: 3, nia: 'PN-2026-003', nama: 'Ust. Ridwan Kamiluddin', peran: 'Pengurus', ranting: 'Sukatani Pusat', sabuk: 'Selendang Hijau (Pelatih)', tanggal: '2026-12-13', status: 'Hadir', catatan: 'Sekretaris Cabang', pelatih: 'Kang Ahmad Fauzi', statusUkt: 'Lunas', aktif: true },
+      { no: 4, nia: 'PN-2026-004', nama: 'Siti Nurhaliza Putri Kusumawardhani', peran: 'Anggota / Siswa', ranting: 'Karawang Timur', sabuk: 'Hijau, Badge Kuning', tanggal: '2026-12-13', status: 'Izin', catatan: 'Acara keluarga', pelatih: 'Kang Ahmad Fauzi', statusUkt: 'Cicilan', aktif: true },
+      { no: 5, nia: 'PN-2026-005', nama: 'Dewi Ratna Sari Ningsih', peran: 'Anggota / Siswa', ranting: 'Sukatani Pusat', sabuk: 'Polos (Tanpa Sabuk)', tanggal: '2026-12-13', status: 'Hadir', catatan: 'Siswa baru', pelatih: 'Kang Ahmad Fauzi', statusUkt: 'Lunas', aktif: true },
     ];
 
-    // DATA PENEMPATAN & PENUGASAN PELATIH / ASISTEN PELATIH
     let dataPenugasanPelatih = JSON.parse(localStorage.getItem('pn_penugasan_pelatih')) || [
       {
         id: 1,
@@ -324,16 +458,6 @@
       },
       {
         id: 3,
-        tempat: 'Pondok Pesantren Al-Ikhlas',
-        kategoriTempat: 'Pondok Pesantren',
-        alamat: 'Karawang Timur',
-        pelatihUtama: 'Kang Ahmad Zulfikar Hidayatullah',
-        asistenPelatih: 'Kang Hendra Wijaya, Kang Faisal',
-        jadwal: 'Selasa & Minggu • 07.30 - 10.00 WIB',
-        status: 'Aktif Bertugas'
-      },
-      {
-        id: 4,
         tempat: 'Lapangan Desa Cikampek Barat',
         kategoriTempat: 'Tempat Latihan Umum / Lapangan',
         alamat: 'Cikampek, Karawang',
@@ -359,19 +483,19 @@
     ];
 
     let dataKas = JSON.parse(localStorage.getItem('pn_kas')) || [
-      { tanggal: '12 Des 2026', keterangan: 'Iuran Wajib Anggota Ranting Sukatani', jenis: 'Masuk', nominal: 750000 },
+      { tanggal: '13 Des 2026', keterangan: 'Iuran Wajib Anggota Ranting Sukatani', jenis: 'Masuk', nominal: 750000 },
       { tanggal: '08 Des 2026', keterangan: 'Pembelian Samsak & Body Protector', jenis: 'Keluar', nominal: 450000 }
     ];
 
     let daftarPengumuman = JSON.parse(localStorage.getItem('pn_pengumuman')) || [
-      { id: 1, judul: 'Jadwal Ujian Kenaikan Tingkat (UKT) Akhir Tahun 2026', kategori: 'UKT', isi: 'Pelaksanaan UKT dilaksanakan Minggu, 20 Desember 2026 pukul 07.30 WIB di Lapangan Utama Sukatani.', penulis: 'Admin Pusat', tanggal: '12 Des 2026', pinned: true }
+      { id: 1, judul: 'Jadwal Ujian Kenaikan Tingkat (UKT) Akhir Tahun 2026', kategori: 'UKT', isi: 'Pelaksanaan UKT dilaksanakan Minggu, 20 Desember 2026 pukul 07.30 WIB di Lapangan Utama Sukatani.', penulis: 'Admin Pusat', tanggal: '13 Des 2026', pinned: true }
     ];
 
     let activeChatRoom = 'umum';
     let dataChat = JSON.parse(localStorage.getItem('pn_chats')) || {
       umum: [{ id: 101, pengirim: 'Kang Ahmad Fauzi', role: 'Pelatih', teks: 'Assalamualaikum, latihan sore ini pukul 16.00 WIB tepat.', waktu: '09:15' }],
       pelatih: [{ id: 201, pengirim: 'Kang Ahmad Fauzi', role: 'Pelatih', teks: 'Rekap nilai pra-UKT disetor malam ini.', waktu: '10:05' }],
-      pengurus: [{ id: 301, pengirim: 'admin_pn', role: 'Admin', teks: 'Seluruh data kas dan UKT sudah sinkron.', waktu: '10:45' }]
+      pengurus: [{ id: 301, pengirim: 'Admin Pusat', role: 'Admin', teks: 'Seluruh data kas dan UKT sudah sinkron.', waktu: '10:45' }]
     };
 
     let dataArsip = JSON.parse(localStorage.getItem('pn_arsip')) || [
@@ -411,10 +535,25 @@
 
     let activeMenu = 'dashboard';
     let kataKunciPencarian = '';
+    let filterPeranAnggota = 'Semua';
     let filterTempatPelatih = '';
-    let currentUser = { username: 'admin_pn', role: 'Admin' };
+    let isNavigating = false;
+    let currentUser = { nama: '', username: '', role: 'Anggota' };
+
+    function isUserAdmin() {
+      return currentUser && currentUser.role === 'Admin';
+    }
+
+    function getSapaanWaktu() {
+      const jam = new Date().getHours();
+      if (jam < 11) return 'Selamat Pagi';
+      if (jam < 15) return 'Selamat Siang';
+      if (jam < 18) return 'Selamat Sore';
+      return 'Selamat Malam';
+    }
 
     function simpanSemuaData() {
+      localStorage.setItem('pn_accounts', JSON.stringify(daftarAkunPengguna));
       localStorage.setItem('pn_sabuk', JSON.stringify(tingkatanSabuk));
       localStorage.setItem('pn_presensi', JSON.stringify(dataPresensi));
       localStorage.setItem('pn_penugasan_pelatih', JSON.stringify(dataPenugasanPelatih));
@@ -436,111 +575,61 @@
 
     window.onload = () => {
       const savedUser = localStorage.getItem('pn_user');
-      const adminLocked = localStorage.getItem('pn_admin_active_lock');
       if (savedUser) {
         currentUser = JSON.parse(savedUser);
-        showApp(currentUser.username, currentUser.role);
+        showApp(currentUser);
+        renderSidebar();
+        updateBottomNav();
+        renderPage(activeMenu);
       } else {
-        renderLoginScreen(adminLocked === 'true');
+        renderLoginScreen();
       }
-      renderSidebar();
-      renderPage(activeMenu);
     };
 
-    // ==================== KECERDASAN BUATAN (AI ASSISTANT) ====================
-    function toggleAiPanel(open) {
-      const drawer = document.getElementById('ai-drawer');
-      if (open) {
-        drawer.classList.remove('hidden');
-        drawer.classList.add('flex');
-      } else {
-        drawer.classList.add('hidden');
-        drawer.classList.remove('flex');
-      }
-    }
-
-    function prosesOtakAi(pertanyaan) {
-      const q = pertanyaan.toLowerCase();
-      const totalAnggota = dataPresensi.length;
-      const hadir = dataPresensi.filter(d => d.status === 'Hadir').length;
-      const totalMasuk = dataKas.filter(k => k.jenis === 'Masuk').reduce((a, b) => a + b.nominal, 0);
-      const totalKeluar = dataKas.filter(k => k.jenis === 'Keluar').reduce((a, b) => a + b.nominal, 0);
-      const saldo = totalMasuk - totalKeluar;
-      const butuhAsisten = dataPenugasanPelatih.filter(p => p.status === 'Butuh Asisten' || p.asistenPelatih.toLowerCase().includes('belum'));
-
-      if (q.includes('pelatih') || q.includes('asisten') || q.includes('tempat latihan') || q.includes('penugasan')) {
-        return `🥋 <strong>Analisis AI Penempatan Pelatih & Asisten:</strong><br>• Total Titik Tempat Latihan Terdaftar: <strong>${dataPenugasanPelatih.length} lokasi</strong> (Ranting, Sekolah, Pesantren & Lapangan).<br>• Tempat yang Membutuhkan Asisten Pelatih: <strong>${butuhAsisten.length} lokasi</strong> (${butuhAsisten.map(b => b.tempat).join(', ') || 'Semua tempat sudah lengkap'}).<br>• Rekomendasi AI: Buka menu <strong>"Penugasan Pelatih"</strong> untuk menugaskan asisten pelatih tambahan atau merotasi jadwal pelatih.`;
-      }
-      if (q.includes('hadir') || q.includes('presensi') || q.includes('anggota')) {
-        return `📊 <strong>Analisis AI Kehadiran & Anggota:</strong><br>• Total Anggota Terdaftar: <strong>${totalAnggota} orang</strong>.<br>• Hadir Latihan Terakhir: <strong>${hadir} orang (${Math.round((hadir/totalAnggota)*100)}%)</strong>.`;
-      }
-      if (q.includes('kas') || q.includes('uang') || q.includes('ukt') || q.includes('saldo')) {
-        return `💰 <strong>Analisis AI Keuangan & UKT:</strong><br>• Saldo Kas Bersih Saat Ini: <strong>Rp ${saldo.toLocaleString('id-ID')}</strong>.`;
-      }
-      if (q.includes('pengumuman') || q.includes('draf') || q.includes('buat')) {
-        const draf = `Diberitahukan kepada seluruh Pelatih, Asisten Pelatih, dan Anggota Pagar Nusa agar melaksanakan latihan rutin sesuai jadwal penugasan masing-masing tempat latihan.`;
-        return `✍️ <strong>Draf Pengumuman Siap Pakai dari AI:</strong><br><em>"${draf}"</em><br><button onclick="terapkanDrafAi('${draf}')" class="mt-2 px-3 py-1 rounded-lg green-gradient-btn text-white text-[11px] font-bold cursor-pointer">⚡ Posting Otomatis ke Pengumuman</button>`;
-      }
-      return `🤖 <strong>Asisten AI Pagar Nusa:</strong><br>Saat ini tercatat <strong>${dataPenugasanPelatih.length} tempat latihan</strong> dengan penugasan pelatih & asisten pelatih aktif, <strong>${totalAnggota} anggota</strong>, dan saldo kas <strong>Rp ${saldo.toLocaleString('id-ID')}</strong>.`;
-    }
-
-    function terapkanDrafAi(teks) {
-      daftarPengumuman.unshift({
-        id: Date.now(),
-        judul: 'Instruksi Jadwal Penugasan Pelatih & Latihan (Auto-AI)',
-        kategori: 'Latihan',
-        isi: teks,
-        penulis: `${currentUser.username} (via AI)`,
-        tanggal: '12 Des 2026 • Baru saja',
-        pinned: true
-      });
-      simpanSemuaData();
-      toggleAiPanel(false);
-      selectMenu('pengumuman');
-    }
-
-    function perintahCepatAi(teks) {
-      document.getElementById('ai-user-input').value = teks;
-      kirimPesanKeAi(new Event('submit'));
-    }
-
-    function kirimPesanKeAi(e) {
-      e.preventDefault();
-      const input = document.getElementById('ai-user-input');
-      const teks = input.value.trim();
-      if (!teks) return;
-      const box = document.getElementById('ai-chat-history');
-      box.innerHTML += `<div class="flex justify-end"><div class="max-w-[80%] p-3 rounded-2xl green-gradient text-white font-medium">${teks}</div></div>`;
-      const balasan = prosesOtakAi(teks);
-      box.innerHTML += `<div class="flex justify-start"><div class="max-w-[85%] p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-950 dark:text-emerald-100 leading-relaxed">${balasan}</div></div>`;
-      input.value = '';
-      box.scrollTop = box.scrollHeight;
-    }
-
-    // ==================== ANIMASI PER PANEL BERTAHAP ====================
-    function jalankanAnimasiPanel(containerElement) {
+    // ==================== ANIMASI MASUK (NAIK SATU PER SATU) & KELUAR (TURUN HALUS) ====================
+    function jalankanAnimasiMasukPanel(containerElement) {
       if (!containerElement) return;
       const panels = containerElement.querySelectorAll('.stagger-panel');
       panels.forEach((panel, index) => {
+        panel.classList.remove('stagger-panel-exit');
         panel.style.animation = 'none';
         panel.style.opacity = '0';
         void panel.offsetWidth;
         panel.style.animation = '';
-        panel.style.animationDelay = `${index * 60}ms`;
+        panel.style.animationDelay = `${index * 105}ms`;
       });
     }
 
-    // ==================== PANDUAN & TANYA CARA KERJA ====================
+    function jalankanAnimasiKeluarPanel(containerElement, callbackSelesai) {
+      if (!containerElement) {
+        if (callbackSelesai) callbackSelesai();
+        return;
+      }
+      const panels = containerElement.querySelectorAll('.stagger-panel');
+      if (panels.length === 0) {
+        if (callbackSelesai) callbackSelesai();
+        return;
+      }
+      const totalPanels = panels.length;
+      panels.forEach((panel, index) => {
+        const reverseOrder = (totalPanels - 1 - index);
+        panel.style.animationDelay = `${reverseOrder * 45}ms`;
+        panel.classList.add('stagger-panel-exit');
+      });
+      const totalDurasi = Math.min(520 + (totalPanels * 45), 820);
+      setTimeout(() => {
+        if (callbackSelesai) callbackSelesai();
+      }, totalDurasi);
+    }
+
+    // ==================== PANDUAN CARA KERJA ====================
     function bukaPanduan(modulId) {
       const info = panduanModul[modulId] || { judul: 'Cara Kerja Modul', langkah: ['Modul ini siap digunakan.'] };
       document.getElementById('panduan-judul').innerText = `❓ ${info.judul}`;
-      document.getElementById('panduan-isi').innerHTML = info.langkah.map(l => `<p class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 stagger-panel">${l}</p>`).join('');
-      document.getElementById('jawaban-tanya-modul').classList.add('hidden');
-      document.getElementById('input-tanya-modul').value = '';
+      document.getElementById('panduan-isi').innerHTML = info.langkah.map(l => `<p class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">${l}</p>`).join('');
       const modal = document.getElementById('panduan-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      jalankanAnimasiPanel(modal);
     }
 
     function tutupPanduan() {
@@ -549,107 +638,97 @@
       modal.classList.remove('flex');
     }
 
-    function kirimPertanyaanModul() {
-      const q = document.getElementById('input-tanya-modul').value.trim();
-      if (!q) return;
-      const ans = document.getElementById('jawaban-tanya-modul');
-      ans.innerHTML = prosesOtakAi(q);
-      ans.classList.remove('hidden');
-    }
-
     function renderBannerCaraKerja(modulId, ringkasanSingkat) {
       return `
-        <div class="stagger-panel mb-4 p-3 sm:p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2 text-xs text-emerald-950 dark:text-emerald-100">
-            <span class="text-base">💡</span>
-            <span><strong>Cara Kerja:</strong> ${ringkasanSingkat}</span>
+        <div class="stagger-panel mb-4 p-3.5 rounded-2xl glass-card bg-white/65 dark:bg-emerald-950/45 border border-emerald-500/25 flex flex-wrap items-center justify-between gap-2 shadow-xs">
+          <div class="flex items-center gap-2.5 text-xs text-emerald-950 dark:text-emerald-100">
+            <span class="w-7 h-7 rounded-xl bg-emerald-500/20 flex items-center justify-center text-sm shrink-0">💡</span>
+            <span>${ringkasanSingkat}</span>
           </div>
           <button onclick="bukaPanduan('${modulId}')" class="px-3 py-1.5 rounded-xl green-gradient-btn text-white text-[11px] font-bold shadow cursor-pointer shrink-0">
-            ❓ Tanya Cara Kerja
+            ❓ Panduan
           </button>
         </div>
       `;
     }
 
-    // ==================== LOGIN & SESSION ====================
-    function renderLoginScreen(isAdminLocked) {
+    // ==================== LOGIN & LOGOUT (MURNI MANUAL TANPA ISI OTOMATIS) ====================
+    function renderLoginScreen() {
       const container = document.getElementById('login-card-container');
-      if (isAdminLocked) {
-        container.innerHTML = `
-          <div class="text-center py-4">
-            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-amber-500/20 border border-amber-300/40 flex items-center justify-center text-3xl shadow-lg">🔒</div>
-            <h2 class="text-xl font-extrabold tracking-wide text-white">AKSES LOGIN TERKUNCI</h2>
-            <p class="text-xs text-emerald-100/90 mt-2 leading-relaxed">
-              Sesi <strong>Admin Utama</strong> sedang aktif. Template login dinonaktifkan sementara untuk mencegah akses ganda.
-            </p>
-            <button onclick="bukaKunciAdmin()" class="mt-6 w-full py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-bold text-white transition active:scale-95 cursor-pointer">
-              🔑 Verifikasi Sandi Admin untuk Membuka
-            </button>
+      container.innerHTML = `
+        <div class="text-center mb-7">
+          <div class="w-[72px] h-[72px] mx-auto mb-3.5 rounded-3xl green-gradient flex items-center justify-center text-4xl shadow-xl border border-white/30">🥋</div>
+          <span class="inline-block px-3 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 mb-1.5">Pencak Silat Nahdlatul Ulama</span>
+          <h1 class="text-2xl font-extrabold tracking-wide">PAGAR NUSA DIGITAL</h1>
+          <p class="text-xs text-emerald-200/80 mt-1">Masukkan Akun Terdaftar Secara Manual</p>
+        </div>
+        <form onsubmit="handleLogin(event)" autocomplete="off" class="space-y-4">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-emerald-200 mb-1.5">Username</label>
+            <input type="text" id="login-user" name="pn_manual_user" value="" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" required class="w-full px-4 py-3.5 rounded-2xl bg-white/95 text-slate-900 font-semibold shadow-inner focus:ring-2 focus:ring-emerald-400 transition" />
           </div>
-        `;
-      } else {
-        container.innerHTML = `
-          <div class="text-center mb-7">
-            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl green-gradient flex items-center justify-center text-3xl shadow-lg border border-white/30">🥋</div>
-            <h1 class="text-2xl font-extrabold tracking-wide">PAGAR NUSA DIGITAL</h1>
-            <p class="text-xs text-emerald-200 mt-1">Sistem Manajemen Perguruan & Kecerdasan Buatan</p>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-emerald-200 mb-1.5">Kata Sandi</label>
+            <input type="password" id="login-pass" name="pn_manual_pass" value="" autocomplete="new-password" required class="w-full px-4 py-3.5 rounded-2xl bg-white/95 text-slate-900 font-semibold shadow-inner focus:ring-2 focus:ring-emerald-400 transition" />
           </div>
-          <form onsubmit="handleLogin(event)" class="space-y-4">
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-200 mb-1.5">Username / NIA</label>
-              <input type="text" id="login-user" value="admin_pn" required class="w-full px-4 py-3 rounded-xl bg-white text-slate-900 font-medium shadow-inner" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-200 mb-1.5">Kata Sandi</label>
-              <input type="password" id="login-pass" value="123456" required class="w-full px-4 py-3 rounded-xl bg-white text-slate-900 font-medium shadow-inner" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-200 mb-1.5">Masuk Sebagai</label>
-              <select id="login-role" class="w-full px-4 py-3 rounded-xl bg-white text-slate-900 font-semibold">
-                <option value="Admin">Admin (Akses Penuh & Kunci Login)</option>
-                <option value="Pelatih">Pelatih</option>
-                <option value="Bendahara">Bendahara</option>
-                <option value="Anggota">Anggota Biasa</option>
-              </select>
-            </div>
-            <button type="submit" class="w-full py-3.5 mt-2 rounded-xl green-gradient-btn text-white font-bold tracking-wide shadow-lg cursor-pointer">MASUK KE APLIKASI</button>
-          </form>
-        `;
-      }
+          <p id="login-error-msg" class="hidden text-xs font-bold text-amber-200 bg-red-950/70 border border-red-400/40 px-3.5 py-2.5 rounded-2xl text-center"></p>
+          <button type="submit" class="w-full py-3.5 mt-2 rounded-2xl green-gradient-btn text-white font-extrabold tracking-wider text-xs uppercase shadow-xl cursor-pointer">MASUK KE SISTEM ➤</button>
+        </form>
+      `;
+      setTimeout(() => {
+        const u = document.getElementById('login-user');
+        const p = document.getElementById('login-pass');
+        if (u) u.value = '';
+        if (p) p.value = '';
+      }, 60);
+      jalankanAnimasiMasukPanel(document.getElementById('login-screen'));
     }
 
     function handleLogin(e) {
       e.preventDefault();
-      const username = document.getElementById('login-user').value;
-      const role = document.getElementById('login-role').value;
-      currentUser = { username, role };
-      localStorage.setItem('pn_user', JSON.stringify(currentUser));
-      if (role === 'Admin') localStorage.setItem('pn_admin_active_lock', 'true');
-      showApp(username, role);
-      renderPage(activeMenu);
-    }
+      const usernameInput = document.getElementById('login-user').value.trim();
+      const passInput = document.getElementById('login-pass').value.trim();
+      const errorBox = document.getElementById('login-error-msg');
 
-    function bukaKunciAdmin() {
-      const sandi = prompt('Masukkan Sandi Otorisasi Admin (default: 123456):');
-      if (sandi === '123456') {
-        localStorage.removeItem('pn_admin_active_lock');
-        renderLoginScreen(false);
-      } else if (sandi !== null) {
-        alert('Sandi Admin salah!');
+      const akunCocok = daftarAkunPengguna.find(
+        acc => acc.username.toLowerCase() === usernameInput.toLowerCase() && acc.password === passInput
+      );
+
+      if (!akunCocok) {
+        errorBox.innerText = 'Username atau Kata Sandi salah! Hubungi Admin jika belum memiliki akun.';
+        errorBox.classList.remove('hidden');
+        return;
       }
+
+      errorBox.classList.add('hidden');
+      const loginScreen = document.getElementById('login-screen');
+      jalankanAnimasiKeluarPanel(loginScreen, () => {
+        currentUser = {
+          id: akunCocok.id,
+          nama: akunCocok.nama,
+          username: akunCocok.username,
+          role: akunCocok.role
+        };
+        localStorage.setItem('pn_user', JSON.stringify(currentUser));
+        showApp(currentUser);
+        renderSidebar();
+        updateBottomNav();
+        renderPage(activeMenu);
+      });
     }
 
-    function showApp(username, role) {
+    function showApp(user) {
       document.getElementById('login-screen').classList.add('hidden');
       document.getElementById('app-screen').classList.remove('hidden');
-      document.getElementById('user-badge').innerText = `${username} (${role})`;
+      document.getElementById('user-badge').innerText = `${user.nama} (${user.role})`;
     }
 
     function handleLogout() {
-      const savedUser = JSON.parse(localStorage.getItem('pn_user') || '{}');
-      if (savedUser.role === 'Admin') localStorage.removeItem('pn_admin_active_lock');
-      localStorage.removeItem('pn_user');
-      location.reload();
+      const main = document.getElementById('main-content');
+      jalankanAnimasiKeluarPanel(main, () => {
+        localStorage.removeItem('pn_user');
+        location.reload();
+      });
     }
 
     function toggleDarkMode() {
@@ -680,6 +759,19 @@
       if (touchStartX - touchEndX > 70) toggleSidebar(false);
     });
 
+    function updateBottomNav() {
+      document.querySelectorAll('.bnav-btn').forEach(btn => {
+        const target = btn.getAttribute('data-bnav');
+        if (target === activeMenu) {
+          btn.classList.add('green-gradient', 'text-white', 'shadow-md', 'scale-105');
+          btn.classList.remove('text-emerald-800', 'dark:text-emerald-200');
+        } else {
+          btn.classList.remove('green-gradient', 'text-white', 'shadow-md', 'scale-105');
+          btn.classList.add('text-emerald-800', 'dark:text-emerald-200');
+        }
+      });
+    }
+
     function renderSidebar() {
       const container = document.getElementById('menu-container');
       container.innerHTML = menus.filter(m => m.aktif).map(m => {
@@ -700,13 +792,178 @@
       }).join('');
     }
 
+    // PERPINDAHAN HALAMAN DENGAN ANIMASI KELUAR (TURUN KE BAWAH) LALU MASUK (NAIK SATU PER SATU)
     function selectMenu(id) {
-      activeMenu = id;
-      const menuObj = menus.find(m => m.id === id);
-      document.getElementById('page-title').innerText = `${menuObj.icon} ${menuObj.label}`;
-      renderSidebar();
-      renderPage(id);
+      if (id === activeMenu || isNavigating) {
+        if (window.innerWidth < 1024) toggleSidebar(false);
+        return;
+      }
+      isNavigating = true;
+      const main = document.getElementById('main-content');
       if (window.innerWidth < 1024) toggleSidebar(false);
+
+      jalankanAnimasiKeluarPanel(main, () => {
+        activeMenu = id;
+        const menuObj = menus.find(m => m.id === id);
+        document.getElementById('page-title').innerText = `${menuObj.icon} ${menuObj.label}`;
+        renderSidebar();
+        updateBottomNav();
+        renderPage(id);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isNavigating = false;
+      });
+    }
+
+    // ==================== MODAL AKUN PENGGUNA (KHUSUS ADMIN) ====================
+    function bukaModalAkunUser(idx) {
+      if (!isUserAdmin()) return;
+      const modal = document.getElementById('edit-user-account-modal');
+      if (idx === -1) {
+        document.getElementById('modal-user-acc-title').innerText = '➕ Tambah Pengguna Baru';
+        document.getElementById('edit-user-acc-idx').value = '-1';
+        document.getElementById('edit-user-acc-nama').value = '';
+        document.getElementById('edit-user-acc-username').value = '';
+        document.getElementById('edit-user-acc-password').value = '';
+        document.getElementById('edit-user-acc-role').value = 'Anggota';
+      } else {
+        const acc = daftarAkunPengguna[idx];
+        document.getElementById('modal-user-acc-title').innerText = '✏️ Edit Username & Kata Sandi';
+        document.getElementById('edit-user-acc-idx').value = idx;
+        document.getElementById('edit-user-acc-nama').value = acc.nama;
+        document.getElementById('edit-user-acc-username').value = acc.username;
+        document.getElementById('edit-user-acc-password').value = acc.password;
+        document.getElementById('edit-user-acc-role').value = acc.role;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function tutupModalAkunUser() {
+      const modal = document.getElementById('edit-user-account-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function simpanAkunUser(e) {
+      e.preventDefault();
+      if (!isUserAdmin()) return;
+      const idx = Number(document.getElementById('edit-user-acc-idx').value);
+      const nama = document.getElementById('edit-user-acc-nama').value.trim();
+      const username = document.getElementById('edit-user-acc-username').value.trim();
+      const password = document.getElementById('edit-user-acc-password').value.trim();
+      const role = document.getElementById('edit-user-acc-role').value;
+
+      const duplikat = daftarAkunPengguna.some((a, i) => i !== idx && a.username.toLowerCase() === username.toLowerCase());
+      if (duplikat) {
+        alert(`Username "${username}" sudah dipakai pengguna lain.`);
+        return;
+      }
+
+      if (idx === -1) {
+        daftarAkunPengguna.push({ id: Date.now(), nama, username, password, role });
+      } else {
+        daftarAkunPengguna[idx].nama = nama;
+        daftarAkunPengguna[idx].username = username;
+        daftarAkunPengguna[idx].password = password;
+        daftarAkunPengguna[idx].role = role;
+      }
+
+      simpanSemuaData();
+      tutupModalAkunUser();
+      renderPage('pengaturan');
+    }
+
+    function hapusAkunUser(idx) {
+      if (!isUserAdmin()) return;
+      const target = daftarAkunPengguna[idx];
+      if (!target) return;
+      if (target.username === currentUser.username) {
+        alert('Akun Admin yang sedang Anda gunakan tidak dapat dihapus.');
+        return;
+      }
+      if (confirm(`Hapus akun pengguna "${target.nama}" (@${target.username})?`)) {
+        daftarAkunPengguna.splice(idx, 1);
+        simpanSemuaData();
+        renderPage('pengaturan');
+      }
+    }
+
+    // ==================== MODAL EDIT & TAMBAH PERSONEL (KHUSUS ADMIN) ====================
+    function bukaModalPersonel(idx) {
+      if (!isUserAdmin()) return;
+      const modal = document.getElementById('edit-person-modal');
+      const selectSabuk = document.getElementById('edit-person-sabuk');
+      selectSabuk.innerHTML = tingkatanSabuk.map(s => `<option value="${s.nama}">${s.nama}</option>`).join('');
+
+      if (idx === -1) {
+        document.getElementById('modal-person-title').innerText = '➕ Tambah Personel Baru';
+        document.getElementById('edit-person-idx').value = '-1';
+        document.getElementById('edit-person-nia').value = `PN-2026-00${dataPresensi.length + 1}`;
+        document.getElementById('edit-person-nama').value = '';
+        document.getElementById('edit-person-peran').value = 'Anggota / Siswa';
+        document.getElementById('edit-person-ranting').value = 'Sukatani Pusat';
+        selectSabuk.value = tingkatanSabuk[0]?.nama || 'Polos (Tanpa Sabuk)';
+      } else {
+        const p = dataPresensi[idx];
+        document.getElementById('modal-person-title').innerText = '✏️ Edit Data Personel';
+        document.getElementById('edit-person-idx').value = idx;
+        document.getElementById('edit-person-nia').value = p.nia;
+        document.getElementById('edit-person-nama').value = p.nama;
+        document.getElementById('edit-person-peran').value = p.peran || 'Anggota / Siswa';
+        document.getElementById('edit-person-ranting').value = p.ranting;
+        selectSabuk.value = p.sabuk;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function tutupModalEditPerson() {
+      const modal = document.getElementById('edit-person-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function simpanEditPerson(e) {
+      e.preventDefault();
+      if (!isUserAdmin()) return;
+      const idx = Number(document.getElementById('edit-person-idx').value);
+      const nia = document.getElementById('edit-person-nia').value.trim();
+      const nama = document.getElementById('edit-person-nama').value.trim();
+      const peran = document.getElementById('edit-person-peran').value;
+      const ranting = document.getElementById('edit-person-ranting').value.trim();
+      const sabuk = document.getElementById('edit-person-sabuk').value;
+
+      if (idx === -1) {
+        dataPresensi.push({
+          no: dataPresensi.length + 1,
+          nia, nama, peran, ranting, sabuk,
+          tanggal: '2026-12-13', status: 'Hadir', catatan: '-',
+          pelatih: 'Kang Ahmad Fauzi', statusUkt: 'Belum Bayar', aktif: true
+        });
+      } else {
+        dataPresensi[idx].nia = nia;
+        dataPresensi[idx].nama = nama;
+        dataPresensi[idx].peran = peran;
+        dataPresensi[idx].ranting = ranting;
+        dataPresensi[idx].sabuk = sabuk;
+      }
+
+      simpanSemuaData();
+      tutupModalEditPerson();
+      renderPage(activeMenu);
+    }
+
+    function hapusDataPersonel(idx) {
+      if (!isUserAdmin()) return;
+      const target = dataPresensi[idx];
+      if (!target) return;
+      if (confirm(`Yakin ingin menghapus data "${target.nama}" (${target.peran || 'Anggota'}) secara permanen?`)) {
+        dataPresensi.splice(idx, 1);
+        dataPresensi.forEach((item, i) => item.no = i + 1);
+        simpanSemuaData();
+        renderPage(activeMenu);
+      }
     }
 
     // ==================== PENCARIAN DASHBOARD ====================
@@ -722,31 +979,32 @@
       const hasil = dataPresensi.filter(a =>
         a.nama.toLowerCase().includes(q) ||
         a.nia.toLowerCase().includes(q) ||
+        (a.peran || '').toLowerCase().includes(q) ||
         a.ranting.toLowerCase().includes(q) ||
         a.sabuk.toLowerCase().includes(q)
       );
-      document.getElementById('jumlah-hasil-cari').innerText = `${hasil.length} Anggota`;
+      document.getElementById('jumlah-hasil-cari').innerText = `${hasil.length} Personel`;
       if (hasil.length === 0) {
         container.innerHTML = `<div class="stagger-panel p-6 text-center rounded-2xl bg-white/40 dark:bg-emerald-900/20 border border-dashed border-emerald-500/30"><p class="text-sm font-bold">Nama "${kataKunciPencarian}" tidak ditemukan</p></div>`;
-        jalankanAnimasiPanel(container);
+        jalankanAnimasiMasukPanel(container);
         return;
       }
       container.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           ${hasil.map(item => `
-            <div class="stagger-panel p-4 rounded-2xl bg-white/80 dark:bg-emerald-900/35 border border-emerald-500/25 shadow-sm">
+            <div class="stagger-panel glass-card p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 shadow-sm">
               <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">${item.nia}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-500/20 text-green-700 dark:text-green-300">${item.status}</span>
+                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">${item.nia}</span>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300">${item.peran || 'Anggota / Siswa'}</span>
               </div>
               <h4 class="font-extrabold text-sm text-emerald-950 dark:text-white leading-snug">${item.nama}</h4>
               <p class="text-xs text-slate-500 dark:text-emerald-200/70 mt-0.5">📍 ${item.ranting}</p>
-              <span class="inline-block mt-2 text-[10px] font-semibold px-2.5 py-1 rounded-lg green-gradient text-white">🥋 ${item.sabuk}</span>
+              <span class="inline-block mt-2.5 text-[10px] font-bold px-2.5 py-1 rounded-xl green-gradient text-white shadow-xs">🥋 ${item.sabuk}</span>
             </div>
           `).join('')}
         </div>
       `;
-      jalankanAnimasiPanel(container);
+      jalankanAnimasiMasukPanel(container);
     }
 
     // ==================== FILTER PENUGASAN PELATIH ====================
@@ -758,6 +1016,7 @@
     function renderDaftarKartuPenugasan() {
       const container = document.getElementById('list-kartu-penugasan');
       if (!container) return;
+      const admin = isUserAdmin();
       const q = filterTempatPelatih.trim().toLowerCase();
       const hasil = dataPenugasanPelatih.filter(p =>
         p.tempat.toLowerCase().includes(q) ||
@@ -769,7 +1028,7 @@
 
       if (hasil.length === 0) {
         container.innerHTML = `<div class="stagger-panel p-6 text-center rounded-2xl bg-white/40 dark:bg-emerald-900/20 border border-dashed border-emerald-500/30 text-xs font-bold">Data penugasan "${filterTempatPelatih}" tidak ditemukan.</div>`;
-        jalankanAnimasiPanel(container);
+        jalankanAnimasiMasukPanel(container);
         return;
       }
 
@@ -779,7 +1038,7 @@
             const asliIdx = dataPenugasanPelatih.findIndex(x => x.id === item.id);
             const isButuhAsisten = item.status === 'Butuh Asisten';
             return `
-              <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex flex-col justify-between gap-3 shadow-sm">
+              <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex flex-col justify-between gap-3 shadow-sm">
                 <div>
                   <div class="flex items-center justify-between gap-2 mb-1.5">
                     <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-800 dark:text-emerald-200">${item.kategoriTempat}</span>
@@ -790,7 +1049,7 @@
                   <h3 class="font-extrabold text-sm sm:text-base text-emerald-950 dark:text-white">📍 ${item.tempat}</h3>
                   <p class="text-[11px] text-slate-500 dark:text-emerald-200/70 mb-2.5">${item.alamat}</p>
 
-                  <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-1.5 text-xs">
+                  <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-1.5 text-xs">
                     <div>
                       <span class="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-300 block">🥋 Pelatih Utama:</span>
                       <span class="font-extrabold text-emerald-950 dark:text-white">${item.pelatihUtama}</span>
@@ -803,63 +1062,87 @@
                   <p class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 mt-2">🕒 Jadwal: ${item.jadwal}</p>
                 </div>
 
-                <div class="pt-2 border-t border-emerald-500/15 flex gap-2">
-                  <button onclick="editPenugasanPelatih(${asliIdx})" class="flex-1 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">
-                    ✏️ Edit / Rotasi Pelatih
-                  </button>
-                  <button onclick="hapusPenugasanPelatih(${asliIdx})" class="px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-600 dark:text-red-300 text-xs font-bold cursor-pointer">
-                    🗑️
-                  </button>
-                </div>
+                ${admin ? `
+                  <div class="pt-2 border-t border-emerald-500/15 flex gap-2">
+                    <button onclick="editPenugasanPelatih(${asliIdx})" class="flex-1 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">
+                      ✏️ Edit / Rotasi
+                    </button>
+                    <button onclick="hapusPenugasanPelatih(${asliIdx})" class="px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-600 dark:text-red-300 text-xs font-bold cursor-pointer">
+                      🗑️
+                    </button>
+                  </div>
+                ` : ''}
               </div>
             `;
           }).join('')}
         </div>
       `;
-      jalankanAnimasiPanel(container);
+      jalankanAnimasiMasukPanel(container);
     }
 
     // ==================== RENDER SEMUA 20 MODUL ====================
     function renderPage(id) {
       const main = document.getElementById('main-content');
-      const isAdmin = currentUser.role === 'Admin';
+      const admin = isUserAdmin();
 
       if (id === 'dashboard') {
         const totalHadir = dataPresensi.filter(d => d.status === 'Hadir').length;
         main.innerHTML = `
-          ${renderBannerCaraKerja('dashboard', 'Pantau ringkasan statistik, titik penugasan pelatih, dan cari profil anggota secara instan.')}
           <div class="space-y-5">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              <div class="stagger-panel glass-panel bg-white/70 dark:bg-emerald-950/50 border border-emerald-500/20 p-3.5 rounded-2xl shadow">
-                <p class="text-[11px] text-slate-500 dark:text-emerald-300/70 font-semibold">Total Anggota</p>
-                <p class="text-xl font-extrabold text-emerald-900 dark:text-white mt-0.5">${dataPresensi.length} Orang</p>
-              </div>
-              <div class="stagger-panel glass-panel bg-white/70 dark:bg-emerald-950/50 border border-emerald-500/20 p-3.5 rounded-2xl shadow">
-                <p class="text-[11px] text-slate-500 dark:text-emerald-300/70 font-semibold">Tempat Latihan</p>
-                <p class="text-xl font-extrabold text-green-600 dark:text-emerald-400 mt-0.5">${dataPenugasanPelatih.length} Lokasi</p>
-              </div>
-              <div class="stagger-panel glass-panel bg-white/70 dark:bg-emerald-950/50 border border-emerald-500/20 p-3.5 rounded-2xl shadow">
-                <p class="text-[11px] text-slate-500 dark:text-emerald-300/70 font-semibold">Hadir Hari Ini</p>
-                <p class="text-xl font-extrabold text-emerald-900 dark:text-white mt-0.5">${totalHadir} Anggota</p>
-              </div>
-              <div class="stagger-panel glass-panel bg-white/70 dark:bg-emerald-950/50 border border-emerald-500/20 p-3.5 rounded-2xl shadow">
-                <p class="text-[11px] text-slate-500 dark:text-emerald-300/70 font-semibold">Tingkatan Sabuk</p>
-                <p class="text-xl font-extrabold text-emerald-900 dark:text-white mt-0.5">${tingkatanSabuk.length} Tingkat</p>
+            <!-- HERO BANNER MODERN -->
+            <div class="stagger-panel relative overflow-hidden rounded-[2rem] green-gradient p-5 sm:p-7 text-white shadow-xl">
+              <div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+              <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <span class="inline-block px-3 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white/20 backdrop-blur-xs mb-2">
+                    ${admin ? '🛡️ Mode Kontrol Admin' : '👤 Akses Pengguna'}
+                  </span>
+                  <h2 class="text-lg sm:text-2xl font-extrabold leading-tight">${getSapaanWaktu()}, ${currentUser.nama}!</h2>
+                  <p class="text-xs text-emerald-100/90 mt-1">Sistem Manajemen Terpadu Pencak Silat Nahdlatul Ulama Pagar Nusa.</p>
+                </div>
+                <button onclick="bukaPanduan('dashboard')" class="px-4 py-2 rounded-2xl bg-white/20 hover:bg-white/30 backdrop-blur-xs border border-white/30 text-xs font-bold cursor-pointer transition active:scale-95">
+                  ❓ Panduan Sistem
+                </button>
               </div>
             </div>
 
-            <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/25 rounded-3xl p-4 sm:p-6 shadow-xl">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">🔍 Pencarian Cepat Anggota</h2>
+            <!-- KARTU STATISTIK MODERN -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="stagger-panel glass-card glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 p-4 rounded-3xl shadow-sm">
+                <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 flex items-center justify-center text-lg mb-2">👥</div>
+                <p class="text-[11px] text-slate-500 dark:text-emerald-300/70 font-semibold">Total Personel</p>
+                <p class="text-xl font-extrabold text-emerald-950 dark:text-white mt-0.5">${dataPresensi.length} Orang</p>
+              </div>
+              <div class="stagger-panel glass-card glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 p-4 rounded-3xl shadow-sm">
+                <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 flex items-center justify-center text-lg mb-2">📍</div>
+                <p class="text-[11px] text-slate-500 dark:text-emerald-300/70 font-semibold">Tempat Latihan</p>
+                <p class="text-xl font-extrabold text-green-600 dark:text-emerald-400 mt-0.5">${dataPenugasanPelatih.length} Lokasi</p>
+              </div>
+              <div class="stagger-panel glass-card glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 p-4 rounded-3xl shadow-sm">
+                <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 flex items-center justify-center text-lg mb-2">✅</div>
+                <p class="text-[11px] text-slate-500 dark:text-emerald-300/70 font-semibold">Hadir Hari Ini</p>
+                <p class="text-xl font-extrabold text-emerald-950 dark:text-white mt-0.5">${totalHadir} Orang</p>
+              </div>
+              <div class="stagger-panel glass-card glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 p-4 rounded-3xl shadow-sm">
+                <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 flex items-center justify-center text-lg mb-2">🥋</div>
+                <p class="text-[11px] text-slate-500 dark:text-emerald-300/70 font-semibold">Tingkatan Sabuk</p>
+                <p class="text-xl font-extrabold text-emerald-950 dark:text-white mt-0.5">${tingkatanSabuk.length} Tingkat</p>
+              </div>
+            </div>
+
+            <!-- PENCARIAN CEPAT -->
+            <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/25 rounded-[2rem] p-4 sm:p-6 shadow-xl">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                <h2 class="text-base sm:text-lg font-extrabold text-emerald-950 dark:text-emerald-300">🔍 Pencarian Cepat Anggota, Siswa, Pengurus & Pelatih</h2>
                 <div class="flex items-center gap-2">
-                  <span id="jumlah-hasil-cari" class="px-2.5 py-1 rounded-full text-[11px] font-bold green-gradient text-white"></span>
-                  ${isAdmin ? `<button onclick="tambahBarisPresensi()" class="px-3 py-1.5 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Anggota</button>` : ''}
+                  <span id="jumlah-hasil-cari" class="px-3 py-1 rounded-full text-[11px] font-bold green-gradient text-white"></span>
+                  ${admin ? `<button onclick="bukaModalPersonel(-1)" class="px-3.5 py-1.5 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah</button>` : ''}
                 </div>
               </div>
               <div class="relative mb-4">
-                <span class="absolute inset-y-0 left-3.5 flex items-center text-emerald-600">🔎</span>
-                <input type="text" id="input-cari-dashboard" value="${kataKunciPencarian}" oninput="cariNamaDashboard(this.value)" placeholder="Ketik nama anggota, NIA, ranting, atau sabuk..." class="w-full pl-10 pr-20 py-3 rounded-2xl bg-white dark:bg-[#041d12] text-slate-900 dark:text-white text-sm font-medium border border-emerald-500/30 shadow-inner" />
-                <button onclick="document.getElementById('input-cari-dashboard').value=''; cariNamaDashboard('');" class="absolute inset-y-1.5 right-1.5 px-3 rounded-xl bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 text-xs font-bold cursor-pointer">Reset</button>
+                <span class="absolute inset-y-0 left-4 flex items-center text-emerald-600">🔎</span>
+                <input type="text" id="input-cari-dashboard" value="${kataKunciPencarian}" oninput="cariNamaDashboard(this.value)" placeholder="Ketik nama, NIA, peran (Siswa/Pengurus/Pelatih), atau ranting..." class="w-full pl-11 pr-20 py-3.5 rounded-2xl bg-white dark:bg-[#03180f] text-slate-900 dark:text-white text-sm font-medium border border-emerald-500/30 shadow-inner" />
+                <button onclick="document.getElementById('input-cari-dashboard').value=''; cariNamaDashboard('');" class="absolute inset-y-2 right-2 px-3 rounded-xl bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 text-xs font-bold cursor-pointer">Reset</button>
               </div>
               <div id="hasil-pencarian-dashboard"></div>
             </div>
@@ -869,18 +1152,18 @@
 
       } else if (id === 'presensi') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('presensi', 'Pilih status kehadiran (Hadir/Sakit/Izin/Alfa) langsung di kolom tabel. Admin dapat menambah baris kehadiran baru.')}
-          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-2xl sm:rounded-3xl p-3 sm:p-6 shadow-xl">
+          ${renderBannerCaraKerja('presensi', admin ? 'Admin dapat mengubah status kehadiran dan menambah baris presensi.' : 'Rekap kehadiran latihan anggota & siswa (Hanya Admin yang dapat mengubah data).')}
+          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-3.5 sm:p-6 shadow-xl">
             <div class="flex items-center justify-between gap-2 mb-4">
-              <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">📋 Tabel Presensi Anggota</h2>
-              <button onclick="tambahBarisPresensi()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Presensi</button>
+              <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">📋 Tabel Presensi Anggota & Siswa</h2>
+              ${admin ? `<button onclick="bukaModalPersonel(-1)" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Presensi</button>` : ''}
             </div>
-            <div class="stagger-panel w-full rounded-xl sm:rounded-2xl border border-emerald-500/25 overflow-hidden">
+            <div class="stagger-panel w-full rounded-2xl border border-emerald-500/25 overflow-hidden">
               <table class="w-full table-fixed text-left border-collapse text-[10px] sm:text-xs lg:text-sm">
                 <thead>
                   <tr class="green-gradient text-white font-bold uppercase tracking-tighter sm:tracking-wider">
                     <th class="w-[7%] py-2.5 px-1.5 sm:px-3 text-center">No</th>
-                    <th class="w-[24%] py-2.5 px-1.5 sm:px-3">Nama Anggota</th>
+                    <th class="w-[24%] py-2.5 px-1.5 sm:px-3">Nama Lengkap</th>
                     <th class="w-[15%] py-2.5 px-1.5 sm:px-3">Ranting</th>
                     <th class="w-[13%] py-2.5 px-1 sm:px-3">Tanggal</th>
                     <th class="w-[14%] py-2.5 px-1 sm:px-3">Status</th>
@@ -888,7 +1171,7 @@
                     <th class="w-[13%] py-2.5 px-1.5 sm:px-3">Pelatih</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-emerald-500/15 bg-white/60 dark:bg-emerald-900/20">
+                <tbody class="divide-y divide-emerald-500/15 bg-white/65 dark:bg-emerald-900/20">
                   ${dataPresensi.map((row, idx) => `
                     <tr class="hover:bg-emerald-500/10 transition align-top">
                       <td class="py-2.5 px-1.5 sm:px-3 font-bold text-center">${row.no}</td>
@@ -896,15 +1179,19 @@
                       <td class="py-2.5 px-1.5 sm:px-3 break-words leading-snug">${row.ranting}</td>
                       <td class="py-2.5 px-1 sm:px-3 break-words leading-tight">${row.tanggal}</td>
                       <td class="py-2.5 px-1 sm:px-3">
-                        <select onchange="dataPresensi[${idx}].status=this.value; simpanSemuaData();" class="w-full px-1 py-1 rounded-md text-[10px] sm:text-xs font-bold bg-white dark:bg-emerald-950 border border-emerald-500/30">
-                          <option ${row.status==='Hadir'?'selected':''}>Hadir</option>
-                          <option ${row.status==='Sakit'?'selected':''}>Sakit</option>
-                          <option ${row.status==='Izin'?'selected':''}>Izin</option>
-                          <option ${row.status==='Alfa'?'selected':''}>Alfa</option>
-                        </select>
+                        ${admin ? `
+                          <select onchange="dataPresensi[${idx}].status=this.value; simpanSemuaData();" class="w-full px-1 py-1 rounded-lg text-[10px] sm:text-xs font-bold bg-white dark:bg-emerald-950 border border-emerald-500/30">
+                            <option ${row.status==='Hadir'?'selected':''}>Hadir</option>
+                            <option ${row.status==='Sakit'?'selected':''}>Sakit</option>
+                            <option ${row.status==='Izin'?'selected':''}>Izin</option>
+                            <option ${row.status==='Alfa'?'selected':''}>Alfa</option>
+                          </select>
+                        ` : `<span class="font-bold text-emerald-700 dark:text-emerald-300">${row.status}</span>`}
                       </td>
                       <td class="py-2.5 px-1 sm:px-3">
-                        <input type="text" value="${row.catatan}" onchange="dataPresensi[${idx}].catatan=this.value; simpanSemuaData();" class="w-full px-1.5 py-1 rounded-md text-[10px] sm:text-xs bg-white/80 dark:bg-emerald-950/60 border border-emerald-500/20" />
+                        ${admin ? `
+                          <input type="text" value="${row.catatan}" onchange="dataPresensi[${idx}].catatan=this.value; simpanSemuaData();" class="w-full px-1.5 py-1 rounded-lg text-[10px] sm:text-xs bg-white/80 dark:bg-emerald-950/60 border border-emerald-500/20" />
+                        ` : `<span class="break-words">${row.catatan}</span>`}
                       </td>
                       <td class="py-2.5 px-1.5 sm:px-3 font-medium text-emerald-700 dark:text-emerald-300 break-words leading-snug">${row.pelatih}</td>
                     </tr>
@@ -916,74 +1203,103 @@
         `;
 
       } else if (id === 'anggota') {
+        const kategoriList = ['Semua', 'Anggota / Siswa', 'Pengurus', 'Pelatih', 'Asisten Pelatih'];
+        const filteredData = dataPresensi.map((item, originalIndex) => ({ ...item, originalIndex }))
+          .filter(item => filterPeranAnggota === 'Semua' || (item.peran || 'Anggota / Siswa') === filterPeranAnggota);
+
         main.innerHTML = `
-          ${renderBannerCaraKerja('anggota', 'Admin dapat mendaftarkan anggota baru, mengubah tingkatan sabuk, atau menonaktifkan akun anggota.')}
-          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">👥 Database Anggota Aktif</h2>
-              <button onclick="tambahBarisPresensi()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Anggota</button>
+          ${renderBannerCaraKerja('anggota', admin ? 'Mode Admin: Tambah, edit profil/peran/sabuk, atau hapus Anggota, Siswa, Pengurus, Pelatih, & Asisten Pelatih.' : 'Daftar resmi Anggota, Siswa, Pengurus, Pelatih, dan Asisten Pelatih.')}
+          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">👥 Database Anggota, Siswa, Pengurus & Pelatih</h2>
+                <p class="text-xs text-slate-500 dark:text-emerald-200/70">Kelola seluruh personel perguruan secara terpusat.</p>
+              </div>
+              ${admin ? `<button onclick="bukaModalPersonel(-1)" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Personel</button>` : ''}
             </div>
+
+            <div class="flex gap-1.5 overflow-x-auto pb-1">
+              ${kategoriList.map(kat => `
+                <button onclick="filterPeranAnggota='${kat}'; renderPage('anggota')"
+                  class="px-3.5 py-1.5 rounded-2xl text-xs font-bold whitespace-nowrap cursor-pointer transition ${
+                    filterPeranAnggota === kat
+                      ? 'green-gradient text-white shadow'
+                      : 'bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 hover:bg-emerald-500/25'
+                  }">
+                  ${kat}
+                </button>
+              `).join('')}
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-              ${dataPresensi.map((a, idx) => `
-                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex flex-col justify-between gap-2.5">
+              ${filteredData.map((a) => `
+                <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex flex-col justify-between gap-3 shadow-sm">
                   <div>
-                    <div class="flex items-center justify-between mb-1">
-                      <span class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300">${a.nia}</span>
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${a.aktif ? 'bg-green-500/20 text-green-700 dark:text-green-300' : 'bg-red-500/20 text-red-600'}">${a.aktif ? '● Aktif' : '✕ Nonaktif'}</span>
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300">${a.nia}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-800 dark:text-amber-200">${a.peran || 'Anggota / Siswa'}</span>
+                      </div>
+                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${a.aktif ? 'bg-green-500/20 text-green-700 dark:text-green-300' : 'bg-red-500/20 text-red-600'}">${a.aktif ? '● Aktif' : '✕ Nonaktif'}</span>
                     </div>
                     <h3 class="font-extrabold text-sm sm:text-base text-emerald-950 dark:text-white">${a.nama}</h3>
-                    <p class="text-xs text-slate-500 dark:text-emerald-200/70">📍 Ranting: ${a.ranting}</p>
+                    <p class="text-xs text-slate-500 dark:text-emerald-200/70 mt-0.5">📍 Ranting / Tugas: ${a.ranting}</p>
                     <p class="text-xs font-bold text-emerald-700 dark:text-emerald-300 mt-1">🥋 Sabuk: ${a.sabuk}</p>
                   </div>
-                  <div class="pt-2 border-t border-emerald-500/15 flex gap-2">
-                    <button onclick="ubahSabukAnggota(${idx})" class="flex-1 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 text-xs font-bold cursor-pointer">🔄 Ubah Sabuk</button>
-                    <button onclick="dataPresensi[${idx}].aktif=!dataPresensi[${idx}].aktif; simpanSemuaData(); renderPage('anggota')" class="px-3 py-1.5 rounded-lg bg-red-500/15 text-red-600 dark:text-red-300 text-xs font-bold cursor-pointer">${a.aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>
-                  </div>
+                  ${admin ? `
+                    <div class="pt-2.5 border-t border-emerald-500/15 flex flex-wrap gap-1.5">
+                      <button onclick="bukaModalPersonel(${a.originalIndex})" class="flex-1 py-1.5 px-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">
+                        ✏️ Edit Data
+                      </button>
+                      <button onclick="dataPresensi[${a.originalIndex}].aktif=!dataPresensi[${a.originalIndex}].aktif; simpanSemuaData(); renderPage('anggota')" class="py-1.5 px-2.5 rounded-xl bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 text-xs font-bold cursor-pointer">
+                        ${a.aktif ? 'Nonaktifkan' : 'Aktifkan'}
+                      </button>
+                      <button onclick="hapusDataPersonel(${a.originalIndex})" class="py-1.5 px-3 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-600 dark:text-red-300 text-xs font-bold cursor-pointer">
+                        🗑️ Hapus
+                      </button>
+                    </div>
+                  ` : ''}
                 </div>
               `).join('')}
             </div>
           </div>
         `;
 
-      // MODUL BARU: PENEMPATAN & PENUGASAN PELATIH / ASISTEN PELATIH DI SETIAP TEMPAT LATIHAN
       } else if (id === 'penugasan_pelatih') {
         const totalTempat = dataPenugasanPelatih.length;
         const aktifCount = dataPenugasanPelatih.filter(p => p.status === 'Aktif Bertugas').length;
         const butuhAsistenCount = dataPenugasanPelatih.filter(p => p.status === 'Butuh Asisten').length;
 
         main.innerHTML = `
-          ${renderBannerCaraKerja('penugasan_pelatih', 'Atur penempatan Pelatih Utama dan Asisten Pelatih di setiap tempat latihan (Ranting, Sekolah, Pesantren, maupun Lapangan Umum).')}
+          ${renderBannerCaraKerja('penugasan_pelatih', admin ? 'Admin dapat menambah, merotasi, atau menghapus penempatan Pelatih & Asisten Pelatih.' : 'Daftar lokasi latihan beserta Pelatih Utama dan Asisten Pelatih.')}
           <div class="space-y-4">
-            <!-- Ringkasan Penugasan -->
             <div class="grid grid-cols-3 gap-3">
-              <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 p-3.5 rounded-2xl border border-emerald-500/20">
+              <div class="stagger-panel glass-card bg-white/80 dark:bg-emerald-950/55 p-3.5 rounded-3xl border border-emerald-500/20">
                 <p class="text-[10px] font-bold text-slate-500">Total Tempat Latihan</p>
                 <p class="text-base sm:text-xl font-extrabold text-emerald-950 dark:text-white">${totalTempat} Lokasi</p>
               </div>
-              <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 p-3.5 rounded-2xl border border-emerald-500/20">
+              <div class="stagger-panel glass-card bg-white/80 dark:bg-emerald-950/55 p-3.5 rounded-3xl border border-emerald-500/20">
                 <p class="text-[10px] font-bold text-slate-500">Tim Pelatih Lengkap</p>
                 <p class="text-base sm:text-xl font-extrabold text-green-600">${aktifCount} Lokasi</p>
               </div>
-              <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 p-3.5 rounded-2xl border border-emerald-500/20">
+              <div class="stagger-panel glass-card bg-white/80 dark:bg-emerald-950/55 p-3.5 rounded-3xl border border-emerald-500/20">
                 <p class="text-[10px] font-bold text-slate-500">Butuh Asisten</p>
                 <p class="text-base sm:text-xl font-extrabold text-amber-600">${butuhAsistenCount} Lokasi</p>
               </div>
             </div>
 
-            <!-- Panel Utama Penugasan -->
-            <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">🥋 Penempatan Pelatih & Asisten Pelatih</h2>
-                  <p class="text-xs text-slate-500 dark:text-emerald-200/70">Kelola distribusi pelatih utama dan asisten di seluruh titik latihan.</p>
+                  <p class="text-xs text-slate-500 dark:text-emerald-200/70">Distribusi pelatih utama dan asisten di seluruh titik latihan.</p>
                 </div>
-                <button onclick="tambahPenugasanPelatih()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Penugasan</button>
+                ${admin ? `<button onclick="tambahPenugasanPelatih()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Penugasan</button>` : ''}
               </div>
 
-              <!-- Pencarian Cepat Tempat / Nama Pelatih -->
               <div class="relative">
                 <span class="absolute inset-y-0 left-3.5 flex items-center text-emerald-600">🔎</span>
-                <input type="text" value="${filterTempatPelatih}" oninput="filterDaftarPenugasan(this.value)" placeholder="Cari tempat latihan, sekolah, pesantren, atau nama pelatih..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-[#041d12] text-xs font-medium border border-emerald-500/30" />
+                <input type="text" value="${filterTempatPelatih}" oninput="filterDaftarPenugasan(this.value)" placeholder="Cari tempat latihan, sekolah, pesantren, atau nama pelatih..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-[#03180f] text-xs font-medium border border-emerald-500/30" />
               </div>
 
               <div id="list-kartu-penugasan"></div>
@@ -994,19 +1310,27 @@
 
       } else if (id === 'mandat') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('mandat', 'Admin dapat menambahkan & menerbitkan Surat Keputusan (SK) pengangkatan pengurus atau pelatih baru.')}
-          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+          ${renderBannerCaraKerja('mandat', admin ? 'Admin dapat menerbitkan, mengedit, atau menghapus SK Mandat.' : 'Daftar resmi Surat Keputusan (SK) pengangkatan mandat.')}
+          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">📜 Surat Pengangkatan Mandat</h2>
-              <button onclick="tambahMandat()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Mandat</button>
+              ${admin ? `<button onclick="tambahMandat()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Mandat</button>` : ''}
             </div>
             <div class="space-y-3">
-              ${dataMandat.map(m => `
-                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold green-gradient text-white">No. SK: ${m.noSk}</span>
-                  <h3 class="font-extrabold text-sm sm:text-base mt-1.5 text-emerald-950 dark:text-white">${m.nama}</h3>
-                  <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Jabatan: ${m.jabatan} (${m.ranting})</p>
-                  <p class="text-[11px] text-slate-500 dark:text-emerald-200/70 mt-1">Masa Bakti: ${m.periode}</p>
+              ${dataMandat.map((m, idx) => `
+                <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold green-gradient text-white">No. SK: ${m.noSk}</span>
+                    <h3 class="font-extrabold text-sm sm:text-base mt-1.5 text-emerald-950 dark:text-white">${m.nama}</h3>
+                    <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Jabatan: ${m.jabatan} (${m.ranting})</p>
+                    <p class="text-[11px] text-slate-500 dark:text-emerald-200/70 mt-1">Masa Bakti: ${m.periode}</p>
+                  </div>
+                  ${admin ? `
+                    <div class="flex gap-1.5">
+                      <button onclick="editMandat(${idx})" class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">✏️ Edit</button>
+                      <button onclick="hapusMandat(${idx})" class="px-3 py-1.5 rounded-xl bg-red-500/15 text-red-600 text-xs font-bold cursor-pointer">🗑️ Hapus</button>
+                    </div>
+                  ` : ''}
                 </div>
               `).join('')}
             </div>
@@ -1015,19 +1339,22 @@
 
       } else if (id === 'kegiatan') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('kegiatan', 'Admin dapat menambahkan jadwal latihan gabungan, bakti sosial, dan kejuaraan beserta lokasinya.')}
-          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+          ${renderBannerCaraKerja('kegiatan', admin ? 'Admin dapat menambah atau menghapus jadwal kegiatan perguruan.' : 'Daftar jadwal latihan gabungan, bakti sosial, dan kejuaraan.')}
+          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">📅 Agenda & Kegiatan Perguruan</h2>
-              <button onclick="tambahKegiatan()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Kegiatan</button>
+              ${admin ? `<button onclick="tambahKegiatan()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Kegiatan</button>` : ''}
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              ${dataKegiatan.map(k => `
-                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold green-gradient text-white">${k.status}</span>
-                  <h3 class="font-extrabold text-sm mt-2 text-emerald-950 dark:text-white">${k.judul}</h3>
-                  <p class="text-xs text-slate-500 dark:text-emerald-200/70 mt-1">🗓️ ${k.tanggal}</p>
-                  <p class="text-xs text-slate-500 dark:text-emerald-200/70">📍 ${k.lokasi}</p>
+              ${dataKegiatan.map((k, idx) => `
+                <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex flex-col justify-between gap-2">
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold green-gradient text-white">${k.status}</span>
+                    <h3 class="font-extrabold text-sm mt-2 text-emerald-950 dark:text-white">${k.judul}</h3>
+                    <p class="text-xs text-slate-500 dark:text-emerald-200/70 mt-1">🗓️ ${k.tanggal}</p>
+                    <p class="text-xs text-slate-500 dark:text-emerald-200/70">📍 ${k.lokasi}</p>
+                  </div>
+                  ${admin ? `<button onclick="dataKegiatan.splice(${idx},1); simpanSemuaData(); renderPage('kegiatan')" class="self-end text-[11px] font-bold text-red-500 cursor-pointer">🗑️ Hapus</button>` : ''}
                 </div>
               `).join('')}
             </div>
@@ -1036,18 +1363,18 @@
 
       } else if (id === 'materi') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('materi', 'Admin dapat menambahkan materi jurus baru pada tiap tingkatan sabuk dari Polos hingga Selendang Hijau.')}
-          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+          ${renderBannerCaraKerja('materi', admin ? 'Admin dapat menambahkan jurus baru pada setiap tingkatan sabuk.' : 'Kurikulum resmi materi silat dari sabuk Polos hingga Selendang Hijau.')}
+          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">📖 Kurikulum Materi Silat Per Tingkatan</h2>
-              <button onclick="tambahMateriGlobal()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Materi Silat</button>
+              ${admin ? `<button onclick="tambahMateriGlobal()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Materi Silat</button>` : ''}
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               ${tingkatanSabuk.map((s, i) => `
-                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
+                <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
                   <div class="flex items-center justify-between">
                     <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full green-gradient text-white">Level ${i + 1}</span>
-                    <button onclick="tambahMateri(${i})" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 cursor-pointer">+ Tambah Jurus</button>
+                    ${admin ? `<button onclick="tambahMateri(${i})" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 cursor-pointer">+ Tambah Jurus</button>` : ''}
                   </div>
                   <h3 class="font-extrabold text-sm mt-1.5 text-emerald-950 dark:text-white">${s.nama}</h3>
                   <ul class="mt-2 space-y-1 text-xs text-slate-700 dark:text-emerald-100/85">
@@ -1061,23 +1388,23 @@
 
       } else if (id === 'bank_materi') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('bank_materi', 'Admin dapat menambah Bab PDF baru atau mengedit isi dokumen PDF jurus secara langsung.')}
-          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+          ${renderBannerCaraKerja('bank_materi', admin ? 'Admin dapat menambah Bab PDF baru atau mengedit isi dokumen PDF.' : 'Kumpulan modul panduan jurus per Bab.')}
+          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">📂 Bank Materi Jurus (Bab & PDF)</h2>
-              <button onclick="tambahBabPdf()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Bab PDF</button>
+              ${admin ? `<button onclick="tambahBabPdf()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Bab PDF</button>` : ''}
             </div>
             <div class="space-y-3">
               ${dataBankMateri.map((b, idx) => `
-                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
+                <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
                   <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <div>
                       <span class="text-[10px] font-extrabold uppercase text-emerald-700 dark:text-emerald-300">${b.bab}</span>
                       <h3 class="font-extrabold text-sm text-emerald-950 dark:text-white">📄 ${b.judul}</h3>
                     </div>
-                    <button onclick="editPdfMateri(${idx})" class="px-3 py-1.5 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">✏️ Edit Isi PDF</button>
+                    ${admin ? `<button onclick="editPdfMateri(${idx})" class="px-3 py-1.5 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">✏️ Edit Isi PDF</button>` : ''}
                   </div>
-                  <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-slate-700 dark:text-emerald-100/90 leading-relaxed">
+                  <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-slate-700 dark:text-emerald-100/90 leading-relaxed">
                     ${b.isiPdf}
                   </div>
                 </div>
@@ -1091,30 +1418,30 @@
         const totalKeluar = dataKas.filter(k => k.jenis === 'Keluar').reduce((a, b) => a + b.nominal, 0);
         const saldo = totalMasuk - totalKeluar;
         main.innerHTML = `
-          ${renderBannerCaraKerja('kas', 'Admin & Bendahara dapat menambah catatan pemasukan iuran dan pengeluaran kas secara langsung.')}
+          ${renderBannerCaraKerja('kas', admin ? 'Admin dapat menambahkan transaksi pemasukan iuran dan pengeluaran kas.' : 'Laporan transparansi pemasukan, pengeluaran, dan saldo kas.')}
           <div class="space-y-4">
             <div class="grid grid-cols-3 gap-3">
-              <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 p-3.5 rounded-2xl border border-emerald-500/20">
+              <div class="stagger-panel glass-card bg-white/80 dark:bg-emerald-950/55 p-3.5 rounded-3xl border border-emerald-500/20">
                 <p class="text-[10px] font-bold text-slate-500">Pemasukan</p>
                 <p class="text-sm sm:text-lg font-extrabold text-green-600">Rp ${totalMasuk.toLocaleString('id-ID')}</p>
               </div>
-              <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 p-3.5 rounded-2xl border border-emerald-500/20">
+              <div class="stagger-panel glass-card bg-white/80 dark:bg-emerald-950/55 p-3.5 rounded-3xl border border-emerald-500/20">
                 <p class="text-[10px] font-bold text-slate-500">Pengeluaran</p>
                 <p class="text-sm sm:text-lg font-extrabold text-red-500">Rp ${totalKeluar.toLocaleString('id-ID')}</p>
               </div>
-              <div class="stagger-panel glass-panel green-gradient text-white p-3.5 rounded-2xl shadow">
+              <div class="stagger-panel glass-card green-gradient text-white p-3.5 rounded-3xl shadow-lg">
                 <p class="text-[10px] font-bold opacity-85">Saldo Kas</p>
                 <p class="text-sm sm:text-lg font-extrabold">Rp ${saldo.toLocaleString('id-ID')}</p>
               </div>
             </div>
-            <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
+            <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
               <div class="flex items-center justify-between mb-3">
                 <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">💰 Riwayat Transaksi Kas & Iuran</h2>
-                <button onclick="tambahTransaksiKas()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Transaksi</button>
+                ${admin ? `<button onclick="tambahTransaksiKas()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Transaksi</button>` : ''}
               </div>
               <div class="space-y-2">
                 ${dataKas.map(k => `
-                  <div class="stagger-panel p-3 rounded-xl bg-white/80 dark:bg-emerald-900/30 border border-emerald-500/20 flex items-center justify-between gap-2 text-xs">
+                  <div class="stagger-panel glass-card p-3.5 rounded-2xl bg-white/85 dark:bg-emerald-900/30 border border-emerald-500/20 flex items-center justify-between gap-2 text-xs">
                     <div>
                       <p class="font-bold text-emerald-950 dark:text-white">${k.keterangan}</p>
                       <p class="text-[10px] text-slate-500">${k.tanggal}</p>
@@ -1132,37 +1459,39 @@
       } else if (id === 'pengumuman') {
         const urutPengumuman = [...daftarPengumuman].sort((a, b) => (b.pinned === true) - (a.pinned === true));
         main.innerHTML = `
-          ${renderBannerCaraKerja('pengumuman', 'Admin dapat menambahkan pengumuman resmi baru dan menyematkannya di urutan paling atas.')}
+          ${renderBannerCaraKerja('pengumuman', admin ? 'Admin dapat menerbitkan atau menghapus pengumuman resmi.' : 'Papan pengumuman resmi perguruan Pagar Nusa.')}
           <div class="space-y-4">
-            <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/60 border border-emerald-500/25 rounded-3xl p-4 sm:p-5 shadow-xl">
-              <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300 mb-3">✍️ Tambah Pengumuman Resmi</h2>
-              <form onsubmit="simpanPengumuman(event)" class="space-y-3">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  <input type="text" id="pengumuman-judul" required placeholder="Judul Pengumuman..." class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#041d12] text-slate-900 dark:text-white text-xs font-semibold border border-emerald-500/30" />
-                  <select id="pengumuman-kategori" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#041d12] text-slate-900 dark:text-white text-xs font-bold border border-emerald-500/30">
-                    <option value="Penting">🚨 Penting</option>
-                    <option value="UKT">🥋 Info UKT</option>
-                    <option value="Latihan">📅 Latihan</option>
-                    <option value="Umum">📢 Umum</option>
-                  </select>
-                </div>
-                <textarea id="pengumuman-isi" rows="2" required placeholder="Isi pengumuman resmi..." class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-[#041d12] text-slate-900 dark:text-white text-xs border border-emerald-500/30"></textarea>
-                <div class="flex items-center justify-between">
-                  <label class="flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" id="pengumuman-pin" class="accent-emerald-600" /> 📌 Sematkan di atas</label>
-                  <button type="submit" class="px-4 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Publikasikan</button>
-                </div>
-              </form>
-            </div>
+            ${admin ? `
+              <div class="stagger-panel glass-panel bg-white/85 dark:bg-emerald-950/60 border border-emerald-500/25 rounded-3xl p-4 sm:p-5 shadow-xl">
+                <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300 mb-3">✍️ Tambah Pengumuman Resmi</h2>
+                <form onsubmit="simpanPengumuman(event)" class="space-y-3">
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <input type="text" id="pengumuman-judul" required placeholder="Judul Pengumuman..." class="sm:col-span-2 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#03180f] text-slate-900 dark:text-white text-xs font-semibold border border-emerald-500/30" />
+                    <select id="pengumuman-kategori" class="px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#03180f] text-slate-900 dark:text-white text-xs font-bold border border-emerald-500/30">
+                      <option value="Penting">🚨 Penting</option>
+                      <option value="UKT">🥋 Info UKT</option>
+                      <option value="Latihan">📅 Latihan</option>
+                      <option value="Umum">📢 Umum</option>
+                    </select>
+                  </div>
+                  <textarea id="pengumuman-isi" rows="2" required placeholder="Isi pengumuman resmi..." class="w-full px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#03180f] text-slate-900 dark:text-white text-xs border border-emerald-500/30"></textarea>
+                  <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" id="pengumuman-pin" class="accent-emerald-600" /> 📌 Sematkan di atas</label>
+                    <button type="submit" class="px-4 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Publikasikan</button>
+                  </div>
+                </form>
+              </div>
+            ` : ''}
             <div class="space-y-3">
               ${urutPengumuman.map(item => `
-                <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border ${item.pinned ? 'border-emerald-500 ring-2 ring-emerald-500/20' : 'border-emerald-500/20'} rounded-2xl p-4 shadow">
+                <div class="stagger-panel glass-card bg-white/85 dark:bg-emerald-950/55 border ${item.pinned ? 'border-emerald-500 ring-2 ring-emerald-500/20' : 'border-emerald-500/20'} rounded-3xl p-4 shadow">
                   <div class="flex items-center justify-between gap-2 mb-1.5">
                     <div class="flex items-center gap-1.5">
-                      ${item.pinned ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold green-gradient text-white">📌 Disematkan</span>' : ''}
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">${item.kategori}</span>
+                      ${item.pinned ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold green-gradient text-white">📌 Disematkan</span>' : ''}
+                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">${item.kategori}</span>
                       <span class="text-[10px] text-slate-500">${item.tanggal}</span>
                     </div>
-                    <button onclick="hapusPengumuman(${item.id})" class="text-xs text-red-500 font-bold cursor-pointer">🗑️</button>
+                    ${admin ? `<button onclick="hapusPengumuman(${item.id})" class="text-xs text-red-500 font-bold cursor-pointer">🗑️</button>` : ''}
                   </div>
                   <h3 class="font-extrabold text-sm text-emerald-950 dark:text-white">${item.judul}</h3>
                   <p class="text-xs text-slate-700 dark:text-emerald-100/85 mt-1 leading-relaxed">${item.isi}</p>
@@ -1181,19 +1510,19 @@
         ];
         main.innerHTML = `
           ${renderBannerCaraKerja('chat', 'Pilih saluran ruang obrolan di atas, ketik pesan di bawah, dan tekan Kirim.')}
-          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/60 border border-emerald-500/25 rounded-3xl shadow-xl flex flex-col h-[68vh] overflow-hidden">
+          <div class="stagger-panel glass-panel bg-white/85 dark:bg-emerald-950/60 border border-emerald-500/25 rounded-3xl shadow-xl flex flex-col h-[65vh] overflow-hidden">
             <div class="p-3 border-b border-emerald-500/20 bg-white/50 dark:bg-emerald-900/30 flex gap-1.5 overflow-x-auto">
               ${ruangList.map(r => `
-                <button onclick="activeChatRoom='${r.id}'; renderPage('chat')" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer ${activeChatRoom === r.id ? 'green-gradient text-white shadow' : 'bg-emerald-500/15 text-emerald-900 dark:text-emerald-200'}">${r.label}</button>
+                <button onclick="activeChatRoom='${r.id}'; renderPage('chat')" class="px-3.5 py-1.5 rounded-2xl text-xs font-bold whitespace-nowrap cursor-pointer transition ${activeChatRoom === r.id ? 'green-gradient text-white shadow' : 'bg-emerald-500/15 text-emerald-900 dark:text-emerald-200'}">${r.label}</button>
               `).join('')}
             </div>
             <div id="chat-messages-box" class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-2.5">
               ${pesanList.map(msg => {
-                const isMe = msg.pengirim === currentUser.username;
+                const isMe = msg.pengirim === currentUser.nama;
                 return `
                   <div class="stagger-panel flex flex-col ${isMe ? 'items-end' : 'items-start'}">
                     <span class="text-[10px] font-bold text-emerald-900 dark:text-emerald-200 mb-0.5 px-1">${msg.pengirim} (${msg.role})</span>
-                    <div class="max-w-[80%] px-3.5 py-2 rounded-2xl text-xs shadow-sm ${isMe ? 'green-gradient text-white' : 'bg-white dark:bg-emerald-900/70 border border-emerald-500/20'}">
+                    <div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl text-xs shadow-sm ${isMe ? 'green-gradient text-white rounded-br-xs' : 'bg-white dark:bg-emerald-900/70 border border-emerald-500/20 rounded-bl-xs'}">
                       <p>${msg.teks}</p>
                       <span class="block text-[9px] opacity-75 text-right mt-1">${msg.waktu}</span>
                     </div>
@@ -1201,9 +1530,9 @@
                 `;
               }).join('')}
             </div>
-            <form onsubmit="kirimPesanChat(event)" class="p-2.5 border-t border-emerald-500/20 bg-white/70 dark:bg-[#041d12]/80 flex gap-2">
-              <input type="text" id="input-pesan-chat" autocomplete="off" placeholder="Tulis pesan..." class="flex-1 px-3.5 py-2 rounded-xl bg-white dark:bg-emerald-950 text-xs border border-emerald-500/30" />
-              <button type="submit" class="px-4 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">Kirim ➤</button>
+            <form onsubmit="kirimPesanChat(event)" class="p-2.5 border-t border-emerald-500/20 bg-white/70 dark:bg-[#03180f]/85 flex gap-2">
+              <input type="text" id="input-pesan-chat" autocomplete="off" placeholder="Tulis pesan..." class="flex-1 px-4 py-2.5 rounded-2xl bg-white dark:bg-emerald-950 text-xs border border-emerald-500/30" />
+              <button type="submit" class="px-4 py-2.5 rounded-2xl green-gradient-btn text-white text-xs font-bold cursor-pointer">Kirim ➤</button>
             </form>
           </div>
         `;
@@ -1212,20 +1541,20 @@
 
       } else if (id === 'arsip') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('arsip', 'Admin dapat menambahkan dokumen arsip organisasi baru (AD/ART, Proposal, SK, Sertifikat).')}
-          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+          ${renderBannerCaraKerja('arsip', admin ? 'Admin dapat menambahkan dokumen arsip organisasi baru.' : 'Daftar arsip resmi AD/ART dan surat organisasi.')}
+          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">🗂️ Arsip Dokumen Organisasi</h2>
-              <button onclick="tambahArsip()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Arsip</button>
+              ${admin ? `<button onclick="tambahArsip()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Arsip</button>` : ''}
             </div>
             <div class="space-y-2.5">
               ${dataArsip.map(a => `
-                <div class="stagger-panel p-3.5 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex items-center justify-between">
+                <div class="stagger-panel glass-card p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex items-center justify-between">
                   <div>
                     <span class="text-[10px] font-bold text-emerald-600">${a.kode} • ${a.kategori} (${a.tahun})</span>
                     <h3 class="font-bold text-sm text-emerald-950 dark:text-white">${a.nama}</h3>
                   </div>
-                  <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-xs font-bold">📄 Tersimpan</span>
+                  <span class="px-3 py-1 rounded-xl bg-emerald-500/15 text-xs font-bold">📄 Tersimpan</span>
                 </div>
               `).join('')}
             </div>
@@ -1234,15 +1563,15 @@
 
       } else if (id === 'pelatihan') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('pelatihan', 'Admin dapat menambahkan program Diklat Pelatih, Penataran Wasit Juri, dan pengkaderan baru.')}
-          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+          ${renderBannerCaraKerja('pelatihan', admin ? 'Admin dapat menambahkan jadwal Diklat Pelatih & Pengkaderan.' : 'Jadwal program pelatihan dan pengkaderan.')}
+          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">🎓 Program Pelatihan & Pengkaderan</h2>
-              <button onclick="tambahPelatihan()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Pelatihan</button>
+              ${admin ? `<button onclick="tambahPelatihan()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Pelatihan</button>` : ''}
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               ${dataPelatihan.map(p => `
-                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
+                <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
                   <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold green-gradient text-white">${p.status}</span>
                   <h3 class="font-extrabold text-sm mt-2 text-emerald-950 dark:text-white">${p.nama}</h3>
                   <p class="text-xs text-slate-500 mt-1">🗓️ Jadwal: ${p.tanggal} • 👥 Kuota: ${p.peserta}</p>
@@ -1254,28 +1583,28 @@
 
       } else if (id === 'ukt') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('ukt', 'Admin dapat mendaftarkan peserta UKT baru, mencatat cicilan pembayaran, serta menambah materi ujian tiap sabuk.')}
+          ${renderBannerCaraKerja('ukt', admin ? 'Admin dapat menambah peserta UKT, mencatat cicilan, dan mengatur materi ujian.' : 'Status pendaftaran peserta UKT dan kurikulum ujian.')}
           <div class="space-y-5">
-            <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
+            <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
               <div class="flex items-center justify-between mb-3">
                 <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">💵 Peserta & Cicilan Pembayaran UKT</h2>
-                <button onclick="daftarPesertaUkt()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Peserta UKT</button>
+                ${admin ? `<button onclick="daftarPesertaUkt()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Peserta UKT</button>` : ''}
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 ${dataPendaftaranUkt.map((u, idx) => {
                   const lunas = u.terbayar >= u.tagihan;
                   return `
-                    <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 space-y-2">
+                    <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 space-y-2">
                       <div class="flex items-center justify-between">
                         <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${lunas ? 'bg-green-500/20 text-green-700 dark:text-green-300' : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'}">${lunas ? '✓ LUNAS' : '⏳ CICILAN'}</span>
-                        <button onclick="editDataPesertaUkt(${idx})" class="text-xs font-bold text-amber-600 cursor-pointer">✏️ Edit Data</button>
+                        ${admin ? `<button onclick="editDataPesertaUkt(${idx})" class="text-xs font-bold text-amber-600 cursor-pointer">✏️ Edit Data</button>` : ''}
                       </div>
                       <h3 class="font-extrabold text-sm text-emerald-950 dark:text-white">${u.nama}</h3>
                       <p class="text-xs text-emerald-700 dark:text-emerald-300 font-semibold">Target: ${u.targetSabuk}</p>
                       <p class="text-[11px] text-slate-500">NIK: ${u.nik || '-'} | HP: ${u.telp || '-'} | Wali: ${u.wali || '-'}</p>
                       <div class="pt-2 border-t border-emerald-500/15 flex items-center justify-between text-xs">
                         <span>Terbayar: <strong>Rp ${u.terbayar.toLocaleString('id-ID')}</strong> / Rp ${u.tagihan.toLocaleString('id-ID')}</span>
-                        ${!lunas ? `<button onclick="bayarCicilanUkt(${idx})" class="px-2.5 py-1 rounded-lg green-gradient-btn text-white text-[11px] font-bold cursor-pointer">+ Cicilan</button>` : ''}
+                        ${admin && !lunas ? `<button onclick="bayarCicilanUkt(${idx})" class="px-2.5 py-1 rounded-xl green-gradient-btn text-white text-[11px] font-bold cursor-pointer">+ Cicilan</button>` : ''}
                       </div>
                     </div>
                   `;
@@ -1283,21 +1612,21 @@
               </div>
             </div>
 
-            <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
+            <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
               <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300 mb-3">📝 Kurikulum Materi Ujian Tiap Tingkatan</h2>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 ${tingkatanSabuk.map((sabuk, index) => `
-                  <div class="stagger-panel p-3.5 rounded-2xl bg-white/80 dark:bg-emerald-900/30 border border-emerald-500/20">
+                  <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/30 border border-emerald-500/20">
                     <div class="flex items-center justify-between mb-1">
                       <h3 class="font-bold text-sm text-emerald-950 dark:text-white">${index + 1}. ${sabuk.nama}</h3>
-                      <button onclick="tambahMateri(${index})" class="text-[11px] font-bold text-emerald-600 cursor-pointer">+ Materi</button>
+                      ${admin ? `<button onclick="tambahMateri(${index})" class="text-[11px] font-bold text-emerald-600 cursor-pointer">+ Materi</button>` : ''}
                     </div>
                     <p class="text-[11px] font-semibold text-emerald-600 mb-2">Biaya UKT: Rp ${sabuk.biaya.toLocaleString('id-ID')}</p>
                     <ul class="space-y-1 text-xs">
                       ${sabuk.materi.map((m, mIdx) => `
-                        <li class="flex justify-between bg-emerald-500/10 px-2 py-1 rounded">
+                        <li class="flex justify-between bg-emerald-500/10 px-2.5 py-1 rounded-xl">
                           <span>• ${m}</span>
-                          <button onclick="hapusMateri(${index}, ${mIdx})" class="text-red-500 font-bold cursor-pointer">×</button>
+                          ${admin ? `<button onclick="hapusMateri(${index}, ${mIdx})" class="text-red-500 font-bold cursor-pointer">×</button>` : ''}
                         </li>
                       `).join('')}
                     </ul>
@@ -1310,15 +1639,15 @@
 
       } else if (id === 'prestasi') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('prestasi', 'Admin dapat menambahkan perolehan medali kejuaraan dan prestasi atlet Pagar Nusa.')}
-          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+          ${renderBannerCaraKerja('prestasi', admin ? 'Admin dapat menambahkan perolehan medali kejuaraan atlet.' : 'Daftar prestasi kejuaraan atlet Pagar Nusa.')}
+          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">🏆 Daftar Prestasi & Kejuaraan</h2>
-              <button onclick="tambahPrestasi()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Prestasi</button>
+              ${admin ? `<button onclick="tambahPrestasi()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Prestasi</button>` : ''}
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               ${dataPrestasi.map(p => `
-                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
+                <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
                   <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-400/25 text-amber-800 dark:text-amber-200">${p.medali}</span>
                   <h3 class="font-extrabold text-sm mt-2 text-emerald-950 dark:text-white">${p.atlet}</h3>
                   <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">${p.kejuaraan}</p>
@@ -1331,15 +1660,15 @@
 
       } else if (id === 'kesehatan') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('kesehatan', 'Admin dapat menambahkan prosedur SOP Pertolongan Pertama (P3K) penanganan cedera silat baru.')}
-          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+          ${renderBannerCaraKerja('kesehatan', admin ? 'Admin dapat menambahkan SOP Pertolongan Pertama (P3K) baru.' : 'Panduan penanganan cedera silat di lapangan.')}
+          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">🩹 Panduan Pertolongan Pertama (P3K Silat)</h2>
-              <button onclick="tambahKesehatan()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah SOP P3K</button>
+              ${admin ? `<button onclick="tambahKesehatan()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah SOP P3K</button>` : ''}
             </div>
             <div class="space-y-3">
               ${dataKesehatan.map(k => `
-                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
+                <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
                   <h3 class="font-extrabold text-sm text-red-600 dark:text-red-300">🚑 ${k.jenis}</h3>
                   <p class="text-xs text-slate-700 dark:text-emerald-100/85 mt-1 leading-relaxed">${k.penanganan}</p>
                 </div>
@@ -1350,36 +1679,36 @@
 
       } else if (id === 'laporan') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('laporan', 'Admin dapat menambahkan catatan evaluasi laporan bulanan organisasi dan mencetak laporan terpadu.')}
-          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+          ${renderBannerCaraKerja('laporan', admin ? 'Admin dapat menambahkan catatan evaluasi laporan dan mencetak laporan.' : 'Rekapitulasi laporan terpadu organisasi.')}
+          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">📊 Laporan Terpadu Organisasi</h2>
               <div class="flex gap-2">
-                <button onclick="tambahLaporan()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Laporan</button>
+                ${admin ? `<button onclick="tambahLaporan()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Laporan</button>` : ''}
                 <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 text-xs font-bold cursor-pointer">🖨️ Cetak</button>
               </div>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-              <div class="stagger-panel p-3.5 rounded-2xl bg-white/80 dark:bg-emerald-900/30 border border-emerald-500/20">
-                <p class="text-xs text-slate-500">Total Anggota</p>
+              <div class="stagger-panel glass-card p-3.5 rounded-3xl bg-white/85 dark:bg-emerald-900/30 border border-emerald-500/20">
+                <p class="text-xs text-slate-500">Total Personel</p>
                 <p class="text-lg font-extrabold">${dataPresensi.length}</p>
               </div>
-              <div class="stagger-panel p-3.5 rounded-2xl bg-white/80 dark:bg-emerald-900/30 border border-emerald-500/20">
+              <div class="stagger-panel glass-card p-3.5 rounded-3xl bg-white/85 dark:bg-emerald-900/30 border border-emerald-500/20">
                 <p class="text-xs text-slate-500">Tempat Latihan</p>
                 <p class="text-lg font-extrabold">${dataPenugasanPelatih.length}</p>
               </div>
-              <div class="stagger-panel p-3.5 rounded-2xl bg-white/80 dark:bg-emerald-900/30 border border-emerald-500/20">
+              <div class="stagger-panel glass-card p-3.5 rounded-3xl bg-white/85 dark:bg-emerald-900/30 border border-emerald-500/20">
                 <p class="text-xs text-slate-500">Peserta UKT</p>
                 <p class="text-lg font-extrabold">${dataPendaftaranUkt.length}</p>
               </div>
-              <div class="stagger-panel p-3.5 rounded-2xl bg-white/80 dark:bg-emerald-900/30 border border-emerald-500/20">
+              <div class="stagger-panel glass-card p-3.5 rounded-3xl bg-white/85 dark:bg-emerald-900/30 border border-emerald-500/20">
                 <p class="text-xs text-slate-500">Medali Prestasi</p>
                 <p class="text-lg font-extrabold">${dataPrestasi.length}</p>
               </div>
             </div>
             <div class="space-y-2.5">
               ${dataLaporanCatatan.map(l => `
-                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
+                <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
                   <span class="text-[10px] font-bold text-emerald-600">${l.periode}</span>
                   <h3 class="font-extrabold text-sm text-emerald-950 dark:text-white">${l.judul}</h3>
                   <p class="text-xs text-slate-600 dark:text-emerald-100/80 mt-1">${l.ringkasan}</p>
@@ -1391,15 +1720,15 @@
 
       } else if (id === 'mitra') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('mitra', 'Admin dapat menambahkan lembaga mitra sekolah, pesantren, dan klinik yang bekerja sama dengan perguruan.')}
-          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+          ${renderBannerCaraKerja('mitra', admin ? 'Admin dapat menambahkan instansi mitra baru.' : 'Daftar lembaga dan instansi mitra perguruan.')}
+          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">🤝 Kerjasama & Mitra Perguruan</h2>
-              <button onclick="tambahMitra()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Mitra</button>
+              ${admin ? `<button onclick="tambahMitra()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Mitra</button>` : ''}
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               ${dataMitra.map(m => `
-                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
+                <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
                   <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-green-500/20 text-green-700 dark:text-green-300">${m.status}</span>
                   <h3 class="font-extrabold text-sm mt-1.5 text-emerald-950 dark:text-white">${m.nama}</h3>
                   <p class="text-xs text-emerald-700 dark:text-emerald-300">${m.jenis}</p>
@@ -1412,15 +1741,15 @@
 
       } else if (id === 'peta') {
         main.innerHTML = `
-          ${renderBannerCaraKerja('peta', 'Admin dapat menambahkan lokasi ranting baru lengkap dengan alamat, jadwal latihan, dan navigasi Google Maps.')}
-          <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+          ${renderBannerCaraKerja('peta', admin ? 'Admin dapat menambahkan lokasi ranting latihan baru.' : 'Lokasi ranting latihan beserta navigasi Google Maps.')}
+          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">📍 Peta & Lokasi Ranting Latihan</h2>
-              <button onclick="tambahRanting()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Ranting</button>
+              ${admin ? `<button onclick="tambahRanting()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Ranting</button>` : ''}
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
               ${dataRanting.map(r => `
-                <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex flex-col justify-between gap-3">
+                <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex flex-col justify-between gap-3">
                   <div>
                     <h3 class="font-extrabold text-sm text-emerald-950 dark:text-white">📍 ${r.nama}</h3>
                     <p class="text-xs text-slate-600 dark:text-emerald-100/80 mt-1">${r.alamat}</p>
@@ -1428,7 +1757,7 @@
                     <p class="text-[11px] text-slate-500">🥋 Pelatih: ${r.pelatih}</p>
                   </div>
                   <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.nama + ' ' + r.alamat)}" target="_blank"
-                    class="w-full py-2 rounded-xl green-gradient-btn text-white text-center text-xs font-bold shadow">
+                    class="w-full py-2.5 rounded-2xl green-gradient-btn text-white text-center text-xs font-bold shadow">
                     🗺️ Buka Lokasi di Peta
                   </a>
                 </div>
@@ -1438,111 +1767,167 @@
         `;
 
       } else if (id === 'pengaturan') {
-        main.innerHTML = `
-          ${renderBannerCaraKerja('pengaturan', 'Pusat kontrol untuk mengatur seluruh menu modul serta menambah/mengedit Tingkatan Sabuk & Biaya UKT.')}
-          <div class="space-y-6">
-            <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
-              <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300 mb-1">⚙️ Pengaturan Semua Menu & Modul</h2>
-              <p class="text-xs text-slate-500 dark:text-emerald-200/70 mb-4">Aktifkan atau nonaktifkan tampilan modul di sidebar, atau klik "Buka" untuk langsung masuk ke modul tersebut.</p>
-              
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                ${menus.map((m, idx) => `
-                  <div class="stagger-panel p-3 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                      <span class="glass-icon-green w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0">
-                        <span class="relative z-10">${m.icon}</span>
-                      </span>
-                      <span class="font-bold text-xs text-emerald-950 dark:text-white truncate">${m.label}</span>
-                    </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                      <button onclick="selectMenu('${m.id}')" class="px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 text-[10px] font-bold cursor-pointer">Buka</button>
-                      ${m.id !== 'pengaturan' && m.id !== 'dashboard' ? `
-                        <button onclick="toggleModulAktif(${idx})" class="px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${m.aktif ? 'green-gradient text-white' : 'bg-red-500/20 text-red-600'}">
-                          ${m.aktif ? 'ON' : 'OFF'}
-                        </button>
-                      ` : '<span class="text-[10px] font-bold text-emerald-600 px-1">Utama</span>'}
-                    </div>
-                  </div>
-                `).join('')}
+        if (!admin) {
+          main.innerHTML = `
+            <div class="max-w-md mx-auto mt-6">
+              <div class="stagger-panel glass-panel bg-white/85 dark:bg-emerald-950/60 border border-emerald-500/25 rounded-[2rem] p-7 shadow-xl text-center space-y-4">
+                <div class="w-16 h-16 mx-auto rounded-3xl green-gradient flex items-center justify-center text-3xl text-white shadow-lg">👤</div>
+                <div>
+                  <h2 class="text-lg font-extrabold text-emerald-950 dark:text-white">${currentUser.nama}</h2>
+                  <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 mt-0.5">Username: @${currentUser.username} • Peran: ${currentUser.role}</p>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-emerald-200/80 bg-emerald-500/10 p-3.5 rounded-2xl border border-emerald-500/20">
+                  Pengaturan sistem dan manajemen akun hanya dapat diakses oleh <strong>Admin</strong>.
+                </p>
+                <button onclick="handleLogout()" class="w-full py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs tracking-wide shadow-lg transition active:scale-95 cursor-pointer">
+                  🚪 KELUAR / LOGOUT DARI AKUN
+                </button>
               </div>
             </div>
-
-            <div class="stagger-panel glass-panel bg-white/75 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
-              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <div>
-                  <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">🥋 Pengaturan Tingkatan Sabuk & Tarif UKT</h2>
-                  <p class="text-xs text-slate-500 dark:text-emerald-200/70">Tambah atau edit nama sabuk, biaya UKT, dan materi ujian tiap tingkatan.</p>
+          `;
+        } else {
+          main.innerHTML = `
+            ${renderBannerCaraKerja('pengaturan', 'Pusat Kontrol Admin: Tambah/edit username & password pengguna, aktif/nonaktifkan menu modul, dan atur tingkatan sabuk.')}
+            <div class="space-y-6">
+              <!-- 1. MANAJEMEN AKUN PENGGUNA (USERNAME & PASSWORD) -->
+              <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">🔐 Manajemen Akun, Username & Kata Sandi Pengguna</h2>
+                    <p class="text-xs text-slate-500 dark:text-emerald-200/70">Tambahkan pengguna baru atau ubah username, kata sandi, dan peran akses akun.</p>
+                  </div>
+                  <button onclick="bukaModalAkunUser(-1)" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Pengguna</button>
                 </div>
-                <button onclick="tambahTingkatan()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Sabuk</button>
-              </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                ${tingkatanSabuk.map((sabuk, index) => `
-                  <div class="stagger-panel p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
-                    <div class="flex items-center justify-between mb-1.5">
-                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold green-gradient text-white">Tingkat ${index + 1}</span>
-                      <div class="flex gap-1.5">
-                        <button onclick="editTingkatan(${index})" class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-bold cursor-pointer">✏️ Edit</button>
-                        <button onclick="hapusTingkatan(${index})" class="px-2 py-1 rounded-lg bg-red-500/20 text-red-600 text-xs font-bold cursor-pointer">🗑️</button>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                  ${daftarAkunPengguna.map((acc, idx) => `
+                    <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex flex-col justify-between gap-2.5">
+                      <div>
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${acc.role === 'Admin' ? 'green-gradient text-white' : 'bg-amber-500/20 text-amber-800 dark:text-amber-200'}">${acc.role}</span>
+                          <span class="text-[10px] font-bold text-slate-400">ID #${acc.id}</span>
+                        </div>
+                        <h3 class="font-extrabold text-sm text-emerald-950 dark:text-white">${acc.nama}</h3>
+                        <div class="mt-2 p-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs space-y-1">
+                          <p>👤 Username: <strong class="text-emerald-900 dark:text-emerald-200">${acc.username}</strong></p>
+                          <p>🔑 Password: <strong class="text-emerald-900 dark:text-emerald-200">${acc.password}</strong></p>
+                        </div>
+                      </div>
+                      <div class="pt-2 border-t border-emerald-500/15 flex gap-1.5">
+                        <button onclick="bukaModalAkunUser(${idx})" class="flex-1 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">
+                          ✏️ Edit Akun
+                        </button>
+                        ${acc.username !== currentUser.username ? `
+                          <button onclick="hapusAkunUser(${idx})" class="px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-600 text-xs font-bold cursor-pointer">
+                            🗑️
+                          </button>
+                        ` : ''}
                       </div>
                     </div>
-                    <h3 class="font-bold text-sm text-emerald-950 dark:text-white">${sabuk.nama}</h3>
-                    <p class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Biaya UKT: Rp ${sabuk.biaya.toLocaleString('id-ID')}</p>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- 2. PENGATURAN SEMUA MENU MODUL -->
+              <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
+                <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300 mb-1">⚙️ Pengaturan Tampilan Semua Menu & Modul</h2>
+                <p class="text-xs text-slate-500 dark:text-emerald-200/70 mb-4">Aktifkan atau nonaktifkan tampilan modul di sidebar, atau klik "Buka" untuk mengedit datanya.</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  ${menus.map((m, idx) => `
+                    <div class="stagger-panel glass-card p-3 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="glass-icon-green w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0">
+                          <span class="relative z-10">${m.icon}</span>
+                        </span>
+                        <span class="font-bold text-xs text-emerald-950 dark:text-white truncate">${m.label}</span>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="selectMenu('${m.id}')" class="px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 text-[10px] font-bold cursor-pointer">Buka</button>
+                        ${m.id !== 'pengaturan' && m.id !== 'dashboard' ? `
+                          <button onclick="toggleModulAktif(${idx})" class="px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${m.aktif ? 'green-gradient text-white' : 'bg-red-500/20 text-red-600'}">
+                            ${m.aktif ? 'ON' : 'OFF'}
+                          </button>
+                        ` : '<span class="text-[10px] font-bold text-emerald-600 px-1">Utama</span>'}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- 3. PENGATURAN TINGKATAN SABUK & TARIF UKT -->
+              <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">🥋 Pengaturan Tingkatan Sabuk & Tarif UKT</h2>
+                    <p class="text-xs text-slate-500 dark:text-emerald-200/70">Tambah atau edit nama sabuk dan biaya UKT tiap tingkatan.</p>
                   </div>
-                `).join('')}
+                  <button onclick="tambahTingkatan()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Sabuk</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  ${tingkatanSabuk.map((sabuk, index) => `
+                    <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
+                      <div class="flex items-center justify-between mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold green-gradient text-white">Tingkat ${index + 1}</span>
+                        <div class="flex gap-1.5">
+                          <button onclick="editTingkatan(${index})" class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-bold cursor-pointer">✏️ Edit</button>
+                          <button onclick="hapusTingkatan(${index})" class="px-2 py-1 rounded-lg bg-red-500/20 text-red-600 text-xs font-bold cursor-pointer">🗑️</button>
+                        </div>
+                      </div>
+                      <h3 class="font-bold text-sm text-emerald-950 dark:text-white">${sabuk.nama}</h3>
+                      <p class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Biaya UKT: Rp ${sabuk.biaya.toLocaleString('id-ID')}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- 4. TOMBOL LOGOUT ADMIN -->
+              <div class="stagger-panel flex justify-end">
+                <button onclick="handleLogout()" class="px-6 py-3 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs shadow-lg cursor-pointer">
+                  🚪 Keluar / Logout dari Admin
+                </button>
               </div>
             </div>
-          </div>
-        `;
+          `;
+        }
       }
 
-      jalankanAnimasiPanel(main);
+      jalankanAnimasiMasukPanel(main);
     }
 
-    // ==================== FUNGSI AKSI PENEMPATAN & PENUGASAN PELATIH ====================
+    // ==================== FUNGSI AKSI KHUSUS ADMIN ====================
     function tambahPenugasanPelatih() {
+      if (!isUserAdmin()) return;
       const tempat = prompt('Nama Tempat Latihan (Ranting / Sekolah / Pesantren / Lapangan):');
       if (!tempat) return;
-      const kategoriTempat = prompt('Jenis Tempat (misal: Ranting Cabang, Sekolah / Madrasah, Pondok Pesantren, Padepokan):', 'Ranting Cabang') || 'Tempat Latihan';
+      const kategoriTempat = prompt('Jenis Tempat:', 'Ranting Cabang') || 'Tempat Latihan';
       const alamat = prompt('Alamat Lokasi Latihan:', 'Karawang') || 'Karawang';
-      const pelatihUtama = prompt('Nama Pelatih Utama yang Ditugaskan:', 'Kang Ahmad Fauzi') || '-';
-      const asistenPelatih = prompt('Nama Asisten Pelatih (pisahkan dengan koma jika lebih dari 1, atau kosongkan jika belum ada):', '') || 'Belum Ditugaskan';
+      const pelatihUtama = prompt('Nama Pelatih Utama:', 'Kang Ahmad Fauzi') || '-';
+      const asistenPelatih = prompt('Nama Asisten Pelatih (kosongkan jika belum ada):', '') || 'Belum Ditugaskan';
       const jadwal = prompt('Hari & Jam Latihan:', 'Sabtu • 16.00 - 18.00 WIB') || 'Sesuai Jadwal';
       const status = asistenPelatih.toLowerCase().includes('belum') ? 'Butuh Asisten' : 'Aktif Bertugas';
 
-      dataPenugasanPelatih.unshift({
-        id: Date.now(),
-        tempat,
-        kategoriTempat,
-        alamat,
-        pelatihUtama,
-        asistenPelatih,
-        jadwal,
-        status
-      });
+      dataPenugasanPelatih.unshift({ id: Date.now(), tempat, kategoriTempat, alamat, pelatihUtama, asistenPelatih, jadwal, status });
       simpanSemuaData();
       renderPage('penugasan_pelatih');
     }
 
     function editPenugasanPelatih(idx) {
+      if (!isUserAdmin()) return;
       const item = dataPenugasanPelatih[idx];
       if (!item) return;
       const tempat = prompt('Edit Nama Tempat Latihan:', item.tempat);
       if (tempat === null) return;
-      const pelatihUtama = prompt('Edit / Ganti Pelatih Utama:', item.pelatihUtama) ?? item.pelatihUtama;
-      const asistenPelatih = prompt('Edit / Tugaskan Asisten Pelatih:', item.asistenPelatih) ?? item.asistenPelatih;
-      const jadwal = prompt('Edit Hari & Jam Latihan:', item.jadwal) ?? item.jadwal;
-
       item.tempat = tempat.trim() || item.tempat;
-      item.pelatihUtama = pelatihUtama.trim() || '-';
-      item.asistenPelatih = asistenPelatih.trim() || 'Belum Ditugaskan';
-      item.jadwal = jadwal.trim() || item.jadwal;
+      item.pelatihUtama = prompt('Edit Pelatih Utama:', item.pelatihUtama) ?? item.pelatihUtama;
+      item.asistenPelatih = prompt('Edit Asisten Pelatih:', item.asistenPelatih) ?? item.asistenPelatih;
+      item.jadwal = prompt('Edit Jadwal Latihan:', item.jadwal) ?? item.jadwal;
       item.status = item.asistenPelatih.toLowerCase().includes('belum') ? 'Butuh Asisten' : 'Aktif Bertugas';
-
       simpanSemuaData();
       renderPage('penugasan_pelatih');
     }
 
     function hapusPenugasanPelatih(idx) {
+      if (!isUserAdmin()) return;
       if (confirm(`Hapus penugasan pelatih di "${dataPenugasanPelatih[idx].tempat}"?`)) {
         dataPenugasanPelatih.splice(idx, 1);
         simpanSemuaData();
@@ -1550,40 +1935,15 @@
       }
     }
 
-    // ==================== FUNGSI TAMBAH & EDIT MODUL LAINNYA ====================
     function toggleModulAktif(idx) {
+      if (!isUserAdmin()) return;
       menus[idx].aktif = !menus[idx].aktif;
       renderSidebar();
       renderPage('pengaturan');
     }
 
-    function tambahBarisPresensi() {
-      const nama = prompt('Masukkan Nama Lengkap Anggota:');
-      if (!nama) return;
-      const ranting = prompt('Masukkan Nama Ranting:', 'Sukatani Pusat') || 'Sukatani Pusat';
-      dataPresensi.push({
-        no: dataPresensi.length + 1,
-        nia: `PN-2026-00${dataPresensi.length + 1}`,
-        nama, ranting, sabuk: 'Polos (Tanpa Sabuk)',
-        tanggal: '2026-12-12', status: 'Hadir', catatan: '-',
-        pelatih: 'Kang Ahmad Fauzi', statusUkt: 'Belum Bayar', aktif: true
-      });
-      simpanSemuaData();
-      renderPage(activeMenu);
-    }
-
-    function ubahSabukAnggota(idx) {
-      const daftar = tingkatanSabuk.map((s, i) => `${i + 1}. ${s.nama}`).join('\n');
-      const pilih = prompt(`Pilih nomor tingkatan sabuk baru untuk ${dataPresensi[idx].nama}:\n${daftar}`);
-      const nomor = Number(pilih) - 1;
-      if (tingkatanSabuk[nomor]) {
-        dataPresensi[idx].sabuk = tingkatanSabuk[nomor].nama;
-        simpanSemuaData();
-        renderPage('anggota');
-      }
-    }
-
     function tambahMandat() {
+      if (!isUserAdmin()) return;
       const nama = prompt('Nama Penerima Mandat:');
       if (!nama) return;
       const jabatan = prompt('Jabatan Mandat:', 'Ketua Ranting') || 'Ketua Ranting';
@@ -1593,7 +1953,29 @@
       renderPage('mandat');
     }
 
+    function editMandat(idx) {
+      if (!isUserAdmin()) return;
+      const m = dataMandat[idx];
+      const nama = prompt('Edit Nama Penerima Mandat:', m.nama);
+      if (nama === null) return;
+      m.nama = nama.trim() || m.nama;
+      m.jabatan = prompt('Edit Jabatan:', m.jabatan) ?? m.jabatan;
+      m.ranting = prompt('Edit Wilayah Ranting:', m.ranting) ?? m.ranting;
+      simpanSemuaData();
+      renderPage('mandat');
+    }
+
+    function hapusMandat(idx) {
+      if (!isUserAdmin()) return;
+      if (confirm(`Hapus SK Mandat atas nama "${dataMandat[idx].nama}"?`)) {
+        dataMandat.splice(idx, 1);
+        simpanSemuaData();
+        renderPage('mandat');
+      }
+    }
+
     function tambahKegiatan() {
+      if (!isUserAdmin()) return;
       const judul = prompt('Nama Kegiatan:');
       if (!judul) return;
       const tanggal = prompt('Tanggal Pelaksanaan:', '25 Des 2026') || '25 Des 2026';
@@ -1604,6 +1986,7 @@
     }
 
     function tambahMateriGlobal() {
+      if (!isUserAdmin()) return;
       const daftar = tingkatanSabuk.map((s, i) => `${i + 1}. ${s.nama}`).join('\n');
       const pilih = prompt(`Pilih nomor tingkatan sabuk untuk menambah materi:\n${daftar}`);
       const idx = Number(pilih) - 1;
@@ -1611,7 +1994,8 @@
     }
 
     function tambahBabPdf() {
-      const bab = prompt('Judul Bab (misal: Bab 3: Jurus Senjata):');
+      if (!isUserAdmin()) return;
+      const bab = prompt('Judul Bab:');
       if (!bab) return;
       const judul = prompt('Nama File PDF:', 'Materi_Jurus_Baru.pdf') || 'Materi.pdf';
       const isiPdf = prompt('Isi / Ringkasan Dokumen PDF:', 'Materi teknik jurus lengkap.') || '-';
@@ -1621,6 +2005,7 @@
     }
 
     function editPdfMateri(idx) {
+      if (!isUserAdmin()) return;
       const baru = prompt(`Edit Isi Dokumen PDF (${dataBankMateri[idx].judul}):`, dataBankMateri[idx].isiPdf);
       if (baru !== null && baru.trim() !== '') {
         dataBankMateri[idx].isiPdf = baru.trim();
@@ -1630,28 +2015,31 @@
     }
 
     function tambahTransaksiKas() {
+      if (!isUserAdmin()) return;
       const keterangan = prompt('Keterangan Transaksi Kas:');
       if (!keterangan) return;
       const jenis = confirm('Klik OK jika PEMASUKAN, klik Cancel jika PENGELUARAN') ? 'Masuk' : 'Keluar';
       const nominal = Number(prompt('Nominal (Rp):', '100000')) || 0;
-      dataKas.unshift({ tanggal: '12 Des 2026', keterangan, jenis, nominal });
+      dataKas.unshift({ tanggal: '13 Des 2026', keterangan, jenis, nominal });
       simpanSemuaData();
       renderPage('kas');
     }
 
     function simpanPengumuman(e) {
       e.preventDefault();
+      if (!isUserAdmin()) return;
       const judul = document.getElementById('pengumuman-judul').value.trim();
       const kategori = document.getElementById('pengumuman-kategori').value;
       const isi = document.getElementById('pengumuman-isi').value.trim();
       const pinned = document.getElementById('pengumuman-pin').checked;
       if (!judul || !isi) return;
-      daftarPengumuman.unshift({ id: Date.now(), judul, kategori, isi, penulis: currentUser.username, tanggal: '12 Des 2026 • Baru saja', pinned });
+      daftarPengumuman.unshift({ id: Date.now(), judul, kategori, isi, penulis: currentUser.nama, tanggal: '13 Des 2026 • Baru saja', pinned });
       simpanSemuaData();
       renderPage('pengumuman');
     }
 
     function hapusPengumuman(id) {
+      if (!isUserAdmin()) return;
       if (confirm('Hapus pengumuman ini?')) {
         daftarPengumuman = daftarPengumuman.filter(p => p.id !== id);
         simpanSemuaData();
@@ -1665,12 +2053,13 @@
       const teks = input.value.trim();
       if (!teks) return;
       const jam = new Date().toTimeString().slice(0, 5);
-      dataChat[activeChatRoom].push({ id: Date.now(), pengirim: currentUser.username, role: currentUser.role, teks, waktu: jam });
+      dataChat[activeChatRoom].push({ id: Date.now(), pengirim: currentUser.nama, role: currentUser.role, teks, waktu: jam });
       simpanSemuaData();
       renderPage('chat');
     }
 
     function tambahArsip() {
+      if (!isUserAdmin()) return;
       const nama = prompt('Nama Dokumen Arsip:');
       if (!nama) return;
       const kategori = prompt('Kategori Arsip:', 'Surat Keputusan') || 'Umum';
@@ -1680,6 +2069,7 @@
     }
 
     function tambahPelatihan() {
+      if (!isUserAdmin()) return;
       const nama = prompt('Nama Program Pelatihan / Kaderisasi:');
       if (!nama) return;
       const tanggal = prompt('Tanggal Pelaksanaan:', '15 Jan 2027') || '15 Jan 2027';
@@ -1689,6 +2079,7 @@
     }
 
     function daftarPesertaUkt() {
+      if (!isUserAdmin()) return;
       const nama = prompt('Nama Peserta UKT:');
       if (!nama) return;
       const targetSabuk = prompt('Target Tingkatan Sabuk:', 'Hijau, Badge Putih') || 'Hijau, Badge Putih';
@@ -1703,6 +2094,7 @@
     }
 
     function editDataPesertaUkt(idx) {
+      if (!isUserAdmin()) return;
       const u = dataPendaftaranUkt[idx];
       u.nik = prompt('Edit NIK (Opsional):', u.nik) ?? u.nik;
       u.telp = prompt('Edit No. Telepon (Opsional):', u.telp) ?? u.telp;
@@ -1712,6 +2104,7 @@
     }
 
     function bayarCicilanUkt(idx) {
+      if (!isUserAdmin()) return;
       const nominal = Number(prompt('Masukkan nominal cicilan pembayaran (Rp):', '50000')) || 0;
       dataPendaftaranUkt[idx].terbayar += nominal;
       simpanSemuaData();
@@ -1719,6 +2112,7 @@
     }
 
     function tambahPrestasi() {
+      if (!isUserAdmin()) return;
       const atlet = prompt('Nama Atlet Peraih Prestasi:');
       if (!atlet) return;
       const kejuaraan = prompt('Nama Kejuaraan:', 'Kejuaraan Pencak Silat Nasional') || 'Kejuaraan';
@@ -1730,6 +2124,7 @@
     }
 
     function tambahKesehatan() {
+      if (!isUserAdmin()) return;
       const jenis = prompt('Jenis Cedera / Kondisi Medis:');
       if (!jenis) return;
       const penanganan = prompt('Langkah Penanganan Pertolongan Pertama (P3K):') || '-';
@@ -1739,7 +2134,8 @@
     }
 
     function tambahLaporan() {
-      const periode = prompt('Periode Laporan (misal: Januari 2027):', 'Desember 2026') || 'Desember 2026';
+      if (!isUserAdmin()) return;
+      const periode = prompt('Periode Laporan:', 'Desember 2026') || 'Desember 2026';
       const judul = prompt('Judul Laporan:');
       if (!judul) return;
       const ringkasan = prompt('Ringkasan Hasil / Evaluasi:') || '-';
@@ -1749,6 +2145,7 @@
     }
 
     function tambahMitra() {
+      if (!isUserAdmin()) return;
       const nama = prompt('Nama Instansi / Mitra:');
       if (!nama) return;
       const jenis = prompt('Bentuk Kerjasama:', 'Ekstrakurikuler Silat') || 'Mitra';
@@ -1759,6 +2156,7 @@
     }
 
     function tambahRanting() {
+      if (!isUserAdmin()) return;
       const nama = prompt('Nama Ranting Baru:');
       if (!nama) return;
       const alamat = prompt('Alamat Lokasi Latihan:', 'Karawang') || 'Karawang';
@@ -1770,6 +2168,7 @@
     }
 
     function editTingkatan(idx) {
+      if (!isUserAdmin()) return;
       const item = tingkatanSabuk[idx];
       const namaBaru = prompt('Edit Nama Tingkatan Sabuk:', item.nama);
       if (namaBaru === null) return;
@@ -1781,6 +2180,7 @@
     }
 
     function tambahTingkatan() {
+      if (!isUserAdmin()) return;
       const nama = prompt('Masukkan Nama Tingkatan Sabuk Baru:');
       if (!nama) return;
       const biaya = Number(prompt('Masukkan Biaya UKT (Rp):', '100000')) || 0;
@@ -1790,6 +2190,7 @@
     }
 
     function hapusTingkatan(idx) {
+      if (!isUserAdmin()) return;
       if (confirm(`Hapus tingkatan "${tingkatanSabuk[idx].nama}"?`)) {
         tingkatanSabuk.splice(idx, 1);
         simpanSemuaData();
@@ -1798,6 +2199,7 @@
     }
 
     function tambahMateri(sabukIdx) {
+      if (!isUserAdmin()) return;
       const materiBaru = prompt('Masukkan Nama Materi Ujian Baru:');
       if (materiBaru && materiBaru.trim() !== '') {
         tingkatanSabuk[sabukIdx].materi.push(materiBaru.trim());
@@ -1807,6 +2209,7 @@
     }
 
     function hapusMateri(sabukIdx, materiIdx) {
+      if (!isUserAdmin()) return;
       tingkatanSabuk[sabukIdx].materi.splice(materiIdx, 1);
       simpanSemuaData();
       renderPage(activeMenu);
