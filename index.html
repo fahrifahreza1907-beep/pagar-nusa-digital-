@@ -6,6 +6,13 @@
   <title>Pagar Nusa Digital</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Vanta.js (Three.js), Rough Notation, & Lottie -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.waves.min.js"></script>
+  <script src="https://unpkg.com/rough-notation/lib/rough-notation.iife.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -108,14 +115,6 @@
       pointer-events: none;
     }
 
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-16px) scale(1.05); }
-    }
-    .orb-float {
-      animation: floatSlow 7s ease-in-out infinite;
-    }
-
     @keyframes panelRiseUp {
       0% {
         opacity: 0;
@@ -177,11 +176,9 @@
 </head>
 <body class="min-h-screen bg-modern-light dark:bg-modern-dark text-slate-800 dark:text-emerald-50 transition-colors duration-500 overflow-x-hidden pb-20 lg:pb-0">
 
-  <!-- ==================== 1. HALAMAN LOGIN ==================== -->
-  <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-[#02170e] via-[#063722] to-[#0f5c38]">
-    <div class="orb-float absolute w-72 h-72 bg-emerald-400/25 rounded-full blur-3xl top-8 left-6 pointer-events-none"></div>
-    <div class="orb-float absolute w-80 h-80 bg-lime-400/15 rounded-full blur-3xl bottom-8 right-6 pointer-events-none" style="animation-delay: 2.5s;"></div>
-    <div id="login-card-container" class="relative w-full max-w-md p-7 sm:p-9 rounded-[2rem] glass-panel bg-emerald-950/55 border border-emerald-300/25 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.65)] text-white stagger-panel"></div>
+  <!-- ==================== 1. HALAMAN LOGIN (DENGAN VANTA.JS WAVES & LOTTIE) ==================== -->
+  <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#02170e]">
+    <div id="login-card-container" class="relative z-10 w-full max-w-md p-7 sm:p-9 rounded-[2rem] glass-panel bg-emerald-950/65 border border-emerald-300/30 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.75)] text-white stagger-panel"></div>
   </div>
 
   <!-- ==================== 2. MODAL PANDUAN CARA KERJA MODUL ==================== -->
@@ -244,6 +241,7 @@
             <label class="block font-bold text-emerald-900 dark:text-emerald-200 mb-1">Peran / Jabatan:</label>
             <select id="edit-person-peran" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-[#03180f] border border-emerald-500/30 font-bold">
               <option value="Anggota / Siswa">Anggota / Siswa</option>
+              <option value="Dewan Harian">Dewan Harian</option>
               <option value="Pengurus">Pengurus</option>
               <option value="Pelatih">Pelatih</option>
               <option value="Asisten Pelatih">Asisten Pelatih</option>
@@ -291,9 +289,11 @@
           <label class="block font-bold text-emerald-900 dark:text-emerald-200 mb-1">Hak Akses / Peran Akun:</label>
           <select id="edit-user-acc-role" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#03180f] border border-emerald-500/30 font-bold">
             <option value="Admin">Admin (Akses Penuh Edit & Hapus Semua Menu)</option>
-            <option value="Pelatih">Pelatih / Asisten Pelatih (Hanya Lihat & Chat)</option>
-            <option value="Bendahara">Bendahara (Hanya Lihat & Chat)</option>
-            <option value="Anggota">Anggota / Siswa (Hanya Lihat & Chat)</option>
+            <option value="Dewan Harian">Dewan Harian (Akses Grup Umum & Grup Pengurus)</option>
+            <option value="Pelatih">Pelatih (Akses Grup Umum & Grup Pelatih)</option>
+            <option value="Asisten Pelatih">Asisten Pelatih (Akses Grup Umum & Grup Pelatih)</option>
+            <option value="Bendahara">Bendahara (Akses Grup Umum)</option>
+            <option value="Anggota">Anggota / Siswa (Akses Grup Umum)</option>
           </select>
         </div>
         <div class="pt-3 flex items-center justify-end gap-2 border-t border-emerald-500/20">
@@ -344,7 +344,7 @@
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
-          <button onclick="sinkronManualSekarang()" title="Segarkan Data dari Cloud" class="px-2.5 py-2 rounded-2xl glass-panel bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-bold active:scale-95 transition cursor-pointer">
+          <button onclick="sinkronManualSekarang()" title="Segarkan Data dari Server Cloud" class="px-2.5 py-2 rounded-2xl glass-panel bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-bold active:scale-95 transition cursor-pointer">
             🔄
           </button>
           <button onclick="toggleDarkMode()" class="px-3 py-2 rounded-2xl glass-panel bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition cursor-pointer">
@@ -371,9 +371,9 @@
         <span class="text-base leading-none mb-0.5">👥</span>
         <span>Personel</span>
       </button>
-      <button onclick="selectMenu('kas')" data-bnav="kas" class="bnav-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[10px] font-bold transition-all cursor-pointer">
-        <span class="text-base leading-none mb-0.5">💰</span>
-        <span>Kas</span>
+      <button onclick="selectMenu('chat')" data-bnav="chat" class="bnav-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[10px] font-bold transition-all cursor-pointer">
+        <span class="text-base leading-none mb-0.5">💬</span>
+        <span>Chat</span>
       </button>
       <button onclick="toggleSidebar(true)" class="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[10px] font-bold text-emerald-800 dark:text-emerald-200 active:scale-90 transition cursor-pointer">
         <span class="text-base leading-none mb-0.5">☰</span>
@@ -382,11 +382,12 @@
     </nav>
   </div>
 
-  <!-- ==================== SCRIPT LOGIKA LENGKAP (TERHUBUNG FIREBASE CLOUD) ==================== -->
+  <!-- ==================== SCRIPT LOGIKA LENGKAP ==================== -->
   <script>
     const BASE_APP_URL = 'https://fahrifahreza1907-beep.github.io/pagar-nusa-digital-/';
     const DEFAULT_FIREBASE_URL = 'https://pagar-nusa-32d50-default-rtdb.asia-southeast1.firebasedatabase.app';
 
+    // Daftar 16 Menu Aktif (Bank Materi, Arsip Dokumen, Kerjasama & Mitra, Pertolongan Pertama telah dihapus)
     const menus = [
       { id: 'dashboard', icon: '🏠', label: 'Dashboard', aktif: true },
       { id: 'presensi', icon: '📋', label: 'Presensi ✨', aktif: true },
@@ -395,22 +396,19 @@
       { id: 'mandat', icon: '📜', label: 'Pengangkatan Mandat', aktif: true },
       { id: 'kegiatan', icon: '📅', label: 'Kegiatan', aktif: true },
       { id: 'materi', icon: '📖', label: 'Materi Silat', aktif: true },
-      { id: 'bank_materi', icon: '📂', label: 'Bank Materi', aktif: true },
       { id: 'kas', icon: '💰', label: 'Kas & Iuran', aktif: true },
       { id: 'pengumuman', icon: '📢', label: 'Pengumuman Resmi', aktif: true },
       { id: 'chat', icon: '💬', label: 'Grup Chat', aktif: true },
-      { id: 'arsip', icon: '🗂️', label: 'Arsip Dokumen', aktif: true },
       { id: 'pelatihan', icon: '🎓', label: 'Pelatihan & Pengkaderan', aktif: true },
       { id: 'ukt', icon: '📝', label: 'Ujian Kenaikan Tingkat', aktif: true },
       { id: 'prestasi', icon: '🏆', label: 'Prestasi & Perlombaan', aktif: true },
-      { id: 'kesehatan', icon: '🩹', label: 'Pertolongan Pertama', aktif: true },
       { id: 'laporan', icon: '📊', label: 'Laporan', aktif: true },
-      { id: 'mitra', icon: '🤝', label: 'Kerjasama & Mitra', aktif: true },
       { id: 'peta', icon: '📍', label: 'Peta Ranting', aktif: true },
       { id: 'pengaturan', icon: '⚙️', label: 'Pengaturan', aktif: true },
     ];
 
     let firebaseDbUrl = localStorage.getItem('pn_v2_firebase_url') || DEFAULT_FIREBASE_URL;
+    let vantaEffect = null;
 
     let daftarAkunPengguna = JSON.parse(localStorage.getItem('pn_v2_accounts')) || [
       { id: 1, nama: 'Admin Pusat Pagar Nusa', username: 'admin', password: '123', role: 'Admin' }
@@ -424,24 +422,20 @@
     const panduanModul = {
       dashboard: { judul: 'Cara Kerja Dashboard', langkah: ['1. Admin dapat mengedit kata-kata pembuka (Assalamu\'alaikum / sambutan) di kartu paling atas.', '2. Pantau statistik dan cari profil personel yang sudah diinput.'] },
       presensi: { judul: 'Cara Kerja Presensi', langkah: ['1. Admin menginput data personel terlebih dahulu, lalu mengelola status kehadiran (Hadir/Sakit/Izin/Alfa) di tabel presensi.'] },
-      anggota: { judul: 'Cara Kerja Database Personel', langkah: ['1. Admin mengisi data Anggota, Siswa, Pengurus, Pelatih, & Asisten Pelatih dari awal melalui tombol + Tambah Personel.'] },
+      anggota: { judul: 'Cara Kerja Database Personel', langkah: ['1. Admin mengisi data Anggota, Siswa, Dewan Harian, Pengurus, Pelatih, & Asisten Pelatih dari awal melalui tombol + Tambah Personel.'] },
       penugasan_pelatih: { judul: 'Cara Kerja Penugasan Pelatih', langkah: ['1. Admin menambahkan lokasi latihan beserta Pelatih Utama dan Asisten Pelatih yang bertugas.'] },
       mandat: { judul: 'Cara Kerja Pengangkatan Mandat', langkah: ['1. Admin menerbitkan, mengedit, atau menghapus SK Mandat pengurus dan pelatih.'] },
       kegiatan: { judul: 'Cara Kerja Kegiatan', langkah: ['1. Admin menambahkan jadwal latihan, bakti sosial, dan kejuaraan dari awal.'] },
       materi: { judul: 'Cara Kerja Materi Silat', langkah: ['1. Admin mengatur kurikulum materi teknik per tingkatan sabuk.'] },
-      bank_materi: { judul: 'Cara Kerja Bank Materi (PDF)', langkah: ['1. Admin menambah Bab PDF baru atau mengedit isi dokumen PDF jurus.'] },
       kas: { judul: 'Cara Kerja Kas & Iuran', langkah: ['1. Admin mencatat setiap pemasukan dan pengeluaran kas organisasi mulai dari Rp 0.'] },
       pengumuman: { judul: 'Cara Kerja Pengumuman Resmi', langkah: ['1. Admin mempublikasikan pengumuman resmi dan menyematkannya di bagian atas.'] },
-      chat: { judul: 'Cara Kerja Grup Chat', langkah: ['1. Seluruh pengguna terdaftar dapat berdiskusi pada saluran ruang obrolan.'] },
-      arsip: { judul: 'Cara Kerja Arsip Dokumen', langkah: ['1. Admin menambahkan arsip dokumen AD/ART, proposal, dan surat penting.'] },
+      chat: { judul: 'Cara Kerja Grup Chat', langkah: ['1. Grup Umum: Semua akun terdaftar dapat mengirim pesan.', '2. Grup Pelatih: Hanya Admin, Pelatih, dan Asisten Pelatih yang dapat mengirim pesan.', '3. Grup Pengurus: Hanya Admin dan Dewan Harian yang dapat mengirim pesan.', '4. Admin dapat menghapus semua pesan, dan setiap pengguna dapat menghapus pesannya sendiri.'] },
       pelatihan: { judul: 'Cara Kerja Pelatihan & Pengkaderan', langkah: ['1. Admin menambahkan jadwal Diklat Pelatih dan Penataran Wasit Juri.'] },
       ukt: { judul: 'Cara Kerja UKT', langkah: ['1. Admin mengelola pendaftaran peserta UKT, cicilan pembayaran, dan kurikulum materi ujian.'] },
       prestasi: { judul: 'Cara Kerja Prestasi & Perlombaan', langkah: ['1. Admin mencatat perolehan medali kejuaraan atlet Pagar Nusa.'] },
-      kesehatan: { judul: 'Cara Kerja Pertolongan Pertama', langkah: ['1. Admin mengelola SOP penanganan cedera P3K untuk panduan di lapangan.'] },
       laporan: { judul: 'Cara Kerja Laporan', langkah: ['1. Admin menambahkan catatan evaluasi laporan bulanan dan mencetak laporan terpadu.'] },
-      mitra: { judul: 'Cara Kerja Kerjasama & Mitra', langkah: ['1. Admin menambahkan instansi mitra baru beserta status MoU.'] },
       peta: { judul: 'Cara Kerja Peta Ranting', langkah: ['1. Admin menambahkan lokasi ranting baru lengkap dengan alamat dan link Google Maps.'] },
-      pengaturan: { judul: 'Cara Kerja Pengaturan', langkah: ['1. Setiap akun baru yang dibuat Admin langsung tersimpan ke Firebase Cloud dan bisa dipakai login di seluruh HP anggota.'] }
+      pengaturan: { judul: 'Cara Kerja Pengaturan', langkah: ['1. Setiap akun baru yang dibuat Admin langsung tersimpan otomatis ke server Firebase Cloud dan bisa dipakai login di seluruh HP anggota.'] }
     };
 
     let tingkatanSabuk = JSON.parse(localStorage.getItem('pn_v2_sabuk')) || [
@@ -459,18 +453,14 @@
     let dataPenugasanPelatih = JSON.parse(localStorage.getItem('pn_v2_penugasan_pelatih')) || [];
     let dataMandat = JSON.parse(localStorage.getItem('pn_v2_mandat')) || [];
     let dataKegiatan = JSON.parse(localStorage.getItem('pn_v2_kegiatan')) || [];
-    let dataBankMateri = JSON.parse(localStorage.getItem('pn_v2_bank_materi')) || [];
     let dataKas = JSON.parse(localStorage.getItem('pn_v2_kas')) || [];
     let daftarPengumuman = JSON.parse(localStorage.getItem('pn_v2_pengumuman')) || [];
     let activeChatRoom = 'umum';
     let dataChat = JSON.parse(localStorage.getItem('pn_v2_chats')) || { umum: [], pelatih: [], pengurus: [] };
-    let dataArsip = JSON.parse(localStorage.getItem('pn_v2_arsip')) || [];
     let dataPelatihan = JSON.parse(localStorage.getItem('pn_v2_pelatihan')) || [];
     let dataPendaftaranUkt = JSON.parse(localStorage.getItem('pn_v2_ukt')) || [];
     let dataPrestasi = JSON.parse(localStorage.getItem('pn_v2_prestasi')) || [];
-    let dataKesehatan = JSON.parse(localStorage.getItem('pn_v2_kesehatan')) || [];
     let dataLaporanCatatan = JSON.parse(localStorage.getItem('pn_v2_laporan')) || [];
-    let dataMitra = JSON.parse(localStorage.getItem('pn_v2_mitra')) || [];
     let dataRanting = JSON.parse(localStorage.getItem('pn_v2_ranting')) || [];
 
     let activeMenu = 'dashboard';
@@ -483,6 +473,116 @@
 
     function isUserAdmin() {
       return currentUser && currentUser.role === 'Admin';
+    }
+
+    // ==================== INISIALISASI VANTA.JS, LOTTIE & ROUGH NOTATION ====================
+    function initVantaLogin() {
+      const el = document.getElementById('login-screen');
+      if (!el || typeof VANTA === 'undefined') return;
+      if (vantaEffect) {
+        vantaEffect.destroy();
+        vantaEffect = null;
+      }
+      vantaEffect = VANTA.WAVES({
+        el: '#login-screen',
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        scale: 1.00,
+        scaleMobile: 1.00,
+        color: 0x052e1c,
+        shininess: 38.00,
+        waveHeight: 16.00,
+        waveSpeed: 0.85,
+        zoom: 0.92
+      });
+    }
+
+    function destroyVantaLogin() {
+      if (vantaEffect) {
+        vantaEffect.destroy();
+        vantaEffect = null;
+      }
+    }
+
+    function renderLottiePulse(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container || typeof lottie === 'undefined') return;
+      container.innerHTML = '';
+      // Animasi vektor Lottie geometris hijau zamrud
+      const lottieJson = {
+        v: "5.7.4",
+        fr: 30,
+        ip: 0,
+        op: 60,
+        w: 100,
+        h: 100,
+        nm: "PN Pulse",
+        ddd: 0,
+        assets: [],
+        layers: [
+          {
+            ddd: 0,
+            ind: 1,
+            ty: 4,
+            nm: "RingOuter",
+            sr: 1,
+            ks: {
+              o: { a: 1, k: [{ t: 0, s: [90] }, { t: 30, s: [25] }, { t: 60, s: [90] }] },
+              r: { a: 1, k: [{ t: 0, s: [0] }, { t: 60, s: [180] }] },
+              p: { a: 0, k: [50, 50, 0] },
+              a: { a: 0, k: [0, 0, 0] },
+              s: { a: 1, k: [{ t: 0, s: [85, 85, 100] }, { t: 30, s: [108, 108, 100] }, { t: 60, s: [85, 85, 100] }] }
+            },
+            shapes: [
+              { ty: "el", p: { a: 0, k: [0, 0] }, s: { a: 0, k: [76, 76] } },
+              { ty: "st", c: { a: 0, k: [0.29, 0.87, 0.5, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 4 }, lc: 2, d: [{ n: "d", nm: "dash", v: { a: 0, k: 14 } }, { n: "g", nm: "gap", v: { a: 0, k: 8 } }] }
+            ]
+          },
+          {
+            ddd: 0,
+            ind: 2,
+            ty: 4,
+            nm: "CoreStar",
+            sr: 1,
+            ks: {
+              o: { a: 0, k: 100 },
+              r: { a: 1, k: [{ t: 0, s: [0] }, { t: 60, s: [-90] }] },
+              p: { a: 0, k: [50, 50, 0] },
+              a: { a: 0, k: [0, 0, 0] },
+              s: { a: 0, k: [100, 100, 100] }
+            },
+            shapes: [
+              { ty: "sr", sy: 1, pt: { a: 0, k: 8 }, p: { a: 0, k: [0, 0] }, r: { a: 0, k: 0 }, ir: { a: 0, k: 14 }, is: { a: 0, k: 0 }, or: { a: 0, k: 24 }, os: { a: 0, k: 0 } },
+              { ty: "fl", c: { a: 0, k: [0.52, 0.94, 0.67, 1] }, o: { a: 0, k: 95 } }
+            ]
+          }
+        ]
+      };
+      lottie.loadAnimation({
+        container,
+        renderer: 'svg',
+        loop: true,
+        autoplay: true,
+        animationData: lottieJson
+      });
+    }
+
+    function applyRoughNotation(elementId, type = 'underline', color = '#4ade80') {
+      const el = document.getElementById(elementId);
+      if (!el || typeof RoughNotation === 'undefined') return;
+      setTimeout(() => {
+        const annotation = RoughNotation.annotate(el, {
+          type,
+          color,
+          strokeWidth: 2.5,
+          padding: 3,
+          animationDuration: 900
+        });
+        annotation.show();
+      }, 350);
     }
 
     // ==================== ENCODE & DECODE PAKET AKUN ANTAR PERANGKAT ====================
@@ -507,7 +607,7 @@
       }
     }
 
-    // ==================== SINKRONISASI CLOUD FIREBASE ====================
+    // ==================== SINKRONISASI CLOUD FIREBASE OTOMATIS ====================
     function getCleanFirebaseEndpoint() {
       const url = (firebaseDbUrl || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, '');
       return `${url}/pagar_nusa_state.json`;
@@ -522,10 +622,10 @@
         : 'ml-1.5 px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300';
     }
 
-    async function tarikDataDariCloud() {
+    async function tarikDataDariCloud(silent = false) {
       const endpoint = getCleanFirebaseEndpoint();
       try {
-        updateStatusCloudBadge('🔄 Menyinkronkan...', true);
+        if (!silent) updateStatusCloudBadge('🔄 Menyinkronkan...', true);
         const res = await fetch(`${endpoint}?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) {
           updateStatusCloudBadge('⚠️ Offline Lokal', false);
@@ -533,9 +633,8 @@
         }
         const cloud = await res.json();
         if (!cloud) {
-          // Database cloud masih kosong (pertama kali), unggah data awal Admin
           await dorongDataKeCloud();
-          updateStatusCloudBadge('☁️ Cloud Terhubung', true);
+          updateStatusCloudBadge('☁️ Tersinkron Server', true);
           return true;
         }
 
@@ -546,21 +645,23 @@
         if (Array.isArray(cloud.penugasan)) dataPenugasanPelatih = cloud.penugasan;
         if (Array.isArray(cloud.mandat)) dataMandat = cloud.mandat;
         if (Array.isArray(cloud.kegiatan)) dataKegiatan = cloud.kegiatan;
-        if (Array.isArray(cloud.bankMateri)) dataBankMateri = cloud.bankMateri;
         if (Array.isArray(cloud.kas)) dataKas = cloud.kas;
         if (Array.isArray(cloud.pengumuman)) daftarPengumuman = cloud.pengumuman;
-        if (cloud.chats) dataChat = cloud.chats;
-        if (Array.isArray(cloud.arsip)) dataArsip = cloud.arsip;
+        if (cloud.chats) {
+          dataChat = {
+            umum: Array.isArray(cloud.chats.umum) ? cloud.chats.umum : [],
+            pelatih: Array.isArray(cloud.chats.pelatih) ? cloud.chats.pelatih : [],
+            pengurus: Array.isArray(cloud.chats.pengurus) ? cloud.chats.pengurus : []
+          };
+        }
         if (Array.isArray(cloud.pelatihan)) dataPelatihan = cloud.pelatihan;
         if (Array.isArray(cloud.ukt)) dataPendaftaranUkt = cloud.ukt;
         if (Array.isArray(cloud.prestasi)) dataPrestasi = cloud.prestasi;
-        if (Array.isArray(cloud.kesehatan)) dataKesehatan = cloud.kesehatan;
         if (Array.isArray(cloud.laporan)) dataLaporanCatatan = cloud.laporan;
-        if (Array.isArray(cloud.mitra)) dataMitra = cloud.mitra;
         if (Array.isArray(cloud.ranting)) dataRanting = cloud.ranting;
 
         simpanKeLocalStorageSaja();
-        updateStatusCloudBadge('☁️ Cloud Terhubung', true);
+        updateStatusCloudBadge('☁️ Tersinkron Server', true);
         return true;
       } catch (e) {
         updateStatusCloudBadge('⚠️ Offline Lokal', false);
@@ -571,7 +672,7 @@
     async function dorongDataKeCloud() {
       const endpoint = getCleanFirebaseEndpoint();
       try {
-        updateStatusCloudBadge('⬆️ Menyimpan...', true);
+        updateStatusCloudBadge('⬆️ Menyimpan ke Server...', true);
         const res = await fetch(endpoint, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
@@ -583,29 +684,25 @@
             penugasan: dataPenugasanPelatih,
             mandat: dataMandat,
             kegiatan: dataKegiatan,
-            bankMateri: dataBankMateri,
             kas: dataKas,
             pengumuman: daftarPengumuman,
             chats: dataChat,
-            arsip: dataArsip,
             pelatihan: dataPelatihan,
             ukt: dataPendaftaranUkt,
             prestasi: dataPrestasi,
-            kesehatan: dataKesehatan,
             laporan: dataLaporanCatatan,
-            mitra: dataMitra,
             ranting: dataRanting,
             updatedAt: Date.now()
           })
         });
         if (res.ok) {
-          updateStatusCloudBadge('☁️ Tersimpan di Cloud', true);
+          updateStatusCloudBadge('☁️ Tersimpan Otomatis', true);
           return true;
         }
-        updateStatusCloudBadge('⚠️ Gagal Simpan Cloud', false);
+        updateStatusCloudBadge('⚠️ Gagal Simpan Server', false);
         return false;
       } catch (e) {
-        updateStatusCloudBadge('⚠️ Gagal Simpan Cloud', false);
+        updateStatusCloudBadge('⚠️ Gagal Simpan Server', false);
         return false;
       }
     }
@@ -619,17 +716,13 @@
       localStorage.setItem('pn_v2_penugasan_pelatih', JSON.stringify(dataPenugasanPelatih));
       localStorage.setItem('pn_v2_mandat', JSON.stringify(dataMandat));
       localStorage.setItem('pn_v2_kegiatan', JSON.stringify(dataKegiatan));
-      localStorage.setItem('pn_v2_bank_materi', JSON.stringify(dataBankMateri));
       localStorage.setItem('pn_v2_kas', JSON.stringify(dataKas));
       localStorage.setItem('pn_v2_pengumuman', JSON.stringify(daftarPengumuman));
       localStorage.setItem('pn_v2_chats', JSON.stringify(dataChat));
-      localStorage.setItem('pn_v2_arsip', JSON.stringify(dataArsip));
       localStorage.setItem('pn_v2_pelatihan', JSON.stringify(dataPelatihan));
       localStorage.setItem('pn_v2_ukt', JSON.stringify(dataPendaftaranUkt));
       localStorage.setItem('pn_v2_prestasi', JSON.stringify(dataPrestasi));
-      localStorage.setItem('pn_v2_kesehatan', JSON.stringify(dataKesehatan));
       localStorage.setItem('pn_v2_laporan', JSON.stringify(dataLaporanCatatan));
-      localStorage.setItem('pn_v2_mitra', JSON.stringify(dataMitra));
       localStorage.setItem('pn_v2_ranting', JSON.stringify(dataRanting));
     }
 
@@ -642,11 +735,25 @@
       const ok = await tarikDataDariCloud();
       renderPage(activeMenu);
       if (ok) {
-        alert('✅ Data terbaru berhasil ditarik dari Firebase Cloud!');
+        alert('✅ Seluruh data terbaru berhasil disinkronkan dari Server Cloud!');
       } else {
-        alert('⚠️ Gagal terhubung ke Firebase Cloud. Periksa koneksi internet Anda.');
+        alert('⚠️ Gagal terhubung ke server. Periksa koneksi internet Anda.');
       }
     }
+
+    // Sinkronisasi latar belakang otomatis setiap 12 detik agar pesan & data menu selalu terbaru
+    setInterval(async () => {
+      if (!document.getElementById('app-screen').classList.contains('hidden')) {
+        const beforeChatLen = (dataChat[activeChatRoom] || []).length;
+        await tarikDataDariCloud(true);
+        if (activeMenu === 'chat') {
+          const afterChatLen = (dataChat[activeChatRoom] || []).length;
+          if (beforeChatLen !== afterChatLen) {
+            renderPage('chat');
+          }
+        }
+      }
+    }, 12000);
 
     // ==================== INISIALISASI SAAT HALAMAN DIBUKA ====================
     window.onload = async () => {
@@ -663,10 +770,8 @@
         }
       }
 
-      // Tarik data terbaru dari Firebase Cloud terlebih dahulu agar semua HP sinkron
       await tarikDataDariCloud();
 
-      // Jika link WhatsApp membawa tiket akun baru dari Admin, daftarkan & sinkronkan ke cloud
       if (inviteToken) {
         const akunBaru = decodePayloadUnicode(inviteToken);
         if (akunBaru && akunBaru.username && akunBaru.password) {
@@ -761,9 +866,9 @@
 
       const berhasil = await dorongDataKeCloud();
       if (berhasil) {
-        alert('✅ Berhasil terhubung dan menyimpan data ke Firebase Cloud! Semua HP anggota otomatis tersinkron.');
+        alert('✅ Seluruh data menu berhasil disinkronkan ke Server Firebase Cloud!');
       } else {
-        alert('⚠️ Gagal menyambung ke Firebase. Pastikan Rules di Firebase sudah ".read": true dan ".write": true.');
+        alert('⚠️ Gagal menyambung ke server. Periksa koneksi internet Anda.');
       }
       renderPage('pengaturan');
     }
@@ -862,12 +967,14 @@
 
     // ==================== LOGIN & LOGOUT ====================
     function renderLoginScreen() {
+      initVantaLogin();
       const container = document.getElementById('login-card-container');
       container.innerHTML = `
-        <div class="text-center mb-7">
+        <div class="text-center mb-6">
+          <div id="lottie-login-badge" class="w-16 h-16 mx-auto mb-2"></div>
           <span class="inline-block px-3 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 mb-2">Pencak Silat Nahdlatul Ulama</span>
-          <h1 class="text-2xl font-extrabold tracking-wide">PAGAR NUSA DIGITAL</h1>
-          <p class="text-xs text-emerald-200/80 mt-1">Silakan Login Menggunakan Akun Terdaftar</p>
+          <h1 class="text-2xl font-extrabold tracking-wide"><span id="rn-login-title">PAGAR NUSA DIGITAL</span></h1>
+          <p class="text-xs text-emerald-200/80 mt-1.5">Silakan Login Menggunakan Akun Terdaftar</p>
         </div>
         ${notifAktivasiAkun ? `
           <div class="mb-4 p-3 rounded-2xl bg-emerald-500/25 border border-emerald-300/40 text-xs font-bold text-emerald-100 text-center">
@@ -893,6 +1000,8 @@
         if (u) u.value = '';
         if (p) p.value = '';
       }, 60);
+      renderLottiePulse('lottie-login-badge');
+      applyRoughNotation('rn-login-title', 'underline', '#4ade80');
       jalankanAnimasiMasukPanel(document.getElementById('login-screen'));
     }
 
@@ -903,7 +1012,7 @@
       const errorBox = document.getElementById('login-error-msg');
       const btnSubmit = document.getElementById('btn-login-submit');
 
-      btnSubmit.innerText = 'MEMERIKSA AKUN DI CLOUD...';
+      btnSubmit.innerText = 'MEMERIKSA AKUN DI SERVER...';
       btnSubmit.disabled = true;
       await tarikDataDariCloud();
       btnSubmit.innerText = 'MASUK KE SISTEM ➤';
@@ -922,6 +1031,7 @@
       errorBox.classList.add('hidden');
       const loginScreen = document.getElementById('login-screen');
       jalankanAnimasiKeluarPanel(loginScreen, () => {
+        destroyVantaLogin();
         currentUser = {
           id: akunCocok.id,
           nama: akunCocok.nama,
@@ -1099,7 +1209,7 @@
         daftarAkunPengguna[idx].role = role;
       }
 
-      btnSimpan.innerText = '⏳ Menyimpan ke Cloud...';
+      btnSimpan.innerText = '⏳ Menyimpan ke Server...';
       btnSimpan.disabled = true;
       await simpanSemuaData();
       btnSimpan.innerText = '💾 Simpan Akun';
@@ -1322,7 +1432,22 @@
       jalankanAnimasiMasukPanel(container);
     }
 
-    // ==================== RENDER SEMUA 20 MODUL ====================
+    // ==================== HAK AKSES GRUP CHAT ====================
+    function bolehAksesRuangChat(roomId) {
+      const role = (currentUser && currentUser.role) || 'Anggota';
+      if (roomId === 'umum') {
+        return true; // Semua akun bisa chat di Grup Umum
+      }
+      if (roomId === 'pelatih') {
+        return ['Admin', 'Pelatih', 'Asisten Pelatih'].includes(role);
+      }
+      if (roomId === 'pengurus') {
+        return ['Admin', 'Dewan Harian'].includes(role);
+      }
+      return false;
+    }
+
+    // ==================== RENDER SEMUA 16 MODUL ====================
     function renderPage(id) {
       const main = document.getElementById('main-content');
       const admin = isUserAdmin();
@@ -1334,12 +1459,15 @@
             <div class="stagger-panel relative overflow-hidden rounded-[2rem] green-gradient p-5 sm:p-7 text-white shadow-xl">
               <div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
               <div class="relative z-10 flex flex-wrap items-start justify-between gap-4">
-                <div class="max-w-2xl">
-                  <span class="inline-block px-3 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white/20 backdrop-blur-xs mb-2">
-                    ${admin ? '🛡️ Mode Kontrol Admin' : `👤 ${currentUser.nama} (${currentUser.role})`}
-                  </span>
-                  <h2 class="text-lg sm:text-2xl font-extrabold leading-tight">${dashboardWelcome.salam}</h2>
-                  <p class="text-xs sm:text-sm text-emerald-100/95 mt-1.5 leading-relaxed">${dashboardWelcome.pesan}</p>
+                <div class="flex items-start gap-3.5 max-w-2xl">
+                  <div id="lottie-dash-badge" class="w-12 h-12 shrink-0 hidden sm:block"></div>
+                  <div>
+                    <span class="inline-block px-3 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white/20 backdrop-blur-xs mb-2">
+                      ${admin ? '🛡️ Mode Kontrol Admin' : `👤 ${currentUser.nama} (${currentUser.role})`}
+                    </span>
+                    <h2 class="text-lg sm:text-2xl font-extrabold leading-tight"><span id="rn-welcome-salam">${dashboardWelcome.salam}</span></h2>
+                    <p class="text-xs sm:text-sm text-emerald-100/95 mt-2 leading-relaxed">${dashboardWelcome.pesan}</p>
+                  </div>
                 </div>
                 <div class="flex flex-wrap gap-2">
                   ${admin ? `
@@ -1387,13 +1515,15 @@
               </div>
               <div class="relative mb-4">
                 <span class="absolute inset-y-0 left-4 flex items-center text-emerald-600">🔎</span>
-                <input type="text" id="input-cari-dashboard" value="${kataKunciPencarian}" oninput="cariNamaDashboard(this.value)" placeholder="Ketik nama, NIA, peran (Siswa/Pengurus/Pelatih), atau ranting..." class="w-full pl-11 pr-20 py-3.5 rounded-2xl bg-white dark:bg-[#03180f] text-slate-900 dark:text-white text-sm font-medium border border-emerald-500/30 shadow-inner" />
+                <input type="text" id="input-cari-dashboard" value="${kataKunciPencarian}" oninput="cariNamaDashboard(this.value)" placeholder="Ketik nama, NIA, peran (Siswa/Dewan Harian/Pelatih), atau ranting..." class="w-full pl-11 pr-20 py-3.5 rounded-2xl bg-white dark:bg-[#03180f] text-slate-900 dark:text-white text-sm font-medium border border-emerald-500/30 shadow-inner" />
                 <button onclick="document.getElementById('input-cari-dashboard').value=''; cariNamaDashboard('');" class="absolute inset-y-2 right-2 px-3 rounded-xl bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 text-xs font-bold cursor-pointer">Reset</button>
               </div>
               <div id="hasil-pencarian-dashboard"></div>
             </div>
           </div>
         `;
+        renderLottiePulse('lottie-dash-badge');
+        applyRoughNotation('rn-welcome-salam', 'underline', '#a7f3d0');
         renderHasilPencarianDashboard();
 
       } else if (id === 'presensi') {
@@ -1455,12 +1585,12 @@
         `;
 
       } else if (id === 'anggota') {
-        const kategoriList = ['Semua', 'Anggota / Siswa', 'Pengurus', 'Pelatih', 'Asisten Pelatih'];
+        const kategoriList = ['Semua', 'Anggota / Siswa', 'Dewan Harian', 'Pengurus', 'Pelatih', 'Asisten Pelatih'];
         const filteredData = dataPresensi.map((item, originalIndex) => ({ ...item, originalIndex }))
           .filter(item => filterPeranAnggota === 'Semua' || (item.peran || 'Anggota / Siswa') === filterPeranAnggota);
 
         main.innerHTML = `
-          ${renderBannerCaraKerja('anggota', admin ? 'Mode Admin: Tambah, edit profil/peran/sabuk, atau hapus Anggota, Siswa, Pengurus, Pelatih, & Asisten Pelatih.' : 'Daftar resmi Anggota, Siswa, Pengurus, Pelatih, dan Asisten Pelatih.')}
+          ${renderBannerCaraKerja('anggota', admin ? 'Mode Admin: Tambah, edit profil/peran/sabuk, atau hapus Anggota, Siswa, Dewan Harian, Pengurus, Pelatih, & Asisten Pelatih.' : 'Daftar resmi Anggota, Siswa, Dewan Harian, Pengurus, Pelatih, dan Asisten Pelatih.')}
           <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -1650,35 +1780,6 @@
           </div>
         `;
 
-      } else if (id === 'bank_materi') {
-        main.innerHTML = `
-          ${renderBannerCaraKerja('bank_materi', admin ? 'Admin dapat menambah Bab PDF baru atau mengedit isi dokumen PDF.' : 'Kumpulan modul panduan jurus per Bab.')}
-          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">📂 Bank Materi Jurus (Bab & PDF)</h2>
-              ${admin ? `<button onclick="tambahBabPdf()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Bab PDF</button>` : ''}
-            </div>
-            ${dataBankMateri.length === 0 ? `<div class="p-6 text-center rounded-2xl bg-white/40 dark:bg-emerald-900/20 border border-dashed border-emerald-500/30 text-xs font-bold">Belum ada Bab PDF di Bank Materi.</div>` : `
-              <div class="space-y-3">
-                ${dataBankMateri.map((b, idx) => `
-                  <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <div>
-                        <span class="text-[10px] font-extrabold uppercase text-emerald-700 dark:text-emerald-300">${b.bab}</span>
-                        <h3 class="font-extrabold text-sm text-emerald-950 dark:text-white">📄 ${b.judul}</h3>
-                      </div>
-                      ${admin ? `<button onclick="editPdfMateri(${idx})" class="px-3 py-1.5 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">✏️ Edit Isi PDF</button>` : ''}
-                    </div>
-                    <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-slate-700 dark:text-emerald-100/90 leading-relaxed">
-                      ${b.isiPdf}
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            `}
-          </div>
-        `;
-
       } else if (id === 'kas') {
         const totalMasuk = dataKas.filter(k => k.jenis === 'Masuk').reduce((a, b) => a + b.nominal, 0);
         const totalKeluar = dataKas.filter(k => k.jenis === 'Keluar').reduce((a, b) => a + b.nominal, 0);
@@ -1774,64 +1875,69 @@
       } else if (id === 'chat') {
         const pesanList = dataChat[activeChatRoom] || [];
         const ruangList = [
-          { id: 'umum', label: '🌐 Grup Umum' },
-          { id: 'pelatih', label: '🥋 Grup Pelatih' },
-          { id: 'pengurus', label: '🛡️ Grup Pengurus' }
+          { id: 'umum', label: '🌐 Grup Umum', ket: 'Semua Anggota & Pengurus' },
+          { id: 'pelatih', label: '🥋 Grup Pelatih', ket: 'Khusus Admin, Pelatih & Asisten Pelatih' },
+          { id: 'pengurus', label: '🛡️ Grup Pengurus', ket: 'Khusus Admin & Dewan Harian' }
         ];
+        const punyaAksesRuang = bolehAksesRuangChat(activeChatRoom);
+        const infoRuangAktif = ruangList.find(r => r.id === activeChatRoom);
+
         main.innerHTML = `
-          ${renderBannerCaraKerja('chat', 'Pilih saluran ruang obrolan di atas, ketik pesan di bawah, dan tekan Kirim.')}
-          <div class="stagger-panel glass-panel bg-white/85 dark:bg-emerald-950/60 border border-emerald-500/25 rounded-3xl shadow-xl flex flex-col h-[65vh] overflow-hidden">
-            <div class="p-3 border-b border-emerald-500/20 bg-white/50 dark:bg-emerald-900/30 flex gap-1.5 overflow-x-auto">
-              ${ruangList.map(r => `
-                <button onclick="activeChatRoom='${r.id}'; renderPage('chat')" class="px-3.5 py-1.5 rounded-2xl text-xs font-bold whitespace-nowrap cursor-pointer transition ${activeChatRoom === r.id ? 'green-gradient text-white shadow' : 'bg-emerald-500/15 text-emerald-900 dark:text-emerald-200'}">${r.label}</button>
-              `).join('')}
+          ${renderBannerCaraKerja('chat', 'Grup Umum: Semua bisa chat • Grup Pelatih: Admin, Pelatih & Asisten Pelatih • Grup Pengurus: Admin & Dewan Harian.')}
+          <div class="stagger-panel glass-panel bg-white/85 dark:bg-emerald-950/60 border border-emerald-500/25 rounded-3xl shadow-xl flex flex-col h-[68vh] overflow-hidden">
+            <div class="p-3 border-b border-emerald-500/20 bg-white/50 dark:bg-emerald-900/30 flex items-center justify-between gap-2">
+              <div class="flex gap-1.5 overflow-x-auto">
+                ${ruangList.map(r => `
+                  <button onclick="activeChatRoom='${r.id}'; renderPage('chat')" class="px-3.5 py-1.5 rounded-2xl text-xs font-bold whitespace-nowrap cursor-pointer transition ${activeChatRoom === r.id ? 'green-gradient text-white shadow' : 'bg-emerald-500/15 text-emerald-900 dark:text-emerald-200'}">${r.label}</button>
+                `).join('')}
+              </div>
+              <span class="hidden sm:inline-block text-[10px] font-bold px-2.5 py-1 rounded-xl bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 shrink-0">${infoRuangAktif.ket}</span>
             </div>
-            <div id="chat-messages-box" class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-2.5">
-              ${pesanList.length === 0 ? `<div class="h-full flex items-center justify-center text-xs text-slate-500 dark:text-emerald-200/70">Belum ada pesan di ruang obrolan ini. Mulai percakapan di bawah.</div>` : pesanList.map(msg => {
-                const isMe = msg.pengirim === currentUser.nama;
-                return `
-                  <div class="stagger-panel flex flex-col ${isMe ? 'items-end' : 'items-start'}">
-                    <span class="text-[10px] font-bold text-emerald-900 dark:text-emerald-200 mb-0.5 px-1">${msg.pengirim} (${msg.role})</span>
-                    <div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl text-xs shadow-sm ${isMe ? 'green-gradient text-white rounded-br-xs' : 'bg-white dark:bg-emerald-900/70 border border-emerald-500/20 rounded-bl-xs'}">
-                      <p>${msg.teks}</p>
-                      <span class="block text-[9px] opacity-75 text-right mt-1">${msg.waktu}</span>
+
+            ${!punyaAksesRuang ? `
+              <div class="flex-1 flex flex-col items-center justify-center p-6 text-center space-y-2.5">
+                <div class="w-14 h-14 rounded-3xl bg-amber-500/20 flex items-center justify-center text-2xl">🔒</div>
+                <h3 class="font-extrabold text-sm sm:text-base text-emerald-950 dark:text-white">Akses Ruang Obrolan Terbatas</h3>
+                <p class="text-xs text-slate-600 dark:text-emerald-200/80 max-w-md">
+                  Ruang <strong>${infoRuangAktif.label}</strong> hanya dapat diakses oleh <strong>${infoRuangAktif.ket.replace('Khusus ', '')}</strong>.
+                  Peran akun Anda saat ini adalah <strong>${currentUser.role}</strong>.
+                </p>
+                <button onclick="activeChatRoom='umum'; renderPage('chat')" class="mt-2 px-4 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">
+                  Kembali ke 🌐 Grup Umum
+                </button>
+              </div>
+            ` : `
+              <div id="chat-messages-box" class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3">
+                ${pesanList.length === 0 ? `<div class="h-full flex items-center justify-center text-xs text-slate-500 dark:text-emerald-200/70">Belum ada pesan di ${infoRuangAktif.label}. Mulai percakapan di bawah.</div>` : pesanList.map((msg, msgIdx) => {
+                  const isMe = (msg.username && currentUser.username && msg.username.toLowerCase() === currentUser.username.toLowerCase()) || msg.pengirim === currentUser.nama;
+                  const bolehHapus = admin || isMe;
+                  return `
+                    <div class="stagger-panel flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+                      <div class="flex items-center gap-1.5 mb-0.5 px-1">
+                        <span class="text-[10px] font-bold text-emerald-900 dark:text-emerald-200">${msg.pengirim} (${msg.role})</span>
+                        ${bolehHapus ? `
+                          <button onclick="hapusPesanChat('${activeChatRoom}', ${msg.id}, ${msgIdx})" title="${admin && !isMe ? 'Hapus pesan ini (Admin)' : 'Hapus pesan saya'}" class="text-[10px] px-1.5 py-0.5 rounded-md bg-red-500/15 hover:bg-red-500/30 text-red-600 dark:text-red-300 font-bold cursor-pointer transition">
+                            🗑️ Hapus
+                          </button>
+                        ` : ''}
+                      </div>
+                      <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl text-xs shadow-sm ${isMe ? 'green-gradient text-white rounded-br-xs' : 'bg-white dark:bg-emerald-900/70 border border-emerald-500/20 rounded-bl-xs'}">
+                        <p class="break-words leading-relaxed">${msg.teks}</p>
+                        <span class="block text-[9px] opacity-75 text-right mt-1">${msg.waktu}</span>
+                      </div>
                     </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-            <form onsubmit="kirimPesanChat(event)" class="p-2.5 border-t border-emerald-500/20 bg-white/70 dark:bg-[#03180f]/85 flex gap-2">
-              <input type="text" id="input-pesan-chat" autocomplete="off" placeholder="Tulis pesan..." class="flex-1 px-4 py-2.5 rounded-2xl bg-white dark:bg-emerald-950 text-xs border border-emerald-500/30" />
-              <button type="submit" class="px-4 py-2.5 rounded-2xl green-gradient-btn text-white text-xs font-bold cursor-pointer">Kirim ➤</button>
-            </form>
+                  `;
+                }).join('')}
+              </div>
+              <form onsubmit="kirimPesanChat(event)" class="p-2.5 border-t border-emerald-500/20 bg-white/70 dark:bg-[#03180f]/85 flex gap-2">
+                <input type="text" id="input-pesan-chat" autocomplete="off" placeholder="Tulis pesan di ${infoRuangAktif.label}..." class="flex-1 px-4 py-2.5 rounded-2xl bg-white dark:bg-emerald-950 text-xs border border-emerald-500/30" />
+                <button type="submit" id="btn-kirim-chat" class="px-4 py-2.5 rounded-2xl green-gradient-btn text-white text-xs font-bold cursor-pointer">Kirim ➤</button>
+              </form>
+            `}
           </div>
         `;
         const chatBox = document.getElementById('chat-messages-box');
         if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-
-      } else if (id === 'arsip') {
-        main.innerHTML = `
-          ${renderBannerCaraKerja('arsip', admin ? 'Admin dapat menambahkan dokumen arsip organisasi baru.' : 'Daftar arsip resmi AD/ART dan surat organisasi.')}
-          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">🗂️ Arsip Dokumen Organisasi</h2>
-              ${admin ? `<button onclick="tambahArsip()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Arsip</button>` : ''}
-            </div>
-            ${dataArsip.length === 0 ? `<div class="p-6 text-center rounded-2xl bg-white/40 dark:bg-emerald-900/20 border border-dashed border-emerald-500/30 text-xs font-bold">Belum ada dokumen arsip.</div>` : `
-              <div class="space-y-2.5">
-                ${dataArsip.map(a => `
-                  <div class="stagger-panel glass-card p-4 rounded-2xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25 flex items-center justify-between">
-                    <div>
-                      <span class="text-[10px] font-bold text-emerald-600">${a.kode} • ${a.kategori} (${a.tahun})</span>
-                      <h3 class="font-bold text-sm text-emerald-950 dark:text-white">${a.nama}</h3>
-                    </div>
-                    <span class="px-3 py-1 rounded-xl bg-emerald-500/15 text-xs font-bold">📄 Tersimpan</span>
-                  </div>
-                `).join('')}
-              </div>
-            `}
-          </div>
-        `;
 
       } else if (id === 'pelatihan') {
         main.innerHTML = `
@@ -1938,27 +2044,6 @@
           </div>
         `;
 
-      } else if (id === 'kesehatan') {
-        main.innerHTML = `
-          ${renderBannerCaraKerja('kesehatan', admin ? 'Admin dapat menambahkan SOP Pertolongan Pertama (P3K) baru.' : 'Panduan penanganan cedera silat di lapangan.')}
-          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">🩹 Panduan Pertolongan Pertama (P3K Silat)</h2>
-              ${admin ? `<button onclick="tambahKesehatan()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah SOP P3K</button>` : ''}
-            </div>
-            ${dataKesehatan.length === 0 ? `<div class="p-6 text-center rounded-2xl bg-white/40 dark:bg-emerald-900/20 border border-dashed border-emerald-500/30 text-xs font-bold">Belum ada SOP Pertolongan Pertama.</div>` : `
-              <div class="space-y-3">
-                ${dataKesehatan.map(k => `
-                  <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
-                    <h3 class="font-extrabold text-sm text-red-600 dark:text-red-300">🚑 ${k.jenis}</h3>
-                    <p class="text-xs text-slate-700 dark:text-emerald-100/85 mt-1 leading-relaxed">${k.penanganan}</p>
-                  </div>
-                `).join('')}
-              </div>
-            `}
-          </div>
-        `;
-
       } else if (id === 'laporan') {
         main.innerHTML = `
           ${renderBannerCaraKerja('laporan', admin ? 'Admin dapat menambahkan catatan evaluasi laporan dan mencetak laporan.' : 'Rekapitulasi laporan terpadu organisasi.')}
@@ -1995,29 +2080,6 @@
                     <span class="text-[10px] font-bold text-emerald-600">${l.periode}</span>
                     <h3 class="font-extrabold text-sm text-emerald-950 dark:text-white">${l.judul}</h3>
                     <p class="text-xs text-slate-600 dark:text-emerald-100/80 mt-1">${l.ringkasan}</p>
-                  </div>
-                `).join('')}
-              </div>
-            `}
-          </div>
-        `;
-
-      } else if (id === 'mitra') {
-        main.innerHTML = `
-          ${renderBannerCaraKerja('mitra', admin ? 'Admin dapat menambahkan instansi mitra baru.' : 'Daftar lembaga dan instansi mitra perguruan.')}
-          <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">🤝 Kerjasama & Mitra Perguruan</h2>
-              ${admin ? `<button onclick="tambahMitra()" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">+ Tambah Mitra</button>` : ''}
-            </div>
-            ${dataMitra.length === 0 ? `<div class="p-6 text-center rounded-2xl bg-white/40 dark:bg-emerald-900/20 border border-dashed border-emerald-500/30 text-xs font-bold">Belum ada data kerjasama mitra.</div>` : `
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                ${dataMitra.map(m => `
-                  <div class="stagger-panel glass-card p-4 rounded-3xl bg-white/85 dark:bg-emerald-900/35 border border-emerald-500/25">
-                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-green-500/20 text-green-700 dark:text-green-300">${m.status}</span>
-                    <h3 class="font-extrabold text-sm mt-1.5 text-emerald-950 dark:text-white">${m.nama}</h3>
-                    <p class="text-xs text-emerald-700 dark:text-emerald-300">${m.jenis}</p>
-                    <p class="text-[11px] text-slate-500 mt-1">📞 Kontak: ${m.kontak}</p>
                   </div>
                 `).join('')}
               </div>
@@ -2075,14 +2137,14 @@
           `;
         } else {
           main.innerHTML = `
-            ${renderBannerCaraKerja('pengaturan', 'Setiap akun baru yang Anda buat otomatis tersinkron ke Firebase Cloud sehingga langsung bisa dipakai login di HP anggota.')}
+            ${renderBannerCaraKerja('pengaturan', 'Setiap akun dan perubahan data menu otomatis tersimpan ke server Firebase Cloud.')}
             <div class="space-y-6">
               <!-- 1. MANAJEMEN AKUN PENGGUNA + KIRIM TIKET LOGIN KE WA ANGGOTA -->
               <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                   <div>
                     <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">🔐 Manajemen Akun, Username & Kata Sandi Pengguna</h2>
-                    <p class="text-xs text-slate-500 dark:text-emerald-200/70">Akun tersimpan otomatis di Firebase Cloud dan bisa langsung dipakai login di perangkat lain.</p>
+                    <p class="text-xs text-slate-500 dark:text-emerald-200/70">Pilih peran akun (Admin, Dewan Harian, Pelatih, Asisten Pelatih, Bendahara, Anggota).</p>
                   </div>
                   <button onclick="bukaModalAkunUser(-1)" class="px-3.5 py-2 rounded-xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">+ Tambah Pengguna</button>
                 </div>
@@ -2120,16 +2182,16 @@
                 </div>
               </div>
 
-              <!-- 2. SINKRONISASI CLOUD FIREBASE REALTIME DATABASE -->
+              <!-- 2. SINKRONISASI SERVER CLOUD FIREBASE -->
               <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">☁️ Sinkronisasi Database Cloud Firebase</h2>
+                  <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">☁️ Sinkronisasi Otomatis Server Firebase</h2>
                   <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-green-500/20 text-green-700 dark:text-green-300">
-                    ● Terhubung Otomatis
+                    ● Tersimpan Otomatis ke Server
                   </span>
                 </div>
                 <p class="text-xs text-slate-600 dark:text-emerald-200/80 mb-3">
-                  Alamat database Firebase Anda sudah tertanam permanen di aplikasi ini. Klik <strong>Sinkronisasi Sekarang</strong> jika ingin menyegarkan atau mengunggah ulang data ke cloud.
+                  Seluruh data menu dan pesan chat otomatis disimpan ke server Firebase Cloud setiap kali terjadi perubahan.
                 </p>
                 <form onsubmit="simpanKonfigurasiFirebase(event)" class="flex flex-col sm:flex-row gap-2">
                   <input type="url" id="input-firebase-url" value="${firebaseDbUrl}" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#03180f] text-xs font-semibold border border-emerald-500/30" />
@@ -2204,7 +2266,55 @@
       jalankanAnimasiMasukPanel(main);
     }
 
-    // ==================== FUNGSI AKSI KHUSUS ADMIN ====================
+    // ==================== FUNGSI AKSI GRUP CHAT (KIRIM & HAPUS) ====================
+    async function kirimPesanChat(e) {
+      e.preventDefault();
+      if (!bolehAksesRuangChat(activeChatRoom)) return;
+      const input = document.getElementById('input-pesan-chat');
+      const btn = document.getElementById('btn-kirim-chat');
+      const teks = input.value.trim();
+      if (!teks) return;
+
+      btn.disabled = true;
+      await tarikDataDariCloud(true);
+      const jam = new Date().toTimeString().slice(0, 5);
+      if (!Array.isArray(dataChat[activeChatRoom])) dataChat[activeChatRoom] = [];
+      dataChat[activeChatRoom].push({
+        id: Date.now(),
+        username: currentUser.username,
+        pengirim: currentUser.nama,
+        role: currentUser.role,
+        teks,
+        waktu: jam
+      });
+      await simpanSemuaData();
+      btn.disabled = false;
+      renderPage('chat');
+    }
+
+    async function hapusPesanChat(roomId, msgId, fallbackIdx) {
+      if (!bolehAksesRuangChat(roomId)) return;
+      const list = dataChat[roomId] || [];
+      const idx = list.findIndex(m => m.id === msgId);
+      const targetIdx = idx >= 0 ? idx : fallbackIdx;
+      const targetMsg = list[targetIdx];
+      if (!targetMsg) return;
+
+      const isMe = (targetMsg.username && currentUser.username && targetMsg.username.toLowerCase() === currentUser.username.toLowerCase()) || targetMsg.pengirim === currentUser.nama;
+      if (!isUserAdmin() && !isMe) {
+        alert('Anda hanya dapat menghapus pesan Anda sendiri.');
+        return;
+      }
+
+      if (confirm('Hapus pesan ini secara permanen dari server?')) {
+        list.splice(targetIdx, 1);
+        dataChat[roomId] = list;
+        await simpanSemuaData();
+        renderPage('chat');
+      }
+    }
+
+    // ==================== FUNGSI AKSI KHUSUS ADMIN LAINNYA ====================
     async function tambahPenugasanPelatih() {
       if (!isUserAdmin()) return;
       const tempat = prompt('Nama Tempat Latihan (Ranting / Sekolah / Pesantren / Lapangan):');
@@ -2307,27 +2417,6 @@
       if (tingkatanSabuk[idx]) tambahMateri(idx);
     }
 
-    async function tambahBabPdf() {
-      if (!isUserAdmin()) return;
-      const bab = prompt('Judul Bab:');
-      if (!bab) return;
-      const judul = prompt('Nama File PDF:', 'Materi.pdf') || 'Materi.pdf';
-      const isiPdf = prompt('Isi / Ringkasan Dokumen PDF:', '') || '-';
-      dataBankMateri.push({ bab, judul, isiPdf });
-      await simpanSemuaData();
-      renderPage('bank_materi');
-    }
-
-    async function editPdfMateri(idx) {
-      if (!isUserAdmin()) return;
-      const baru = prompt(`Edit Isi Dokumen PDF (${dataBankMateri[idx].judul}):`, dataBankMateri[idx].isiPdf);
-      if (baru !== null && baru.trim() !== '') {
-        dataBankMateri[idx].isiPdf = baru.trim();
-        await simpanSemuaData();
-        renderPage('bank_materi');
-      }
-    }
-
     async function tambahTransaksiKas() {
       if (!isUserAdmin()) return;
       const keterangan = prompt('Keterangan Transaksi Kas:');
@@ -2361,27 +2450,6 @@
         await simpanSemuaData();
         renderPage('pengumuman');
       }
-    }
-
-    async function kirimPesanChat(e) {
-      e.preventDefault();
-      const input = document.getElementById('input-pesan-chat');
-      const teks = input.value.trim();
-      if (!teks) return;
-      const jam = new Date().toTimeString().slice(0, 5);
-      dataChat[activeChatRoom].push({ id: Date.now(), pengirim: currentUser.nama, role: currentUser.role, teks, waktu: jam });
-      await simpanSemuaData();
-      renderPage('chat');
-    }
-
-    async function tambahArsip() {
-      if (!isUserAdmin()) return;
-      const nama = prompt('Nama Dokumen Arsip:');
-      if (!nama) return;
-      const kategori = prompt('Kategori Arsip:', 'Surat Keputusan') || 'Umum';
-      dataArsip.unshift({ kode: `ARS-${String(dataArsip.length + 1).padStart(2, '0')}`, nama, kategori, tahun: '2026' });
-      await simpanSemuaData();
-      renderPage('arsip');
     }
 
     async function tambahPelatihan() {
@@ -2440,16 +2508,6 @@
       renderPage('prestasi');
     }
 
-    async function tambahKesehatan() {
-      if (!isUserAdmin()) return;
-      const jenis = prompt('Jenis Cedera / Kondisi Medis:');
-      if (!jenis) return;
-      const penanganan = prompt('Langkah Penanganan Pertolongan Pertama (P3K):') || '-';
-      dataKesehatan.unshift({ jenis, penanganan });
-      await simpanSemuaData();
-      renderPage('kesehatan');
-    }
-
     async function tambahLaporan() {
       if (!isUserAdmin()) return;
       const periode = prompt('Periode Laporan:', '') || '-';
@@ -2459,17 +2517,6 @@
       dataLaporanCatatan.unshift({ periode, judul, ringkasan });
       await simpanSemuaData();
       renderPage('laporan');
-    }
-
-    async function tambahMitra() {
-      if (!isUserAdmin()) return;
-      const nama = prompt('Nama Instansi / Mitra:');
-      if (!nama) return;
-      const jenis = prompt('Bentuk Kerjasama:', '') || '-';
-      const kontak = prompt('Kontak Penanggung Jawab:', '') || '-';
-      dataMitra.unshift({ nama, jenis, status: 'MoU Aktif', kontak });
-      await simpanSemuaData();
-      renderPage('mitra');
     }
 
     async function tambahRanting() {
