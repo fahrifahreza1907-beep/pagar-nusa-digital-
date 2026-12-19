@@ -185,7 +185,6 @@
       transform: scale(0.94);
     }
 
-    /* Gaya Kertas Catatan Bergaris Halus */
     .note-paper-bg {
       background-image: linear-gradient(to bottom, transparent 95%, rgba(16, 185, 129, 0.14) 96%);
       background-size: 100% 2rem;
@@ -367,9 +366,7 @@
           <button onclick="toggleSidebar(true)" class="lg:hidden w-9 h-9 rounded-xl green-gradient-btn text-white shadow shrink-0 flex items-center justify-center font-bold">☰</button>
           <div id="lottie-header-pulse" class="w-8 h-8 shrink-0 hidden sm:block"></div>
           <div class="min-w-0">
-            <h1 id="page-title" class="font-extrabold text-sm sm:text-base lg:text-lg text-emerald-950 dark:text-white truncate">
-              <span id="rn-page-title">🏠 Dashboard</span>
-            </h1>
+            <h1 id="page-title" class="font-extrabold text-sm sm:text-base lg:text-lg text-emerald-950 dark:text-white truncate">🏠 Dashboard</h1>
             <p class="text-[10px] sm:text-[11px] text-slate-500 dark:text-emerald-300/75 truncate">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1 animate-pulse"></span>
               <span id="user-badge" class="font-bold text-emerald-700 dark:text-emerald-300">-</span>
@@ -422,7 +419,6 @@
     const BASE_APP_URL = 'https://fahrifahreza1907-beep.github.io/pagar-nusa-digital-/';
     const DEFAULT_FIREBASE_URL = 'https://pagar-nusa-32d50-default-rtdb.asia-southeast1.firebasedatabase.app';
 
-    // Daftar Lengkap 20 Menu Sistem
     const menus = [
       { id: 'dashboard', icon: '🏠', label: 'Dashboard', aktif: true },
       { id: 'presensi', icon: '📋', label: 'Presensi ✨', aktif: true },
@@ -492,7 +488,6 @@
       { id: 8, nama: 'Selendang Hijau (Pelatih)', biaya: 0, materi: [] },
     ];
 
-    // State Data Terpadu
     let dataPresensi = JSON.parse(localStorage.getItem('pn_v2_presensi')) || [];
     let dataPenugasanPelatih = JSON.parse(localStorage.getItem('pn_v2_penugasan_pelatih')) || [];
     let dataMandat = JSON.parse(localStorage.getItem('pn_v2_mandat')) || [];
@@ -512,13 +507,7 @@
     let dataMitra = JSON.parse(localStorage.getItem('pn_v2_mitra')) || [];
     let dataRanting = JSON.parse(localStorage.getItem('pn_v2_ranting')) || [];
 
-    // State Tampilan Editor Catatan Penuh
-    let noteEditorState = {
-      aktif: false,
-      modul: 'arsip',
-      index: -1
-    };
-
+    let noteEditorState = { aktif: false, modul: 'arsip', index: -1 };
     let activeMenu = 'dashboard';
     let kataKunciPencarian = '';
     let kataKunciCatatan = '';
@@ -532,7 +521,11 @@
       return currentUser && currentUser.role === 'Admin';
     }
 
-    // ==================== KONEKSI APLIKASI EKSTERNAL PERANGKAT ====================
+    function setHeaderPageTitle(text) {
+      const titleEl = document.getElementById('page-title');
+      if (titleEl) titleEl.textContent = text;
+    }
+
     function bukaKalenderPerangkat(judul, tanggalStr, lokasi = 'Pagar Nusa', deskripsi = 'Agenda Resmi Pagar Nusa Digital') {
       let dtStart = '';
       let dtEnd = '';
@@ -618,7 +611,6 @@
       window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(queryLokasi)}`, '_blank');
     }
 
-    // ==================== KONTROL VANTA.JS & LOTTIE ====================
     function initVantaOnElement(selector, waveSpeed = 0.9) {
       if (typeof VANTA === 'undefined') return null;
       const el = document.querySelector(selector);
@@ -691,7 +683,7 @@
               r: { a: 1, k: [{ t: 0, s: [360] }, { t: 90, s: [0] }] },
               p: { a: 0, k: [50, 50, 0] },
               a: { a: 0, k: [0, 0, 0] },
-              s: { a: 0, k: [82, 82, 100] }
+              s: { a: 1, k: [{ t: 0, s: [82, 82, 100] }] }
             },
             shapes: [
               { ty: "el", p: { a: 0, k: [0, 0] }, s: { a: 0, k: [80, 80] } },
@@ -709,17 +701,6 @@
       });
     }
 
-    function applyRoughNotation() {
-      // Efek garis bawah dinonaktifkan
-    }
-
-    function animateHeaderPageTitle(text) {
-      const titleWrap = document.getElementById('page-title');
-      if (!titleWrap) return;
-      titleWrap.innerHTML = `<span id="rn-page-title">${text}</span>`;
-    }
-
-    // ==================== TRANSISI LANGSUNG TANPA LOADING ====================
     function jalankanAnimasiMasukHalamanUtama(user) {
       const loginScreen = document.getElementById('login-screen');
       const appScreen = document.getElementById('app-screen');
@@ -738,7 +719,6 @@
       appScreen.classList.add('app-entrance-anim');
     }
 
-    // ==================== ENCODE & DECODE PAKET AKUN ANTAR PERANGKAT ====================
     function encodePayloadUnicode(obj) {
       const jsonStr = JSON.stringify(obj);
       const bytes = new TextEncoder().encode(jsonStr);
@@ -760,7 +740,6 @@
       }
     }
 
-    // ==================== SINKRONISASI CLOUD FIREBASE OTOMATIS ====================
     function getCleanFirebaseEndpoint() {
       const url = (firebaseDbUrl || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, '');
       return `${url}/pagar_nusa_state.json`;
@@ -922,7 +901,6 @@
       }
     }, 12000);
 
-    // ==================== INISIALISASI LANGSUNG TANPA LOADING ====================
     window.onload = async () => {
       const urlParams = new URLSearchParams(window.location.search);
       const forceLogin = urlParams.get('login') === '1';
@@ -951,7 +929,6 @@
         renderLoginScreen();
       }
 
-      // Sinkronisasi data cloud berjalan diam-diam di latar belakang
       await tarikDataDariCloud(true);
 
       if (inviteToken) {
@@ -980,7 +957,6 @@
       }
     };
 
-    // ==================== BAGIKAN APLIKASI UMUM KE WHATSAPP ====================
     function bagikanKeWhatsApp() {
       if (window.innerWidth < 1024) toggleSidebar(false);
       const shareUrl = `${BASE_APP_URL}?login=1`;
@@ -992,7 +968,6 @@
       window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(pesanWa)}`, '_blank');
     }
 
-    // ==================== BAGIKAN TIKET LOGIN AKUN SPESIFIK KE WHATSAPP ANGGOTA ====================
     function kirimAkunKeWhatsApp(idx) {
       if (!isUserAdmin()) return;
       const acc = daftarAkunPengguna[idx];
@@ -1021,7 +996,6 @@
       window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(pesanWa)}`, '_blank');
     }
 
-    // ==================== SIMPAN URL FIREBASE CLOUD ====================
     async function simpanKonfigurasiFirebase(e) {
       e.preventDefault();
       if (!isUserAdmin()) return;
@@ -1038,7 +1012,6 @@
       renderPage('pengaturan');
     }
 
-    // ==================== ANIMASI MASUK & KELUAR PANEL HALAMAN ====================
     function jalankanAnimasiMasukPanel(containerElement) {
       if (!containerElement) return;
       const panels = containerElement.querySelectorAll('.stagger-panel');
@@ -1074,7 +1047,6 @@
       }, totalDurasi);
     }
 
-    // ==================== MODAL EDIT KATA PEMBUKA DASHBOARD ====================
     function bukaModalEditWelcome() {
       if (!isUserAdmin()) return;
       document.getElementById('input-welcome-salam').value = dashboardWelcome.salam;
@@ -1100,7 +1072,6 @@
       renderPage('dashboard');
     }
 
-    // ==================== PANDUAN CARA KERJA ====================
     function bukaPanduan(modulId) {
       const info = panduanModul[modulId] || { judul: 'Cara Kerja Modul', langkah: ['Modul ini siap digunakan.'] };
       document.getElementById('panduan-judul').innerText = `❓ ${info.judul}`;
@@ -1130,7 +1101,6 @@
       `;
     }
 
-    // ==================== LOGIN & LOGOUT ====================
     function renderLoginScreen() {
       const loginScreen = document.getElementById('login-screen');
       loginScreen.classList.remove('hidden');
@@ -1153,7 +1123,7 @@
           <div>
             <span class="inline-block px-3 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 mb-2">Pencak Silat Nahdlatul Ulama</span>
           </div>
-          <h1 class="text-2xl font-extrabold tracking-wide"><span id="rn-login-title">PAGAR NUSA DIGITAL</span></h1>
+          <h1 class="text-2xl font-extrabold tracking-wide">PAGAR NUSA DIGITAL</h1>
           <p class="text-xs text-emerald-200/80 mt-1.5">Silakan Login Menggunakan Akun Terdaftar</p>
         </div>
         ${notifAktivasiAkun ? `
@@ -1225,7 +1195,7 @@
       document.getElementById('app-screen').classList.remove('hidden');
       document.getElementById('user-badge').innerText = `${user.nama} (${user.role})`;
       renderLottieRing('lottie-header-pulse');
-      animateHeaderPageTitle('🏠 Dashboard');
+      setHeaderPageTitle('🏠 Dashboard');
     }
 
     function handleLogout() {
@@ -1326,7 +1296,7 @@
       jalankanAnimasiKeluarPanel(main, async () => {
         activeMenu = id;
         const menuObj = menus.find(m => m.id === id);
-        animateHeaderPageTitle(`${menuObj.icon} ${menuObj.label}`);
+        setHeaderPageTitle(`${menuObj.icon} ${menuObj.label}`);
         renderSidebar();
         updateBottomNav();
         await tarikDataDariCloud(true);
@@ -1336,7 +1306,6 @@
       });
     }
 
-    // ==================== SISTEM EDITOR CATATAN TERPADU ====================
     function getKoleksiCatatanByModul(modul) {
       if (modul === 'arsip') return dataArsipDokumen;
       if (modul === 'materi') return dataCatatanMateri;
@@ -1611,7 +1580,6 @@
       `;
     }
 
-    // ==================== MODAL AKUN PENGGUNA (KHUSUS ADMIN) ====================
     function bukaModalAkunUser(idx) {
       if (!isUserAdmin()) return;
       const modal = document.getElementById('edit-user-account-modal');
@@ -1691,7 +1659,6 @@
       }
     }
 
-    // ==================== MODAL EDIT & TAMBAH PERSONEL ====================
     function bukaModalPersonel(idx) {
       if (!isUserAdmin()) return;
       const modal = document.getElementById('edit-person-modal');
@@ -1774,7 +1741,6 @@
       }
     }
 
-    // ==================== PENCARIAN DASHBOARD ====================
     function cariNamaDashboard(keyword) {
       kataKunciPencarian = keyword;
       renderHasilPencarianDashboard();
@@ -1828,7 +1794,6 @@
       jalankanAnimasiMasukPanel(container);
     }
 
-    // ==================== FILTER PENUGASAN PELATIH ====================
     function filterDaftarPenugasan(keyword) {
       filterTempatPelatih = keyword;
       renderDaftarKartuPenugasan();
@@ -1903,7 +1868,6 @@
       jalankanAnimasiMasukPanel(container);
     }
 
-    // ==================== HAK AKSES GRUP CHAT ====================
     function bolehAksesRuangChat(roomId) {
       const role = (currentUser && currentUser.role) || 'Anggota';
       if (roomId === 'umum') return true;
@@ -1912,7 +1876,6 @@
       return false;
     }
 
-    // ==================== RENDER SEMUA 20 MODUL ====================
     function renderPage(id) {
       const main = document.getElementById('main-content');
       const admin = isUserAdmin();
@@ -1930,7 +1893,7 @@
                     <span class="inline-block px-3 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white/20 backdrop-blur-xs mb-2">
                       ${admin ? '🛡️ Mode Kontrol Admin' : `👤 ${currentUser.nama} (${currentUser.role})`}
                     </span>
-                    <h2 class="text-lg sm:text-2xl font-extrabold leading-tight"><span id="rn-welcome-salam">${dashboardWelcome.salam}</span></h2>
+                    <h2 class="text-lg sm:text-2xl font-extrabold leading-tight">${dashboardWelcome.salam}</h2>
                     <p class="text-xs sm:text-sm text-emerald-100/95 mt-2 leading-relaxed">${dashboardWelcome.pesan}</p>
                   </div>
                 </div>
@@ -2777,7 +2740,6 @@
           main.innerHTML = `
             ${renderBannerCaraKerja('pengaturan', 'Setiap akun dan perubahan data menu otomatis tersimpan ke server Firebase Cloud.')}
             <div class="space-y-6">
-              <!-- 1. MANAJEMEN AKUN PENGGUNA -->
               <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                   <div>
@@ -2820,7 +2782,6 @@
                 </div>
               </div>
 
-              <!-- 2. SINKRONISASI SERVER CLOUD FIREBASE -->
               <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">☁️ Sinkronisasi Otomatis Server Firebase</h2>
@@ -2837,7 +2798,6 @@
                 </form>
               </div>
 
-              <!-- 3. PENGATURAN SEMUA 20 MENU MODUL -->
               <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
                 <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300 mb-1">⚙️ Pengaturan Tampilan Semua 20 Menu & Modul</h2>
                 <p class="text-xs text-slate-500 dark:text-emerald-200/70 mb-4">Aktifkan atau nonaktifkan tampilan modul di sidebar, atau klik "Buka" untuk mengedit datanya.</p>
@@ -2864,7 +2824,6 @@
                 </div>
               </div>
 
-              <!-- 4. PENGATURAN TINGKATAN SABUK & TARIF UKT -->
               <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                   <div>
@@ -2890,7 +2849,6 @@
                 </div>
               </div>
 
-              <!-- 5. TOMBOL LOGOUT ADMIN -->
               <div class="stagger-panel flex justify-end">
                 <button onclick="handleLogout()" class="px-6 py-3 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs shadow-lg cursor-pointer">
                   Keluar / Logout dari Admin
@@ -2904,7 +2862,6 @@
       jalankanAnimasiMasukPanel(main);
     }
 
-    // ==================== FUNGSI AKSI GRUP CHAT ====================
     async function kirimPesanChat(e) {
       e.preventDefault();
       if (!bolehAksesRuangChat(activeChatRoom)) return;
@@ -2952,7 +2909,6 @@
       }
     }
 
-    // ==================== FUNGSI AKSI KHUSUS ADMIN LAINNYA ====================
     async function tambahPenugasanPelatih() {
       if (!isUserAdmin()) return;
       const tempat = prompt('Nama Tempat Latihan (Ranting / Sekolah / Pesantren / Lapangan):');
@@ -3332,7 +3288,6 @@
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const card = 'stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl';
 
-    /* 1. TOAST */
     window.toast = function (msg, ok = true) {
       let box = document.getElementById('pn-toast-box');
       if (!box) {
@@ -3351,7 +3306,6 @@
     const _alert = window.alert;
     window.alert = m => (/berhasil|✅|disalin/i.test(m) ? toast(m) : /gagal|⚠️|salah|tidak/i.test(m) ? toast(m, false) : _alert(m));
 
-    /* 2. MODE GELAP TERSIMPAN */
     if (localStorage.getItem('pn_v2_dark') === '1') {
       document.documentElement.classList.add('dark');
       const i = document.getElementById('theme-icon'), t = document.getElementById('theme-text');
@@ -3363,14 +3317,12 @@
       localStorage.setItem('pn_v2_dark', document.documentElement.classList.contains('dark') ? '1' : '0');
     };
 
-    /* 3. TUTUP MODAL DENGAN ESC */
     document.addEventListener('keydown', e => {
       if (e.key !== 'Escape') return;
       ['panduan-modal', 'edit-welcome-modal', 'edit-person-modal', 'edit-user-account-modal', 'pn-search-modal']
         .forEach(id => { const m = document.getElementById(id); if (m && !m.classList.contains('hidden')) { m.classList.add('hidden'); m.classList.remove('flex'); } });
     });
 
-    /* 4. CARI GLOBAL */
     function buildSearchUI() {
       if (document.getElementById('pn-search-fab')) return;
       const fab = document.createElement('button');
@@ -3428,7 +3380,6 @@
       out.innerHTML = n ? html : '<p class="p-3 text-center text-slate-500">Tidak ada hasil.</p>';
     }
 
-    /* 5. BACKUP / RESTORE / CSV */
     const KEYS = {
       accounts: 'daftarAkunPengguna', sabuk: 'tingkatanSabuk', presensi: 'dataPresensi', penugasan: 'dataPenugasanPelatih',
       mandat: 'dataMandat', kegiatan: 'dataKegiatan', arsip: 'dataArsipDokumen', catatanMateri: 'dataCatatanMateri',
@@ -3478,7 +3429,6 @@
       toast('✅ CSV personel berhasil diunduh');
     };
 
-    /* 6. PANEL TAMBAHAN PER HALAMAN */
     function bar(label, val, max, color) {
       const w = max ? Math.round(val / max * 100) : 0;
       return `<div class="text-xs"><div class="flex justify-between mb-0.5"><span class="font-semibold truncate pr-2">${esc(label)}</span><strong>${val}</strong></div>
