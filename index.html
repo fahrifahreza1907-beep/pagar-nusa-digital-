@@ -115,36 +115,6 @@
       pointer-events: none;
     }
 
-    /* Animasi Logo Splash & Hero Entrance */
-    @keyframes logoSplashEnter {
-      0% {
-        opacity: 0;
-        transform: scale(0.55) translateY(25px);
-        filter: drop-shadow(0 0 0px rgba(74, 222, 128, 0));
-      }
-      65% {
-        opacity: 1;
-        transform: scale(1.06) translateY(-4px);
-        filter: drop-shadow(0 18px 36px rgba(74, 222, 128, 0.55));
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-        filter: drop-shadow(0 14px 28px rgba(16, 185, 129, 0.45));
-      }
-    }
-
-    @keyframes logoFloatGlow {
-      0%, 100% {
-        transform: translateY(0px) scale(1);
-        filter: drop-shadow(0 14px 26px rgba(22, 163, 74, 0.45));
-      }
-      50% {
-        transform: translateY(-6px) scale(1.025);
-        filter: drop-shadow(0 22px 38px rgba(74, 222, 128, 0.65));
-      }
-    }
-
     @keyframes mainAppReveal {
       0% {
         opacity: 0;
@@ -156,10 +126,6 @@
         transform: scale(1) translateY(0);
         filter: blur(0px);
       }
-    }
-
-    .logo-splash-anim {
-      animation: logoSplashEnter 1s cubic-bezier(0.22, 1, 0.36, 1) forwards, logoFloatGlow 3.2s ease-in-out 1s infinite;
     }
 
     .app-entrance-anim {
@@ -233,38 +199,6 @@
   </style>
 </head>
 <body class="min-h-screen bg-modern-light dark:bg-modern-dark text-slate-800 dark:text-emerald-50 transition-colors duration-500 overflow-x-hidden pb-20 lg:pb-0">
-
-  <!-- ==================== 0. SPLASH SCREEN LOGO & GERBANG MASUK UTAMA ==================== -->
-  <div id="splash-screen" class="fixed inset-0 z-[60] flex flex-col items-center justify-center p-6 bg-[#02170e] text-white transition-opacity duration-700">
-    <div id="splash-content" class="relative z-10 flex flex-col items-center text-center max-w-sm">
-      <div class="relative flex items-center justify-center mb-5">
-        <div id="lottie-splash-ring" class="absolute w-52 h-52 sm:w-60 sm:h-60 pointer-events-none opacity-90"></div>
-        <img id="splash-logo-img"
-             src="logo-pn.png"
-             onerror="if(this.src.indexOf('1797083089514.jpg')===-1){this.src='1797083089514.jpg';}else{this.style.display='none';document.getElementById('splash-logo-fallback').classList.remove('hidden');}"
-             alt="Logo Pagar Nusa Digital"
-             class="relative z-10 w-36 h-36 sm:w-44 sm:h-44 object-contain rounded-[2rem] logo-splash-anim" />
-        <div id="splash-logo-fallback" class="hidden relative z-10 w-36 h-36 rounded-[2rem] green-gradient border-2 border-amber-300/80 flex flex-col items-center justify-center shadow-2xl logo-splash-anim">
-          <span class="text-4xl">🔱</span>
-          <span class="text-[10px] font-extrabold tracking-widest text-amber-200 mt-1">PAGAR NUSA</span>
-        </div>
-      </div>
-
-      <span class="px-3.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 mb-2">
-        Pencak Silat Nahdlatul Ulama
-      </span>
-      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-wide text-white">
-        <span id="rn-splash-title">PAGAR NUSA DIGITAL</span>
-      </h1>
-      <p id="splash-status-text" class="text-xs text-emerald-200/85 mt-2.5 font-medium">
-        Memuat sistem & menyinkronkan server...
-      </p>
-
-      <div class="w-48 h-1.5 rounded-full bg-emerald-950/90 border border-emerald-400/25 overflow-hidden mt-4">
-        <div id="splash-progress-bar" class="h-full green-gradient transition-all duration-1000 ease-out" style="width: 15%"></div>
-      </div>
-    </div>
-  </div>
 
   <!-- ==================== 1. HALAMAN LOGIN ==================== -->
   <div id="login-screen" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#02170e]">
@@ -514,7 +448,6 @@
     ];
 
     let firebaseDbUrl = localStorage.getItem('pn_v2_firebase_url') || DEFAULT_FIREBASE_URL;
-    let vantaSplashEffect = null;
     let vantaLoginEffect = null;
     let currentHeaderAnnotation = null;
 
@@ -561,7 +494,7 @@
       { id: 8, nama: 'Selendang Hijau (Pelatih)', biaya: 0, materi: [] },
     ];
 
-    // State Data Terpadu (Termasuk Catatan Arsip, Materi Silat, Bank Materi, Kesehatan, & Mitra)
+    // State Data Terpadu
     let dataPresensi = JSON.parse(localStorage.getItem('pn_v2_presensi')) || [];
     let dataPenugasanPelatih = JSON.parse(localStorage.getItem('pn_v2_penugasan_pelatih')) || [];
     let dataMandat = JSON.parse(localStorage.getItem('pn_v2_mandat')) || [];
@@ -581,10 +514,10 @@
     let dataMitra = JSON.parse(localStorage.getItem('pn_v2_mitra')) || [];
     let dataRanting = JSON.parse(localStorage.getItem('pn_v2_ranting')) || [];
 
-    // State Tampilan Editor Catatan Penuh (Untuk Arsip Dokumen, Materi Silat, & Bank Materi)
+    // State Tampilan Editor Catatan Penuh
     let noteEditorState = {
       aktif: false,
-      modul: 'arsip', // 'arsip' | 'materi' | 'bank_materi'
+      modul: 'arsip',
       index: -1
     };
 
@@ -622,7 +555,6 @@
         dtEnd = `${y}${m}${d}T110000`;
       }
 
-      // 1. Unduh file .ics agar otomatis membuka aplikasi Kalender bawaan Android / iOS / PC
       const icsContent = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
@@ -647,7 +579,6 @@
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
 
-      // 2. Juga tawarkan sinkronisasi ke Google Calendar Web/App
       const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(judul)}&dates=${dtStart}/${dtEnd}&details=${encodeURIComponent(deskripsi + ' | Jadwal: ' + tanggalStr)}&location=${encodeURIComponent(lokasi)}`;
       window.open(gcalUrl, '_blank');
     }
@@ -818,78 +749,23 @@
       }
     }
 
-    // ==================== ALUR TRANSISI SPLASH -> LOGIN / DASHBOARD ====================
-    function tampilkanSplashScreen(statusText = 'Memuat sistem & menyinkronkan server...') {
-      const splash = document.getElementById('splash-screen');
-      const statusEl = document.getElementById('splash-status-text');
-      const progBar = document.getElementById('splash-progress-bar');
-
-      splash.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
-      if (statusEl) statusEl.innerText = statusText;
-      if (progBar) {
-        progBar.style.width = '20%';
-        setTimeout(() => { progBar.style.width = '78%'; }, 150);
-      }
-
-      if (!vantaSplashEffect) {
-        vantaSplashEffect = initVantaOnElement('#splash-screen', 1.05);
-      }
-      renderLottieRing('lottie-splash-ring');
-      applyRoughNotation('rn-splash-title', 'underline', '#fbbf24', 250);
-    }
-
-    function sembunyikanSplashKeLogin() {
-      const splash = document.getElementById('splash-screen');
-      const progBar = document.getElementById('splash-progress-bar');
-      if (progBar) progBar.style.width = '100%';
-
-      setTimeout(() => {
-        splash.classList.add('opacity-0', 'pointer-events-none');
-        setTimeout(() => {
-          splash.classList.add('hidden');
-          vantaSplashEffect = destroyVantaInstance(vantaSplashEffect);
-          renderLoginScreen();
-        }, 650);
-      }, 350);
-    }
-
+    // ==================== TRANSISI LANGSUNG TANPA LOADING ====================
     function jalankanAnimasiMasukHalamanUtama(user) {
-      const splash = document.getElementById('splash-screen');
       const loginScreen = document.getElementById('login-screen');
       const appScreen = document.getElementById('app-screen');
-      const statusEl = document.getElementById('splash-status-text');
-      const progBar = document.getElementById('splash-progress-bar');
 
-      splash.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
-      if (statusEl) statusEl.innerText = `Selamat datang, ${user.nama} (${user.role})...`;
-      if (progBar) progBar.style.width = '100%';
+      loginScreen.classList.add('hidden');
+      loginScreen.classList.remove('flex');
+      vantaLoginEffect = destroyVantaInstance(vantaLoginEffect);
 
-      if (!vantaSplashEffect) {
-        vantaSplashEffect = initVantaOnElement('#splash-screen', 1.25);
-      }
-      renderLottieRing('lottie-splash-ring');
-      applyRoughNotation('rn-splash-title', 'highlight', 'rgba(22, 163, 74, 0.45)', 180);
+      showApp(user);
+      renderSidebar();
+      updateBottomNav();
+      renderPage(activeMenu);
 
-      setTimeout(() => {
-        loginScreen.classList.add('hidden');
-        loginScreen.classList.remove('flex');
-        vantaLoginEffect = destroyVantaInstance(vantaLoginEffect);
-
-        showApp(user);
-        renderSidebar();
-        updateBottomNav();
-        renderPage(activeMenu);
-
-        appScreen.classList.remove('app-entrance-anim');
-        void appScreen.offsetWidth;
-        appScreen.classList.add('app-entrance-anim');
-
-        splash.classList.add('opacity-0', 'pointer-events-none');
-        setTimeout(() => {
-          splash.classList.add('hidden');
-          vantaSplashEffect = destroyVantaInstance(vantaSplashEffect);
-        }, 650);
-      }, 1350);
+      appScreen.classList.remove('app-entrance-anim');
+      void appScreen.offsetWidth;
+      appScreen.classList.add('app-entrance-anim');
     }
 
     // ==================== ENCODE & DECODE PAKET AKUN ANTAR PERANGKAT ====================
@@ -1076,10 +952,8 @@
       }
     }, 12000);
 
-    // ==================== INISIALISASI SAAT HALAMAN DIBUKA ====================
+    // ==================== INISIALISASI LANGSUNG TANPA LOADING ====================
     window.onload = async () => {
-      tampilkanSplashScreen('Memuat aplikasi & menyinkronkan data server...');
-
       const urlParams = new URLSearchParams(window.location.search);
       const forceLogin = urlParams.get('login') === '1';
       const inviteToken = urlParams.get('akun');
@@ -1093,7 +967,22 @@
         }
       }
 
-      await tarikDataDariCloud();
+      const savedUser = localStorage.getItem('pn_v2_user');
+      if (forceLogin || inviteToken) {
+        localStorage.removeItem('pn_v2_user');
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+        renderLoginScreen();
+      } else if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        jalankanAnimasiMasukHalamanUtama(currentUser);
+      } else {
+        renderLoginScreen();
+      }
+
+      // Sinkronisasi data cloud berjalan diam-diam di latar belakang
+      await tarikDataDariCloud(true);
 
       if (inviteToken) {
         const akunBaru = decodePayloadUnicode(inviteToken);
@@ -1114,30 +1003,10 @@
           }
           await simpanSemuaData();
           notifAktivasiAkun = `Akun "${akunBaru.nama}" (@${akunBaru.username}) siap digunakan! Silakan login di bawah.`;
+          renderLoginScreen();
         }
-      }
-
-      if (forceLogin || inviteToken) {
-        localStorage.removeItem('pn_v2_user');
-        if (window.history && window.history.replaceState) {
-          window.history.replaceState({}, document.title, window.location.pathname);
-        }
-        setTimeout(() => {
-          sembunyikanSplashKeLogin();
-        }, 1200);
-        return;
-      }
-
-      const savedUser = localStorage.getItem('pn_v2_user');
-      if (savedUser) {
-        currentUser = JSON.parse(savedUser);
-        setTimeout(() => {
-          jalankanAnimasiMasukHalamanUtama(currentUser);
-        }, 900);
-      } else {
-        setTimeout(() => {
-          sembunyikanSplashKeLogin();
-        }, 1400);
+      } else if (savedUser) {
+        renderPage(activeMenu);
       }
     };
 
@@ -1498,7 +1367,7 @@
       });
     }
 
-    // ==================== SISTEM EDITOR CATATAN TERPADU (ARSIP DOKUMEN, MATERI SILAT, BANK MATERI) ====================
+    // ==================== SISTEM EDITOR CATATAN TERPADU ====================
     function getKoleksiCatatanByModul(modul) {
       if (modul === 'arsip') return dataArsipDokumen;
       if (modul === 'materi') return dataCatatanMateri;
@@ -1609,7 +1478,6 @@
       const admin = isUserAdmin();
       const list = getKoleksiCatatanByModul(modul);
 
-      // JIKA MODE EDITOR CATATAN PENUH SEDANG DIBUKA
       if (noteEditorState.aktif && noteEditorState.modul === modul) {
         const isEdit = noteEditorState.index >= 0;
         const item = isEdit ? list[noteEditorState.index] : {
@@ -1695,7 +1563,6 @@
         `;
       }
 
-      // TAMPILAN DAFTAR KARTU CATATAN (SEPERTI APLIKASI NOTES / KEEP)
       const q = kataKunciCatatan.trim().toLowerCase();
       const filteredList = list.map((item, originalIndex) => ({ ...item, originalIndex }))
         .filter(item =>
@@ -2942,7 +2809,7 @@
           main.innerHTML = `
             ${renderBannerCaraKerja('pengaturan', 'Setiap akun dan perubahan data menu otomatis tersimpan ke server Firebase Cloud.')}
             <div class="space-y-6">
-              <!-- 1. MANAJEMEN AKUN PENGGUNA + KIRIM TIKET LOGIN KE WA ANGGOTA -->
+              <!-- 1. MANAJEMEN AKUN PENGGUNA -->
               <div class="stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                   <div>
@@ -3069,7 +2936,7 @@
       jalankanAnimasiMasukPanel(main);
     }
 
-    // ==================== FUNGSI AKSI GRUP CHAT (KIRIM & HAPUS) ====================
+    // ==================== FUNGSI AKSI GRUP CHAT ====================
     async function kirimPesanChat(e) {
       e.preventDefault();
       if (!bolehAksesRuangChat(activeChatRoom)) return;
@@ -3496,9 +3363,9 @@
   (function () {
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const card = 'stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl';
-    const h2 = 'text-base font-extrabold text-emerald-900 dark:text-emerald-300';
+    const h2 = 'text-base font.extrabold text-emerald-900 dark:text-emerald-300';
 
-    /* 1. TOAST (pengganti alert yang kaku) */
+    /* 1. TOAST */
     window.toast = function (msg, ok = true) {
       let box = document.getElementById('pn-toast-box');
       if (!box) {
@@ -3536,7 +3403,7 @@
         .forEach(id => { const m = document.getElementById(id); if (m && !m.classList.contains('hidden')) { m.classList.add('hidden'); m.classList.remove('flex'); } });
     });
 
-    /* 4. CARI GLOBAL (tombol 🔎 melayang) */
+    /* 4. CARI GLOBAL */
     function buildSearchUI() {
       if (document.getElementById('pn-search-fab')) return;
       const fab = document.createElement('button');
@@ -3665,17 +3532,17 @@
       const div = document.createElement('div');
       div.className = 'grid grid-cols-1 lg:grid-cols-2 gap-4';
       div.innerHTML = `
-        <div class="${card} space-y-2.5"><h2 class="${h2}">📊 Sebaran Personel per Sabuk</h2>
+        <div class="${card} space-y-2.5"><h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">📊 Sebaran Personel per Sabuk</h2>
           ${sbEntries.length ? sbEntries.map(([n, v]) => bar(n, v, mx)).join('') : '<p class="text-xs text-slate-500">Belum ada data personel.</p>'}
           <p class="text-[11px] text-slate-500 pt-1">Personel aktif: <strong>${aktif}</strong> dari ${dataPresensi.length}</p></div>
         <div class="${card} space-y-3">
-          <div><h2 class="${h2} mb-2">⏰ Agenda Terdekat</h2>
+          <div><h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300 mb-2">⏰ Agenda Terdekat</h2>
             ${up.length ? up.map(k => { const dl = Math.round((k.d - today) / 864e5);
               return `<div class="flex items-center justify-between gap-2 p-2.5 mb-1.5 rounded-2xl bg-emerald-500/10 text-xs">
                 <div class="min-w-0"><p class="font-bold truncate">${esc(k.judul)}</p><p class="text-[10px] text-slate-500">${esc(k.tanggal)} • ${esc(k.lokasi)}</p></div>
                 <span class="px-2.5 py-1 rounded-full green-gradient text-white text-[10px] font-extrabold shrink-0">${dl === 0 ? 'Hari ini' : dl + ' hari lagi'}</span></div>`; }).join('')
               : '<p class="text-xs text-slate-500">Tidak ada kegiatan mendatang.</p>'}</div>
-          <div class="pt-2 border-t border-emerald-500/15 space-y-2"><h2 class="${h2}">💰 Ringkasan Kas</h2>
+          <div class="pt-2 border-t border-emerald-500/15 space-y-2"><h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300">💰 Ringkasan Kas</h2>
             ${bar('Pemasukan', masuk, kmax)}${bar('Pengeluaran', keluar, kmax, 'bg-red-500')}
             <p class="text-xs font-extrabold">Saldo: Rp ${(masuk - keluar).toLocaleString('id-ID')}</p></div>
         </div>`;
@@ -3687,7 +3554,7 @@
       const pct = Math.round(c('Hadir') / total * 100);
       const d = document.createElement('div');
       d.className = card + ' mt-4';
-      d.innerHTML = `<h2 class="${h2} mb-3">📈 Rekap Kehadiran (${pct}% hadir)</h2>
+      d.innerHTML = `<h2 class="text-base font-extrabold text-emerald-900 dark:text-emerald-300 mb-3">📈 Rekap Kehadiran (${pct}% hadir)</h2>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
           ${[['Hadir', 'text-green-600'], ['Sakit', 'text-amber-600'], ['Izin', 'text-sky-600'], ['Alfa', 'text-red-500']]
             .map(([s, cl]) => `<div class="p-3 rounded-2xl bg-emerald-500/10"><p class="text-slate-500">${s}</p><p class="text-lg font-extrabold ${cl}">${c(s)}</p></div>`).join('')}
@@ -3699,31 +3566,44 @@
       if (!isUserAdmin()) return;
       const wrap = main.querySelector('.space-y-6'); if (!wrap) return;
       const d = document.createElement('div');
-      d.className = card;
-      d.innerHTML = `<h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300 mb-1">💾 Backup, Pemulihan & Ekspor Data</h2>
-        <p class="text-xs text-slate-500 dark:text-emerald-200/70 mb-3">Simpan salinan seluruh data ke perangkat agar aman bila server bermasalah.</p>
+      d.className = card + ' space-y-3';
+      d.innerHTML = `<h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">💾 Backup, Pulihkan & Ekspor Data</h2>
+        <p class="text-xs text-slate-500 dark:text-emerald-200/70">Simpan cadangan seluruh data ke file JSON di HP/komputer, atau pulihkan kembali kapan saja.</p>
         <div class="flex flex-wrap gap-2">
-          <button onclick="pnBackup()" class="px-4 py-2.5 rounded-xl green-gradient-btn text-white text-xs font-bold cursor-pointer">⬇️ Unduh Backup (.json)</button>
-          <label class="px-4 py-2.5 rounded-xl bg-amber-500/20 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">⬆️ Pulihkan dari Backup
-            <input type="file" accept=".json,application/json" class="hidden" onchange="pnRestore(this)" /></label>
-          <button onclick="pnCsv()" class="px-4 py-2.5 rounded-xl bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 text-xs font-bold cursor-pointer">📄 Ekspor Personel (CSV)</button>
+          <button onclick="pnBackup()" class="px-4 py-2.5 rounded-2xl green-gradient-btn text-white text-xs font-bold shadow cursor-pointer">⬇️ Unduh Backup (.json)</button>
+          <label class="px-4 py-2.5 rounded-2xl bg-amber-500/20 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer">⬆️ Pulihkan Backup<input type="file" accept=".json" onchange="pnRestore(this)" class="hidden" /></label>
+          <button onclick="pnCsv()" class="px-4 py-2.5 rounded-2xl bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 text-xs font-bold cursor-pointer">📄 Ekspor Personel (.csv)</button>
         </div>`;
-      wrap.insertBefore(d, wrap.children[2] || null);
+      wrap.insertBefore(d, wrap.lastElementChild);
     }
 
-    /* 7. KAIT KE renderPage */
-    const _render = window.renderPage;
+    const _rp = window.renderPage;
     window.renderPage = function (id) {
-      _render(id);
+      _rp(id);
+      buildSearchUI();
+      const fab = document.getElementById('pn-search-fab');
+      if (fab) fab.classList.toggle('hidden', document.getElementById('app-screen').classList.contains('hidden'));
+      const main = document.getElementById('main-content');
+      if (id === 'dashboard') enhanceDashboard(main);
+      if (id === 'presensi') enhancePresensi(main);
+      if (id === 'pengaturan') enhancePengaturan(main);
+      if (id === 'anggota') {
+        const btn = main.querySelector('button[onclick="bukaModalPersonel(-1)"]');
+        if (btn && !main.querySelector('#pn-csv-btn')) {
+          const b = document.createElement('button'); b.id = 'pn-csv-btn'; b.textContent = '⬇️ CSV';
+          b.className = 'px-3 py-2 rounded-xl bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 text-xs font-bold cursor-pointer';
+          b.onclick = pnCsv; btn.parentElement.insertBefore(b, btn);
+        }
+      }
+      if (typeof jalankanAnimasiMasukPanel === 'function') jalankanAnimasiMasukPanel(main);
+    };
+
+    const _show = window.showApp;
+    window.showApp = function (u) {
+      _show(u);
       buildSearchUI();
       const fab = document.getElementById('pn-search-fab');
       if (fab) fab.classList.remove('hidden');
-      const main = document.getElementById('main-content');
-      try {
-        if (id === 'dashboard') enhanceDashboard(main);
-        else if (id === 'presensi') enhancePresensi(main);
-        else if (id === 'pengaturan') enhancePengaturan(main);
-      } catch (e) { console.warn('PN upgrade:', e); }
     };
   })();
   </script>
