@@ -7,10 +7,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <!-- Vanta.js (Three.js), Rough Notation, & Lottie -->
+  <!-- Vanta.js (Three.js) & Lottie -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.waves.min.js"></script>
-  <script src="https://unpkg.com/rough-notation/lib/rough-notation.iife.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
 
   <script>
@@ -449,7 +448,6 @@
 
     let firebaseDbUrl = localStorage.getItem('pn_v2_firebase_url') || DEFAULT_FIREBASE_URL;
     let vantaLoginEffect = null;
-    let currentHeaderAnnotation = null;
 
     let daftarAkunPengguna = JSON.parse(localStorage.getItem('pn_v2_accounts')) || [
       { id: 1, nama: 'Admin Pusat Pagar Nusa', username: 'admin', password: '123', role: 'Admin' }
@@ -620,7 +618,7 @@
       window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(queryLokasi)}`, '_blank');
     }
 
-    // ==================== KONTROL VANTA.JS, LOTTIE & ROUGH NOTATION ====================
+    // ==================== KONTROL VANTA.JS & LOTTIE ====================
     function initVantaOnElement(selector, waveSpeed = 0.9) {
       if (typeof VANTA === 'undefined') return null;
       const el = document.querySelector(selector);
@@ -711,42 +709,14 @@
       });
     }
 
-    function applyRoughNotation(elementId, type = 'underline', color = '#4ade80', delay = 300) {
-      const el = document.getElementById(elementId);
-      if (!el || typeof RoughNotation === 'undefined') return null;
-      setTimeout(() => {
-        const annotation = RoughNotation.annotate(el, {
-          type,
-          color,
-          strokeWidth: 2.5,
-          padding: 3,
-          animationDuration: 800
-        });
-        annotation.show();
-      }, delay);
+    function applyRoughNotation() {
+      // Efek garis bawah dinonaktifkan
     }
 
     function animateHeaderPageTitle(text) {
       const titleWrap = document.getElementById('page-title');
       if (!titleWrap) return;
-      if (currentHeaderAnnotation) {
-        try { currentHeaderAnnotation.remove(); } catch (e) {}
-        currentHeaderAnnotation = null;
-      }
       titleWrap.innerHTML = `<span id="rn-page-title">${text}</span>`;
-      const target = document.getElementById('rn-page-title');
-      if (target && typeof RoughNotation !== 'undefined') {
-        setTimeout(() => {
-          currentHeaderAnnotation = RoughNotation.annotate(target, {
-            type: 'underline',
-            color: '#22c55e',
-            strokeWidth: 2.2,
-            padding: 2,
-            animationDuration: 650
-          });
-          currentHeaderAnnotation.show();
-        }, 120);
-      }
     }
 
     // ==================== TRANSISI LANGSUNG TANPA LOADING ====================
@@ -1211,7 +1181,6 @@
         if (p) p.value = '';
       }, 60);
       renderLottieRing('lottie-login-ring');
-      applyRoughNotation('rn-login-title', 'underline', '#4ade80', 300);
       jalankanAnimasiMasukPanel(loginScreen);
     }
 
@@ -2018,7 +1987,6 @@
             </div>
           </div>
         `;
-        applyRoughNotation('rn-welcome-salam', 'underline', '#a7f3d0', 300);
         renderHasilPencarianDashboard();
 
       } else if (id === 'arsip') {
@@ -3363,7 +3331,6 @@
   (function () {
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const card = 'stagger-panel glass-panel bg-white/80 dark:bg-emerald-950/55 border border-emerald-500/20 rounded-3xl p-4 sm:p-6 shadow-xl';
-    const h2 = 'text-base font.extrabold text-emerald-900 dark:text-emerald-300';
 
     /* 1. TOAST */
     window.toast = function (msg, ok = true) {
@@ -3582,28 +3549,25 @@
       _rp(id);
       buildSearchUI();
       const fab = document.getElementById('pn-search-fab');
-      if (fab) fab.classList.toggle('hidden', document.getElementById('app-screen').classList.contains('hidden'));
+      if (fab) fab.classList.remove('hidden');
       const main = document.getElementById('main-content');
       if (id === 'dashboard') enhanceDashboard(main);
       if (id === 'presensi') enhancePresensi(main);
       if (id === 'pengaturan') enhancePengaturan(main);
       if (id === 'anggota') {
-        const btn = main.querySelector('button[onclick="bukaModalPersonel(-1)"]');
-        if (btn && !main.querySelector('#pn-csv-btn')) {
-          const b = document.createElement('button'); b.id = 'pn-csv-btn'; b.textContent = '⬇️ CSV';
-          b.className = 'px-3 py-2 rounded-xl bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 text-xs font-bold cursor-pointer';
-          b.onclick = pnCsv; btn.parentElement.insertBefore(b, btn);
-        }
+        const b = document.createElement('button');
+        b.onclick = pnCsv;
+        b.className = 'mt-3 px-3.5 py-2 rounded-xl bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 text-xs font-bold cursor-pointer';
+        b.textContent = '⬇️ Ekspor CSV';
+        if (main.firstElementChild) main.firstElementChild.appendChild(b);
       }
-      if (typeof jalankanAnimasiMasukPanel === 'function') jalankanAnimasiMasukPanel(main);
-    };
-
-    const _show = window.showApp;
-    window.showApp = function (u) {
-      _show(u);
-      buildSearchUI();
-      const fab = document.getElementById('pn-search-fab');
-      if (fab) fab.classList.remove('hidden');
+      if (id === 'laporan') {
+        const c = document.createElement('button');
+        c.onclick = pnCsv;
+        c.className = 'mt-3 px-3.5 py-2 rounded-xl bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 text-xs font-bold cursor-pointer';
+        c.textContent = '📄 Ekspor Data Personel (.csv)';
+        if (main.firstElementChild) main.firstElementChild.appendChild(c);
+      }
     };
   })();
   </script>
